@@ -8,7 +8,7 @@ probe:
 
 # Read-only compatibility gate; needs an existing XeLaTeX .fls alongside source.
 project source:
-    node scripts/project-probe.cjs '{{source}}'
+    pwsh -NoProfile -File scripts/bounded-probe.ps1 -Script scripts/project-probe.cjs -ScriptArguments '{{source}}'
 
 # sample: the 80-pages directory printed by probe; sumatra: actual exe, not shim.
 viewer sample sumatra:

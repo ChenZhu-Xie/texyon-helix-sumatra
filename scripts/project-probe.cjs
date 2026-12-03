@@ -8,23 +8,44 @@ const source = path.resolve(process.argv[2] || '');
 if (!source.endsWith('.tex')) throw Error('Usage: node scripts/project-probe.cjs path/to/main.tex');
 const original = path.dirname(source), primary = path.basename(source);
 const cleanAux = process.argv.includes('--clean-aux');
-const sourceText = fs.readFileSync(source, 'utf8');
+let sourceText = fs.readFileSync(source, 'utf8');
+const desktopIndex = process.argv.indexOf('--desktop-root');
+if(desktopIndex>=0 && (!process.argv[desktopIndex+1] || process.argv[desktopIndex+1].startsWith('--'))) throw Error('--desktop-root requires a directory');
+const desktopRoot = desktopIndex>=0 ? path.resolve(process.argv[desktopIndex+1]) : null;
 const out = path.resolve(__dirname, '../.runtime', `project-${Date.now()}`);
 const root = path.join(out, 'project');
 fs.mkdirSync(root, {recursive:true});
 const manifest = new Set([source]);
 const fls = source.replace(/\.tex$/, '.fls');
+const assets=[];
 for (const line of fs.readFileSync(fls, 'utf8').split(/\r?\n/)) {
   if (!line.startsWith('INPUT ')) continue;
   const file = path.resolve(original, line.slice(6));
   if(cleanAux && /\.(aux|toc|out|lof|lot|thm)$/i.test(file)) continue;
   const relative = path.relative(original, file);
   if (!relative.startsWith('..') && !path.isAbsolute(relative) && fs.existsSync(file)) manifest.add(file);
+  if(desktopRoot) {
+    const asset=path.relative(desktopRoot,file);
+    if(!path.isAbsolute(asset) && /^article_fig[\\/]/i.test(asset) && !assets.some(a=>a.file===file)) assets.push({file,relative:asset});
+  }
 }
 for (const file of manifest) {
   const dest = path.join(root, path.relative(original, file));
   fs.mkdirSync(path.dirname(dest), {recursive:true}); fs.copyFileSync(file, dest);
 }
+if(desktopRoot) {
+  const definition='\\getenv[\\Desktop]{Desktop}';
+  if(!sourceText.includes(definition))throw Error('Expected thesis Desktop definition is missing');
+  sourceText=sourceText.replace(definition,'\\def\\Desktop{assets/desktop}');
+  fs.writeFileSync(path.join(root,primary),sourceText);
+  for(const asset of assets) {
+    const dest=path.join(root,'assets/desktop',asset.relative);
+    fs.mkdirSync(path.dirname(dest),{recursive:true});fs.copyFileSync(asset.file,dest);
+  }
+}
+fs.writeFileSync(path.join(out,'staging.json'),JSON.stringify({primary,cleanAux,desktopAdapted:!!desktopRoot,assetPaths:assets.map(a=>a.relative),copiedInputs:manifest.size},null,2));
+if(process.argv.includes('--stage-only')) {console.log(`STAGED ${root}`);process.exit(0);}
+if(process.env.TEXYON_BOUNDED_JOB!=='1')throw Error('Use scripts/bounded-probe.ps1 for compilation, or --stage-only to copy inputs without starting an engine');
 const extension = path.resolve(__dirname, '../.tools/texyon-v0.4.0/extension');
 const {NativeEngine} = require(path.join(extension, 'engine.js'));
 const log = fs.createWriteStream(path.join(out, 'engine.log'));

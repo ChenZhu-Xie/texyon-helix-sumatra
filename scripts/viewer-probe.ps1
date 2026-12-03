@@ -1,9 +1,17 @@
 param(
     [Parameter(Mandatory)][string]$SampleDirectory,
     [Parameter(Mandatory)][string]$Sumatra,
-    [switch]$Live
+    [switch]$Live,
+    [ValidateRange(1,100000)][int]$Page = 40,
+    [ValidateRange(1,100000)][int]$ExpectedPages = 80,
+    [switch]$FullWidthCapture,
+    [AllowEmptyString()][string]$PageLabel = '',
+    [ValidateRange(120,500)][int]$CaptureTop = 120
 )
 $ErrorActionPreference = 'Stop'
+if ($Live -and ($Page -ne 40 -or $ExpectedPages -ne 80)) { throw 'Live helper requires the original 80-page fixture at page 40' }
+if ($Page -gt $ExpectedPages) { throw 'Page exceeds ExpectedPages' }
+if (-not $PSBoundParameters.ContainsKey('PageLabel')) { $PageLabel = [string]$Page }
 Add-Type -AssemblyName System.Drawing
 Add-Type -AssemblyName UIAutomationClient
 Add-Type -AssemblyName UIAutomationTypes
@@ -40,6 +48,12 @@ New-Item -ItemType Directory -Path $profile -Force | Out-Null
 $livePdf = Join-Path $out 'live.pdf'
 $before = [IO.File]::ReadAllBytes((Join-Path $sample 'viewer-before.pdf'))
 $after = [IO.File]::ReadAllBytes((Join-Path $sample 'viewer-after.pdf'))
+foreach ($name in @('viewer-before.pdf','viewer-after.pdf')) {
+    $info = & pdfinfo (Join-Path $sample $name)
+    if ($LASTEXITCODE -ne 0) { throw "pdfinfo failed for $name" }
+    $count = [regex]::Match(($info -join "`n"),'(?m)^Pages:\s+(\d+)')
+    if (-not $count.Success -or [int]$count.Groups[1].Value -ne $ExpectedPages) { throw "Unexpected page count in $name" }
+}
 $backend = $null
 $backendErrors = $null
 $frame = [IntPtr]::Zero
@@ -62,7 +76,9 @@ function Capture([string]$Destination = '') {
         # Ignore chrome and the temporary zoom toast on the left. The centered
         # document, including its changed marker, lies in the middle third.
         $third = [int][Math]::Floor($bitmap.Width / 3)
-        $crop = $bitmap.Clone([Drawing.Rectangle]::new($third,120,$third,$bitmap.Height-145),$bitmap.PixelFormat)
+        $cropX = if ($FullWidthCapture) { 0 } else { $third }
+        $cropWidth = if ($FullWidthCapture) { $bitmap.Width } else { $third }
+        $crop = $bitmap.Clone([Drawing.Rectangle]::new($cropX,$CaptureTop,$cropWidth,$bitmap.Height-$CaptureTop-25),$bitmap.PixelFormat)
         $stream = [IO.MemoryStream]::new()
         try {
             $crop.Save($stream,[Drawing.Imaging.ImageFormat]::Png)
@@ -75,11 +91,17 @@ function Publish([byte[]]$Bytes) {
     [IO.File]::WriteAllBytes($staged,$Bytes)
     [IO.File]::Move($staged,$livePdf,$true)
 }
-function Assert-Page40 {
+function Assert-CurrentPage {
     $window = [Windows.Automation.AutomationElement]::FromHandle($frame)
     $elements = $window.FindAll([Windows.Automation.TreeScope]::Descendants,[Windows.Automation.Condition]::TrueCondition)
-    $page = @($elements | Where-Object { $_.Current.ClassName -eq 'Edit' -and $_.Current.Name -eq '40' })
-    if ($page.Count -ne 1) { throw 'Expected current page 40 in viewer toolbar' }
+    # Page input is the leftmost toolbar Edit; search input follows it.
+    # Match the control, not its text, because a PDF page label can be empty.
+    $windowTop = $window.Current.BoundingRectangle.Top
+    $pageEdit = @($elements | Where-Object { $_.Current.ClassName -eq 'Edit' -and $_.Current.BoundingRectangle.Top -lt ($windowTop+120) } | Sort-Object { $_.Current.BoundingRectangle.Left }) | Select-Object -First 1
+    if (-not $pageEdit -or $pageEdit.Current.Name -ne $PageLabel) {
+        $details=@($elements | Where-Object { $_.Current.ClassName -eq 'Edit' } | ForEach-Object { @{name=$_.Current.Name;id=$_.Current.AutomationId} }) | ConvertTo-Json -Compress
+        throw "Expected page label '$PageLabel'; toolbar edits: $details"
+    }
 }
 try {
     $existingViewers = @(Get-CimInstance Win32_Process | Where-Object Name -Like '*Sumatra*' | Select-Object ProcessId, ExecutablePath, CommandLine)
@@ -98,7 +120,7 @@ try {
         $initial = Publish-Live 'AAAA'
         $initial | ConvertTo-Json -Compress | Write-Output
     } else { [IO.File]::WriteAllBytes($livePdf, $before) }
-    $process = Start-Process -FilePath $Sumatra -ArgumentList @('-appdata',('"'+$profile+'"'),'-new-window','-page','40','-zoom','"fit page"',('"'+$livePdf+'"')) -PassThru
+    $process = Start-Process -FilePath $Sumatra -ArgumentList @('-appdata',('"'+$profile+'"'),'-new-window','-page',([string]$Page),'-zoom','"fit page"',('"'+$livePdf+'"')) -PassThru
     for ($i=0; $i -lt 100; $i++) {
         $frame = [ViewerProbe]::FindFrame($process.Id)
         if ($frame -ne [IntPtr]::Zero) { break }
@@ -109,13 +131,13 @@ try {
     $viewerProcess = Get-CimInstance Win32_Process -Filter "ProcessId = $($process.Id)"
     if (-not $viewerProcess.CommandLine.Contains($profile)) { throw 'Viewer process does not own the test profile' }
     Start-Sleep -Seconds 2
-    Assert-Page40
+    Assert-CurrentPage
     $beforeHash = Capture (Join-Path $out 'before.png')
     if ($Live) { Publish-Live 'DDDD' | Out-Null } else { Publish $after }
     Start-Sleep -Seconds 2
     $afterHash = Capture (Join-Path $out 'after.png')
     if ($beforeHash -eq $afterHash) { throw 'PDF replacement did not change rendered pixels' }
-    Assert-Page40
+    Assert-CurrentPage
     $measurements = @()
     for ($i=0; $i -lt 6; $i++) {
         $expected = if ($i % 2 -eq 0) { $beforeHash } else { $afterHash }
@@ -139,8 +161,8 @@ try {
             throw "Render did not reach expected image on iteration $i"
         }
         $observedMs = $watch.ElapsedMilliseconds
-        Assert-Page40
-        $row = [pscustomobject]@{iteration=$i+1;lastOldFrameMs=$lastOldMs;matchedFrameMs=$observedMs;page=40;backend=$backendTiming}
+        Assert-CurrentPage
+        $row = [pscustomobject]@{iteration=$i+1;lastOldFrameMs=$lastOldMs;matchedFrameMs=$observedMs;page=$Page;backend=$backendTiming}
         $measurements += $row
         $row | ConvertTo-Json -Compress | Write-Output
         Start-Sleep -Milliseconds 300
@@ -149,7 +171,7 @@ try {
         isolation=[ordered]@{pid=$process.Id; frameOwnerPid=$process.Id; profile=$profile; executable=$viewerProcess.ExecutablePath; commandLine=$viewerProcess.CommandLine; preExistingViewers=$existingViewers; independentProcess=$true}
         sumatraVersion=(Get-Item -LiteralPath $Sumatra).VersionInfo.FileVersion
         method='Atomic PDF replacement; 50 ms polling plus PrintWindow PNG capture; expected pixel hashes from before/after screenshots'
-        liveEngine=[bool]$Live; pdfPages=80; page=40; unchangedPage=$true; iterations=$measurements
+        liveEngine=[bool]$Live; fullWidthCapture=[bool]$FullWidthCapture; captureTop=$CaptureTop; pdfPages=$ExpectedPages; page=$Page; pageLabel=$PageLabel; unchangedPage=$true; iterations=$measurements
     }
     $result | ConvertTo-Json -Depth 5 | Set-Content -LiteralPath (Join-Path $out 'results.json')
     Write-Output "PASS $out"

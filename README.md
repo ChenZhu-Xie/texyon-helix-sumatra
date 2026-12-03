@@ -48,15 +48,31 @@ GUI 测试会打开独立 profile 的 Sumatra 窗口，结束后只关闭测试�
 
 ## 真实论文兼容性入口
 
-2026-12-04 的 202 页真实博士论文测试尚未通过首次排版；进程隔离和 80 页刷新回归通过。详见 [论文测试报告](docs/thesis-probe-report.md)。
+2026-12-04 的真实博士论文测试发现了外部图片路径问题；将图件复制到测试目录、改为相对路径后，已能导出整篇预览 PDF。字体和引用尚有警告，不能作为最终构建。详见 [论文测试报告](docs/thesis-probe-report.md)。
 
 `just project 'path/to/main.tex'` 在 `.runtime/project-<时间戳>` 中复制现有 XeLaTeX `.fls` 记录的项目内输入，测试首次排版与导出。需要源文件旁有 `.fls`；不会修改原论文。首次失败后，仅补入本机 `kpsewhich` 找到的 njuthesis 类文件族再试一次，不覆盖引擎自带 LaTeX 核心。项目外的绝对资源路径仍依赖本机环境；这不是可移植打包器。
 
-这是兼容性门槛检查，还不是任意论文的增量性能测试。失败或 180 秒请求超时会返回非零退出码并保留结果与日志。
+这是兼容性门槛检查，还不是任意论文的增量性能测试。`just project` 使用内存保护启动器；默认整个 Node/TeXyoN 进程树提交内存上限 3 GiB，系统可用物理内存低于 4 GiB 或运行超过 120 秒时终止测试。操作系统拒绝超额分配可能导致引擎退出；以非零退出码及日志记录，不当作通过。测试串行运行。
 
-为排除旧辅助文件干扰，可直接运行 `node scripts/project-probe.cjs 'path/to/main.tex' --clean-aux`，保留 `.bbl`，跳过 `.aux/.toc/.out/.lof/.lot/.thm`。如需指定本机字体配置，可在该 PowerShell 会话设置 `$env:FONTCONFIG_FILE` 后运行；脚本不会修改持久环境变量。
+为排除旧辅助文件干扰，可用 `--clean-aux`，保留 `.bbl`，跳过 `.aux/.toc/.out/.lof/.lot/.thm`。本机论文的路径适配示例（PowerShell）：
+
+```powershell
+# 仅复制副本，不启动引擎；desktop-root 是论文使用的 Desktop 目录。
+node scripts/project-probe.cjs 'path/to/njuthesis-sample.tex' --clean-aux --desktop-root 'D:/C2D/Desktop' --stage-only
+# 将上一命令输出的 STAGED 路径传入。字体配置只在当前会话生效。
+$env:FONTCONFIG_FILE = 'E:/Runtime/texlive/2024/texmf-var/fonts/conf/fonts.conf'
+./scripts/bounded-probe.ps1 -Script scripts/thesis-slice-probe.cjs `
+  -ScriptArguments @('.runtime/project-<时间戳>/project','whole') `
+  -MemoryMiB 4096 -TimeoutSeconds 240
+```
+
+`--desktop-root` 仅针对本论文：复制 `.fls` 中该 Desktop 下 `article_fig` 的图件，并将副本的 `\getenv[\Desktop]{Desktop}` 改为本地相对目录；不会修改原论文。切片模式 `front`、`chapter0` 到 `chapter5` 用于缩小故障范围。`whole` 保留整篇正文，首次编译后在文档开头插入并修改可见标记，验证同一引擎的 PDF 导出与 checkpoint 复用；没有稳定引用或最终构建的一致性保证。
+
+编译入口要求经内存保护启动器运行；最高允许 4 GiB，启动前还需额外 4 GiB 可用内存余量。`bounded-*/result.json` 保存上限回读、退出码和峰值提交内存，stdout/stderr 日志同目录保存。
 
 GUI 测试 profile 显式设置 `ReuseInstance = false`，并检查新窗口属于启动所得 PID、PID 不在已有 Sumatra 进程中、命令行使用测试 profile。`-new-window` 本身只表示新窗口。进程隔离证据写入 `results.json` 的 `isolation` 字段。
+
+离线重放其他 PDF 对时可传 `-Page 1 -ExpectedPages <页数>`，需要 `pdfinfo` 校验两份 PDF 的页数。`-PageLabel` 可指定与物理页序不同的工具栏标签（本次论文首页为空，使用 `-PageLabel ''`）；`-CaptureTop 180` 可排除临时缩放提示，默认只比较中间三分之一区域。`-FullWidthCapture` 仅用于必要时扩展截图区域，可能包含书签和提示。`-Live` 仍仅支持原 80 页样本。
 
 ## 结构与后续边界
 
