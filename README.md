@@ -46,6 +46,18 @@ pwsh -NoProfile -File scripts/viewer-probe.ps1 `
 
 GUI 测试会打开独立 profile 的 Sumatra 窗口，结束后只关闭测试窗口。运行期间不要移动、缩放、最小化或操作这个窗口；像素对比依赖稳定的窗口尺寸。截图仅取该测试窗口，输出留在 `.runtime`。如果失败，检查该次测试目录里的截图、日志和错误，不把失败结果当作通过。
 
+## 真实论文兼容性入口
+
+2026-12-04 的 202 页真实博士论文测试尚未通过首次排版；进程隔离和 80 页刷新回归通过。详见 [论文测试报告](docs/thesis-probe-report.md)。
+
+`just project 'path/to/main.tex'` 在 `.runtime/project-<时间戳>` 中复制现有 XeLaTeX `.fls` 记录的项目内输入，测试首次排版与导出。需要源文件旁有 `.fls`；不会修改原论文。首次失败后，仅补入本机 `kpsewhich` 找到的 njuthesis 类文件族再试一次，不覆盖引擎自带 LaTeX 核心。项目外的绝对资源路径仍依赖本机环境；这不是可移植打包器。
+
+这是兼容性门槛检查，还不是任意论文的增量性能测试。失败或 180 秒请求超时会返回非零退出码并保留结果与日志。
+
+为排除旧辅助文件干扰，可直接运行 `node scripts/project-probe.cjs 'path/to/main.tex' --clean-aux`，保留 `.bbl`，跳过 `.aux/.toc/.out/.lof/.lot/.thm`。如需指定本机字体配置，可在该 PowerShell 会话设置 `$env:FONTCONFIG_FILE` 后运行；脚本不会修改持久环境变量。
+
+GUI 测试 profile 显式设置 `ReuseInstance = false`，并检查新窗口属于启动所得 PID、PID 不在已有 Sumatra 进程中、命令行使用测试 profile。`-new-window` 本身只表示新窗口。进程隔离证据写入 `results.json` 的 `isolation` 字段。
+
 ## 结构与后续边界
 
 - `scripts/setup.ps1`：固定版本下载和校验。

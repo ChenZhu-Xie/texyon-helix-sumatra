@@ -6,6 +6,10 @@ setup:
 probe:
     node scripts/probe.cjs
 
+# Read-only compatibility gate; needs an existing XeLaTeX .fls alongside source.
+project source:
+    node scripts/project-probe.cjs '{{source}}'
+
 # sample: the 80-pages directory printed by probe; sumatra: actual exe, not shim.
 viewer sample sumatra:
     pwsh -NoProfile -File scripts/viewer-probe.ps1 -SampleDirectory '{{sample}}' -Sumatra '{{sumatra}}'

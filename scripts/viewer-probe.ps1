@@ -36,7 +36,7 @@ $sample = (Resolve-Path -LiteralPath $SampleDirectory).Path
 $out = Join-Path $sample ('viewer-' + [DateTimeOffset]::UtcNow.ToUnixTimeMilliseconds())
 $profile = Join-Path $out 'profile'
 New-Item -ItemType Directory -Path $profile -Force | Out-Null
-"ReloadModifiedDocuments = true`nRememberOpenedFiles = false`nUseTabs = false`nCheckForUpdates = false`n" | Set-Content -LiteralPath (Join-Path $profile 'SumatraPDF-settings.txt')
+"ReloadModifiedDocuments = true`nRememberOpenedFiles = false`nUseTabs = false`nReuseInstance = false`nRestoreSession = false`nCheckForUpdates = false`n" | Set-Content -LiteralPath (Join-Path $profile 'SumatraPDF-settings.txt')
 $livePdf = Join-Path $out 'live.pdf'
 $before = [IO.File]::ReadAllBytes((Join-Path $sample 'viewer-before.pdf'))
 $after = [IO.File]::ReadAllBytes((Join-Path $sample 'viewer-after.pdf'))
@@ -82,6 +82,7 @@ function Assert-Page40 {
     if ($page.Count -ne 1) { throw 'Expected current page 40 in viewer toolbar' }
 }
 try {
+    $existingViewers = @(Get-CimInstance Win32_Process | Where-Object Name -Like '*Sumatra*' | Select-Object ProcessId, ExecutablePath, CommandLine)
     if ($Live) {
         $startInfo = [Diagnostics.ProcessStartInfo]::new((Get-Command node).Source)
         $startInfo.UseShellExecute = $false
@@ -104,6 +105,9 @@ try {
         Start-Sleep -Milliseconds 100
     }
     if ($frame -eq [IntPtr]::Zero) { throw 'No Sumatra frame for the launched process; pass the actual exe rather than a shim' }
+    if ($process.Id -in $existingViewers.ProcessId) { throw 'Viewer reused a pre-existing process' }
+    $viewerProcess = Get-CimInstance Win32_Process -Filter "ProcessId = $($process.Id)"
+    if (-not $viewerProcess.CommandLine.Contains($profile)) { throw 'Viewer process does not own the test profile' }
     Start-Sleep -Seconds 2
     Assert-Page40
     $beforeHash = Capture (Join-Path $out 'before.png')
@@ -142,6 +146,7 @@ try {
         Start-Sleep -Milliseconds 300
     }
     $result = [ordered]@{
+        isolation=[ordered]@{pid=$process.Id; frameOwnerPid=$process.Id; profile=$profile; executable=$viewerProcess.ExecutablePath; commandLine=$viewerProcess.CommandLine; preExistingViewers=$existingViewers; independentProcess=$true}
         sumatraVersion=(Get-Item -LiteralPath $Sumatra).VersionInfo.FileVersion
         method='Atomic PDF replacement; 50 ms polling plus PrintWindow PNG capture; expected pixel hashes from before/after screenshots'
         liveEngine=[bool]$Live; pdfPages=80; page=40; unchangedPage=$true; iterations=$measurements
