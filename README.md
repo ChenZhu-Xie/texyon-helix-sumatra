@@ -1,41 +1,70 @@
 # texyon-helix-sumatra
 
-Windows 本地 TeXyoN、Helix 与 SumatraPDF 集成仓库。
+验证 TeXyoN 的常驻增量排版能否接入 Windows 本地 PDF 阅读器，后续再集成 Helix。
 
-当前只创建仓库骨架，尚未实现或验证集成功能。此目录未执行 `git init`，由用户手动初始化后继续开发。
+**当前是技术验证原型，不是日常编辑插件。** 已验证同一引擎进程增量排版 → 完整 PDF 导出 → 原子替换文件 → SumatraPDF 自动刷新。没有修改 TeXyoN，没有安装 VS Code，没有修改全局 Helix、texlab 或 Sumatra 设置。
 
-## 目标与开发顺序
+2026-12-04 本机 80 页纯文字样本的完整链路约 0.50–0.69 秒（包含 GUI 轮询与截图验证开销），两轮共 12 次刷新均保持第 40 页。排版本身可以很快，但完整 PDF 导出和阅读器重载限制了端到端延迟。详见 [验证报告](docs/probe-report.md)。
 
-1. 保存后编译：Helix / texlab 调用 TeXyoN，生成 PDF 和标准 SyncTeX。
-2. 双向跳转：Helix 定位到 SumatraPDF；SumatraPDF 通过 texlab 定位到已有 Helix 会话。
-3. 后续探索常驻 TeXyoN 预览协议、增量 PDF 发布和未保存 buffer 同步。此阶段需要另行实现桥接并测量性能，不承诺与内置预览相同的延迟。
+## 复现
 
-TeXyoN 先作为固定版本的外部依赖使用，不在这里复制引擎源码。若现有协议不足，再单独 fork 上游引擎。
+要求 Windows x64、PowerShell 7、Node.js 22+、`pdftotext` 在 PATH，以及 SumatraPDF。测试使用 SumatraPDF 3.6.1；`just` 可选。
 
-## 目录
+```powershell
+just setup
+just probe
+```
 
-- `scripts/`：安装、配置和启动脚本。
-- `src/`：后续需要的适配或桥接实现。
-- `windows/`：Windows 专用启动器与集成代码。
-- `examples/`：可提交的最小 LaTeX 示例源码。
-- `test/`：集成及回归测试。
-- `docs/`：开发方案、使用说明和验证记录。
-- `.tools/`：本机下载的依赖，忽略，不预先创建。
-- `.runtime/`：生成文件、日志、token 和测试产物，忽略，不预先创建。
+等价命令：
 
-## 版本控制约定
+```powershell
+pwsh -NoProfile -File scripts/setup.ps1
+node scripts/probe.cjs
+```
 
-- 机器路径和本机设置放在 `*.local.json` 或 `*.local.toml` 等被忽略的文件中。
-- 可分享的配置模板使用 `*.example.json` / `*.example.toml`；不要包含凭据。
-- 提交源码、脚本、配置模板、依赖版本/校验信息及依赖锁文件。
-- 不提交下载的工具、运行状态、生成 PDF、SyncTeX 或 LaTeX 中间文件。
-- `.helix/`、`.zed/` 等共享编辑器配置不整体忽略；提交前检查其中的机器路径。
-- PDF 默认忽略。确需纳入版本控制的测试夹具，应添加明确的路径例外。
+setup 下载官方 `vscode-v0.4.0` VSIX 到 `.tools`，校验固定 SHA-256，解压其中未修改的原生引擎、资源包和协议客户端。无需安装 VS Code，也不使用 Scoop 安装 TeXyoN。这是本项目的测试部署方式，并非上游推荐的独立安装接口。
 
-## 参考
+probe 生成 3 页和 80 页样本，测试首页／中间／末尾修改，每种 3 次，并保存 JSON 指标、源文件、PDF 和日志到 `.runtime/probe-<时间戳>`。它逐份检查 PDF 中的新标记，并比较最终增量 PDF 与完整重排 PDF 的提取文本。
 
-- 上游引擎：https://github.com/texyon-org/texyon
-- 同级参考仓库：`../typst-zed-sumatra`，参考其 Sumatra 适配与版本一致性检查思路。
-- texlab 预览与反向搜索：https://github.com/latex-lsp/texlab/wiki/Previewing
+将输出目录代入下一步，传入 Sumatra 的**实际 exe**路径，而非包管理器 shim：
 
-这里尚无安装命令或测试入口；待用户初始化仓库后实现。
+```powershell
+# 单独测文件更新到阅读器刷新
+just viewer '.runtime/probe-<时间戳>/80-pages' 'C:/path/to/SumatraPDF.exe'
+
+# 同一常驻引擎连续修改第 40 页，测完整链路
+just live '.runtime/probe-<时间戳>/80-pages' 'C:/path/to/SumatraPDF.exe'
+```
+
+也可以直接调用：
+
+```powershell
+pwsh -NoProfile -File scripts/viewer-probe.ps1 `
+  -SampleDirectory '.runtime/probe-<时间戳>/80-pages' `
+  -Sumatra 'C:/path/to/SumatraPDF.exe' -Live
+```
+
+GUI 测试会打开独立 profile 的 Sumatra 窗口，结束后只关闭测试窗口。运行期间不要移动、缩放、最小化或操作这个窗口；像素对比依赖稳定的窗口尺寸。截图仅取该测试窗口，输出留在 `.runtime`。如果失败，检查该次测试目录里的截图、日志和错误，不把失败结果当作通过。
+
+## 结构与后续边界
+
+- `scripts/setup.ps1`：固定版本下载和校验。
+- `scripts/probe.cjs`：引擎排版／PDF 导出测量。
+- `scripts/live-probe.cjs`：GUI 测试使用的常驻引擎 JSON-lines 驱动。
+- `scripts/viewer-probe.ps1`：原子替换、GUI 像素确认与当前页检查。
+- `docs/`：实际测试数据和结论。
+- `src/`、`examples/`、`test/`、`windows/`：后续功能开发预留。
+
+当前脚本固定使用 80 页生成样本进行 GUI 测试，不接收任意论文项目，没有文件监听、编辑器 buffer 同步或双向跳转适配。直接导出当前排版不自动稳定交叉引用；不能当作最终出版构建。
+
+后续重点是保存触发／防抖、串行编译与丢弃过期结果、PDF 与定位映射的一致性，再接入 Helix。若性能测试证实必须优化引擎导出，再考虑 fork TeXyoN。
+
+机器配置使用 `*.local.json` 等忽略文件。`.tools/`、`.runtime/`、生成 PDF 和同步文件不提交；源码、依赖锁文件与共享配置可提交。
+
+## 上游与许可
+
+- [TeXyoN](https://github.com/texyon-org/texyon)，[固定测试版本](https://github.com/texyon-org/texyon/releases/tag/vscode-v0.4.0)。
+- [预览协议](https://github.com/texyon-org/texyon/blob/vscode-v0.4.0/crates/preview_protocol/src/session.rs)，[当前 PDF 导出实现](https://github.com/texyon-org/texyon/blob/vscode-v0.4.0/crates/live_preview/src/session.rs)。
+- 同级 `typst-zed-sumatra` 是后续同步映射适配的参考，本次没有复用其源码。
+
+本仓库不提交上游二进制或协议客户端源码。测试在运行时加载官方包内的 `engine.js`；该客户端为 MIT，上游打包的原生引擎包含 MuPDF/dvipdfmx，按 AGPL v3 或更高版本分发。下载目录保留原始许可证和第三方声明。

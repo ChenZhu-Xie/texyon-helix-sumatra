@@ -1,0 +1,885 @@
+{
+  "date": "2026-12-04",
+  "cpu": "AMD Ryzen 9 7945HX",
+  "engine": {
+    "release": "vscode-v0.4.0",
+    "protocol": 3,
+    "node": "v24.13.0",
+    "cases": [
+      {
+        "pagesRequested": 3,
+        "pid": 97216,
+        "samples": [
+          {
+            "label": "initial",
+            "compileMs": 4323.61,
+            "exportMs": 192.15,
+            "publishMs": 0.42,
+            "totalMs": 4516.18,
+            "texMs": 4316.2778,
+            "analyzeMs": 5.2452000000000005,
+            "renderMs": 0.0017000000000000001,
+            "reusedPrefix": false,
+            "replayRung": 0,
+            "checkpointRungs": 2,
+            "checkpointBytes": 6172834,
+            "pageCount": 3,
+            "shipouts": 3,
+            "changed": [
+              0,
+              1,
+              2
+            ],
+            "pdfBytes": 11252
+          },
+          {
+            "label": "warm-full",
+            "compileMs": 27.53,
+            "exportMs": 195.73,
+            "publishMs": 0.4,
+            "totalMs": 223.66,
+            "texMs": 24.8426,
+            "analyzeMs": 1.7338,
+            "renderMs": 0.002,
+            "reusedPrefix": false,
+            "replayRung": 0,
+            "checkpointRungs": 2,
+            "checkpointBytes": 6172834,
+            "pageCount": 3,
+            "shipouts": 3,
+            "changed": [],
+            "pdfBytes": 11252
+          },
+          {
+            "label": "end-1",
+            "compileMs": 17.48,
+            "exportMs": 172.5,
+            "publishMs": 0.65,
+            "totalMs": 190.63,
+            "texMs": 14.7873,
+            "analyzeMs": 1.7166,
+            "renderMs": 0.0025,
+            "reusedPrefix": true,
+            "replayRung": 1,
+            "checkpointRungs": 8,
+            "checkpointBytes": 6856100,
+            "pageCount": 3,
+            "shipouts": 3,
+            "changed": [
+              2
+            ],
+            "pdfBytes": 11376
+          },
+          {
+            "label": "end-2",
+            "compileMs": 6.91,
+            "exportMs": 214,
+            "publishMs": 1.21,
+            "totalMs": 222.12,
+            "texMs": 5.0035,
+            "analyzeMs": 1.2176,
+            "renderMs": 0.0017000000000000001,
+            "reusedPrefix": true,
+            "replayRung": 7,
+            "checkpointRungs": 9,
+            "checkpointBytes": 6946842,
+            "pageCount": 3,
+            "shipouts": 2,
+            "changed": [
+              2
+            ],
+            "pdfBytes": 11371
+          },
+          {
+            "label": "end-3",
+            "compileMs": 5.95,
+            "exportMs": 180.65,
+            "publishMs": 1.19,
+            "totalMs": 187.79,
+            "texMs": 4.2534,
+            "analyzeMs": 1.0652000000000001,
+            "renderMs": 0.0009,
+            "reusedPrefix": true,
+            "replayRung": 8,
+            "checkpointRungs": 10,
+            "checkpointBytes": 7037596,
+            "pageCount": 3,
+            "shipouts": 2,
+            "changed": [
+              2
+            ],
+            "pdfBytes": 11338
+          },
+          {
+            "label": "middle-1",
+            "compileMs": 14.37,
+            "exportMs": 223.44,
+            "publishMs": 0.49,
+            "totalMs": 238.3,
+            "texMs": 11.6364,
+            "analyzeMs": 1.817,
+            "renderMs": 0.0012,
+            "reusedPrefix": true,
+            "replayRung": 2,
+            "checkpointRungs": 7,
+            "checkpointBytes": 6689518,
+            "pageCount": 3,
+            "shipouts": 3,
+            "changed": [
+              1
+            ],
+            "pdfBytes": 11457
+          },
+          {
+            "label": "middle-2",
+            "compileMs": 10.01,
+            "exportMs": 220.52,
+            "publishMs": 0.4,
+            "totalMs": 230.93,
+            "texMs": 8.047199999999998,
+            "analyzeMs": 1.1846,
+            "renderMs": 0.0011,
+            "reusedPrefix": true,
+            "replayRung": 6,
+            "checkpointRungs": 8,
+            "checkpointBytes": 6773962,
+            "pageCount": 3,
+            "shipouts": 3,
+            "changed": [
+              1
+            ],
+            "pdfBytes": 11453
+          },
+          {
+            "label": "middle-3",
+            "compileMs": 12.41,
+            "exportMs": 206.33,
+            "publishMs": 0.45,
+            "totalMs": 219.18,
+            "texMs": 10.110100000000001,
+            "analyzeMs": 1.3813,
+            "renderMs": 0.002,
+            "reusedPrefix": true,
+            "replayRung": 7,
+            "checkpointRungs": 9,
+            "checkpointBytes": 6858406,
+            "pageCount": 3,
+            "shipouts": 3,
+            "changed": [
+              1
+            ],
+            "pdfBytes": 11338
+          },
+          {
+            "label": "start-1",
+            "compileMs": 22.07,
+            "exportMs": 209.28,
+            "publishMs": 0.48,
+            "totalMs": 231.84,
+            "texMs": 19.5678,
+            "analyzeMs": 1.4598,
+            "renderMs": 0.002,
+            "reusedPrefix": true,
+            "replayRung": 1,
+            "checkpointRungs": 2,
+            "checkpointBytes": 6172834,
+            "pageCount": 3,
+            "shipouts": 3,
+            "changed": [
+              0
+            ],
+            "pdfBytes": 11456
+          },
+          {
+            "label": "start-2",
+            "compileMs": 21.14,
+            "exportMs": 187.71,
+            "publishMs": 0.55,
+            "totalMs": 209.4,
+            "texMs": 18.7612,
+            "analyzeMs": 1.5502,
+            "renderMs": 0.002,
+            "reusedPrefix": true,
+            "replayRung": 1,
+            "checkpointRungs": 2,
+            "checkpointBytes": 6172834,
+            "pageCount": 3,
+            "shipouts": 3,
+            "changed": [
+              0
+            ],
+            "pdfBytes": 11453
+          },
+          {
+            "label": "start-3",
+            "compileMs": 16.9,
+            "exportMs": 217.56,
+            "publishMs": 0.52,
+            "totalMs": 234.98,
+            "texMs": 14.9529,
+            "analyzeMs": 1.3988,
+            "renderMs": 0.0013,
+            "reusedPrefix": true,
+            "replayRung": 1,
+            "checkpointRungs": 2,
+            "checkpointBytes": 6172834,
+            "pageCount": 3,
+            "shipouts": 3,
+            "changed": [
+              0
+            ],
+            "pdfBytes": 11338
+          },
+          {
+            "label": "final-full",
+            "compileMs": 32.66,
+            "exportMs": 222.68,
+            "publishMs": 0.9,
+            "totalMs": 256.23,
+            "texMs": 30.4806,
+            "analyzeMs": 1.7725,
+            "renderMs": 0.0017000000000000001,
+            "reusedPrefix": false,
+            "replayRung": 0,
+            "checkpointRungs": 2,
+            "checkpointBytes": 6172834,
+            "pageCount": 3,
+            "shipouts": 3,
+            "changed": [],
+            "pdfBytes": 11338
+          }
+        ],
+        "openMs": 27.39,
+        "incrementalMatchesFullText": true
+      },
+      {
+        "pagesRequested": 80,
+        "pid": 60608,
+        "samples": [
+          {
+            "label": "initial",
+            "compileMs": 402.66,
+            "exportMs": 194.09,
+            "publishMs": 0.45,
+            "totalMs": 597.2,
+            "texMs": 381.2489,
+            "analyzeMs": 19.499699999999997,
+            "renderMs": 0.0025,
+            "reusedPrefix": false,
+            "replayRung": 0,
+            "checkpointRungs": 8,
+            "checkpointBytes": 7127434,
+            "pageCount": 80,
+            "shipouts": 80,
+            "changed": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14,
+              15,
+              16,
+              17,
+              18,
+              19,
+              20,
+              21,
+              22,
+              23,
+              24,
+              25,
+              26,
+              27,
+              28,
+              29,
+              30,
+              31,
+              32,
+              33,
+              34,
+              35,
+              36,
+              37,
+              38,
+              39,
+              40,
+              41,
+              42,
+              43,
+              44,
+              45,
+              46,
+              47,
+              48,
+              49,
+              50,
+              51,
+              52,
+              53,
+              54,
+              55,
+              56,
+              57,
+              58,
+              59,
+              60,
+              61,
+              62,
+              63,
+              64,
+              65,
+              66,
+              67,
+              68,
+              69,
+              70,
+              71,
+              72,
+              73,
+              74,
+              75,
+              76,
+              77,
+              78,
+              79
+            ],
+            "pdfBytes": 64443
+          },
+          {
+            "label": "warm-full",
+            "compileMs": 200.23,
+            "exportMs": 201.38,
+            "publishMs": 0.44,
+            "totalMs": 402.05,
+            "texMs": 196.8684,
+            "analyzeMs": 2.2098999999999998,
+            "renderMs": 0.0014,
+            "reusedPrefix": false,
+            "replayRung": 0,
+            "checkpointRungs": 8,
+            "checkpointBytes": 7126678,
+            "pageCount": 80,
+            "shipouts": 80,
+            "changed": [],
+            "pdfBytes": 64443
+          },
+          {
+            "label": "end-1",
+            "compileMs": 27.3,
+            "exportMs": 198.51,
+            "publishMs": 0.46,
+            "totalMs": 226.28,
+            "texMs": 23.452,
+            "analyzeMs": 2.1273,
+            "renderMs": 0.0015999999999999999,
+            "reusedPrefix": true,
+            "replayRung": 7,
+            "checkpointRungs": 17,
+            "checkpointBytes": 8210876,
+            "pageCount": 80,
+            "shipouts": 10,
+            "changed": [
+              79
+            ],
+            "pdfBytes": 64567
+          },
+          {
+            "label": "end-2",
+            "compileMs": 9.39,
+            "exportMs": 203.01,
+            "publishMs": 0.56,
+            "totalMs": 212.96,
+            "texMs": 5.2482,
+            "analyzeMs": 2.2316,
+            "renderMs": 0.0015999999999999999,
+            "reusedPrefix": true,
+            "replayRung": 16,
+            "checkpointRungs": 18,
+            "checkpointBytes": 8302862,
+            "pageCount": 80,
+            "shipouts": 2,
+            "changed": [
+              79
+            ],
+            "pdfBytes": 64562
+          },
+          {
+            "label": "end-3",
+            "compileMs": 8.42,
+            "exportMs": 202.55,
+            "publishMs": 0.56,
+            "totalMs": 211.53,
+            "texMs": 4.4687,
+            "analyzeMs": 2.0471999999999997,
+            "renderMs": 0.0022,
+            "reusedPrefix": true,
+            "replayRung": 17,
+            "checkpointRungs": 19,
+            "checkpointBytes": 8394860,
+            "pageCount": 80,
+            "shipouts": 2,
+            "changed": [
+              79
+            ],
+            "pdfBytes": 64524
+          },
+          {
+            "label": "middle-1",
+            "compileMs": 127.38,
+            "exportMs": 202.05,
+            "publishMs": 0.47,
+            "totalMs": 329.9,
+            "texMs": 114.4761,
+            "analyzeMs": 10.3472,
+            "renderMs": 0.0027,
+            "reusedPrefix": true,
+            "replayRung": 4,
+            "checkpointRungs": 17,
+            "checkpointBytes": 8208820,
+            "pageCount": 80,
+            "shipouts": 49,
+            "changed": [
+              39
+            ],
+            "pdfBytes": 64650
+          },
+          {
+            "label": "middle-2",
+            "compileMs": 107.09,
+            "exportMs": 201.64,
+            "publishMs": 0.59,
+            "totalMs": 309.33,
+            "texMs": 94.10770000000001,
+            "analyzeMs": 10.2057,
+            "renderMs": 0.0042,
+            "reusedPrefix": true,
+            "replayRung": 13,
+            "checkpointRungs": 18,
+            "checkpointBytes": 8300202,
+            "pageCount": 80,
+            "shipouts": 42,
+            "changed": [
+              39
+            ],
+            "pdfBytes": 64647
+          },
+          {
+            "label": "middle-3",
+            "compileMs": 143.4,
+            "exportMs": 233.72,
+            "publishMs": 0.5,
+            "totalMs": 377.63,
+            "texMs": 126.4998,
+            "analyzeMs": 14.2349,
+            "renderMs": 0.0056,
+            "reusedPrefix": true,
+            "replayRung": 14,
+            "checkpointRungs": 19,
+            "checkpointBytes": 8391596,
+            "pageCount": 80,
+            "shipouts": 42,
+            "changed": [
+              39
+            ],
+            "pdfBytes": 64526
+          },
+          {
+            "label": "start-1",
+            "compileMs": 287.25,
+            "exportMs": 269.27,
+            "publishMs": 0.57,
+            "totalMs": 557.08,
+            "texMs": 258.7118,
+            "analyzeMs": 26.469800000000003,
+            "renderMs": 0.009000000000000001,
+            "reusedPrefix": true,
+            "replayRung": 1,
+            "checkpointRungs": 8,
+            "checkpointBytes": 7126678,
+            "pageCount": 80,
+            "shipouts": 80,
+            "changed": [
+              0
+            ],
+            "pdfBytes": 64650
+          },
+          {
+            "label": "start-2",
+            "compileMs": 317.42,
+            "exportMs": 266.15,
+            "publishMs": 0.46,
+            "totalMs": 584.03,
+            "texMs": 288.85889999999995,
+            "analyzeMs": 26.4628,
+            "renderMs": 0.0085,
+            "reusedPrefix": true,
+            "replayRung": 1,
+            "checkpointRungs": 8,
+            "checkpointBytes": 7126678,
+            "pageCount": 80,
+            "shipouts": 80,
+            "changed": [
+              0
+            ],
+            "pdfBytes": 64649
+          },
+          {
+            "label": "start-3",
+            "compileMs": 309.08,
+            "exportMs": 304.6,
+            "publishMs": 0.45,
+            "totalMs": 614.14,
+            "texMs": 280.1133,
+            "analyzeMs": 26.9814,
+            "renderMs": 0.0081,
+            "reusedPrefix": true,
+            "replayRung": 1,
+            "checkpointRungs": 8,
+            "checkpointBytes": 7126678,
+            "pageCount": 80,
+            "shipouts": 80,
+            "changed": [
+              0
+            ],
+            "pdfBytes": 64526
+          },
+          {
+            "label": "final-full",
+            "compileMs": 308.91,
+            "exportMs": 278.57,
+            "publishMs": 0.45,
+            "totalMs": 587.92,
+            "texMs": 304.5449,
+            "analyzeMs": 3.3196,
+            "renderMs": 0.0031999999999999997,
+            "reusedPrefix": false,
+            "replayRung": 0,
+            "checkpointRungs": 8,
+            "checkpointBytes": 7126678,
+            "pageCount": 80,
+            "shipouts": 80,
+            "changed": [],
+            "pdfBytes": 64526
+          }
+        ],
+        "openMs": 10.23,
+        "incrementalMatchesFullText": true
+      }
+    ]
+  },
+  "viewerReplay": {
+    "sumatraVersion": "3.6.1",
+    "method": "Atomic PDF replacement; 50 ms polling plus PrintWindow PNG capture; expected pixel hashes from before/after screenshots",
+    "pdfPages": 80,
+    "page": 40,
+    "unchangedPage": true,
+    "iterations": [
+      {
+        "iteration": 1,
+        "lastOldFrameMs": 166,
+        "matchedFrameMs": 264,
+        "page": 40
+      },
+      {
+        "iteration": 2,
+        "lastOldFrameMs": 144,
+        "matchedFrameMs": 230,
+        "page": 40
+      },
+      {
+        "iteration": 3,
+        "lastOldFrameMs": 145,
+        "matchedFrameMs": 247,
+        "page": 40
+      },
+      {
+        "iteration": 4,
+        "lastOldFrameMs": 40,
+        "matchedFrameMs": 158,
+        "page": 40
+      },
+      {
+        "iteration": 5,
+        "lastOldFrameMs": 46,
+        "matchedFrameMs": 163,
+        "page": 40
+      },
+      {
+        "iteration": 6,
+        "lastOldFrameMs": 139,
+        "matchedFrameMs": 234,
+        "page": 40
+      }
+    ]
+  },
+  "live": {
+    "sumatraVersion": "3.6.1",
+    "method": "Atomic PDF replacement; 50 ms polling plus PrintWindow PNG capture; expected pixel hashes from before/after screenshots",
+    "liveEngine": true,
+    "pdfPages": 80,
+    "page": 40,
+    "unchangedPage": true,
+    "iterations": [
+      {
+        "iteration": 1,
+        "lastOldFrameMs": 561,
+        "matchedFrameMs": 686,
+        "page": 40,
+        "backend": {
+          "marker": "AAAA",
+          "pid": 91760,
+          "pageCount": 80,
+          "reusedPrefix": true,
+          "replayRung": 13,
+          "changed": [
+            39
+          ],
+          "compileMs": 113.45,
+          "exportMs": 227.23,
+          "publishMs": 1.27,
+          "backendMs": 341.95
+        }
+      },
+      {
+        "iteration": 2,
+        "lastOldFrameMs": 440,
+        "matchedFrameMs": 595,
+        "page": 40,
+        "backend": {
+          "marker": "DDDD",
+          "pid": 91760,
+          "pageCount": 80,
+          "reusedPrefix": true,
+          "replayRung": 14,
+          "changed": [
+            39
+          ],
+          "compileMs": 163.72,
+          "exportMs": 203.74,
+          "publishMs": 0.84,
+          "backendMs": 368.29
+        }
+      },
+      {
+        "iteration": 3,
+        "lastOldFrameMs": 417,
+        "matchedFrameMs": 577,
+        "page": 40,
+        "backend": {
+          "marker": "AAAA",
+          "pid": 91760,
+          "pageCount": 80,
+          "reusedPrefix": true,
+          "replayRung": 15,
+          "changed": [
+            39
+          ],
+          "compileMs": 139.71,
+          "exportMs": 210.07,
+          "publishMs": 1.31,
+          "backendMs": 351.09
+        }
+      },
+      {
+        "iteration": 4,
+        "lastOldFrameMs": 474,
+        "matchedFrameMs": 642,
+        "page": 40,
+        "backend": {
+          "marker": "DDDD",
+          "pid": 91760,
+          "pageCount": 80,
+          "reusedPrefix": true,
+          "replayRung": 16,
+          "changed": [
+            39
+          ],
+          "compileMs": 151.9,
+          "exportMs": 229.3,
+          "publishMs": 0.95,
+          "backendMs": 382.15
+        }
+      },
+      {
+        "iteration": 5,
+        "lastOldFrameMs": 448,
+        "matchedFrameMs": 604,
+        "page": 40,
+        "backend": {
+          "marker": "AAAA",
+          "pid": 91760,
+          "pageCount": 80,
+          "reusedPrefix": true,
+          "replayRung": 17,
+          "changed": [
+            39
+          ],
+          "compileMs": 132.48,
+          "exportMs": 237.59,
+          "publishMs": 0.92,
+          "backendMs": 371
+        }
+      },
+      {
+        "iteration": 6,
+        "lastOldFrameMs": 441,
+        "matchedFrameMs": 605,
+        "page": 40,
+        "backend": {
+          "marker": "DDDD",
+          "pid": 91760,
+          "pageCount": 80,
+          "reusedPrefix": true,
+          "replayRung": 18,
+          "changed": [
+            39
+          ],
+          "compileMs": 152.15,
+          "exportMs": 222.52,
+          "publishMs": 0.92,
+          "backendMs": 375.6
+        }
+      }
+    ]
+  },
+  "liveRepeat": {
+    "sumatraVersion": "3.6.1",
+    "method": "Atomic PDF replacement; 50 ms polling plus PrintWindow PNG capture; expected pixel hashes from before/after screenshots",
+    "liveEngine": true,
+    "pdfPages": 80,
+    "page": 40,
+    "unchangedPage": true,
+    "iterations": [
+      {
+        "iteration": 1,
+        "lastOldFrameMs": 503,
+        "matchedFrameMs": 657,
+        "page": 40,
+        "backend": {
+          "marker": "AAAA",
+          "pid": 40100,
+          "pageCount": 80,
+          "reusedPrefix": true,
+          "replayRung": 13,
+          "changed": [
+            39
+          ],
+          "compileMs": 166.37,
+          "exportMs": 265.26,
+          "publishMs": 1.73,
+          "backendMs": 433.37
+        }
+      },
+      {
+        "iteration": 2,
+        "lastOldFrameMs": 510,
+        "matchedFrameMs": 641,
+        "page": 40,
+        "backend": {
+          "marker": "DDDD",
+          "pid": 40100,
+          "pageCount": 80,
+          "reusedPrefix": true,
+          "replayRung": 14,
+          "changed": [
+            39
+          ],
+          "compileMs": 150.1,
+          "exportMs": 288.02,
+          "publishMs": 1.09,
+          "backendMs": 439.22
+        }
+      },
+      {
+        "iteration": 3,
+        "lastOldFrameMs": 448,
+        "matchedFrameMs": 582,
+        "page": 40,
+        "backend": {
+          "marker": "AAAA",
+          "pid": 40100,
+          "pageCount": 80,
+          "reusedPrefix": true,
+          "replayRung": 15,
+          "changed": [
+            39
+          ],
+          "compileMs": 131.67,
+          "exportMs": 240.97,
+          "publishMs": 1,
+          "backendMs": 373.64
+        }
+      },
+      {
+        "iteration": 4,
+        "lastOldFrameMs": 373,
+        "matchedFrameMs": 529,
+        "page": 40,
+        "backend": {
+          "marker": "DDDD",
+          "pid": 40100,
+          "pageCount": 80,
+          "reusedPrefix": true,
+          "replayRung": 16,
+          "changed": [
+            39
+          ],
+          "compileMs": 116.78,
+          "exportMs": 205.47,
+          "publishMs": 1.24,
+          "backendMs": 323.49
+        }
+      },
+      {
+        "iteration": 5,
+        "lastOldFrameMs": 365,
+        "matchedFrameMs": 500,
+        "page": 40,
+        "backend": {
+          "marker": "AAAA",
+          "pid": 40100,
+          "pageCount": 80,
+          "reusedPrefix": true,
+          "replayRung": 17,
+          "changed": [
+            39
+          ],
+          "compileMs": 114.87,
+          "exportMs": 185.49,
+          "publishMs": 0.95,
+          "backendMs": 301.31
+        }
+      },
+      {
+        "iteration": 6,
+        "lastOldFrameMs": 412,
+        "matchedFrameMs": 550,
+        "page": 40,
+        "backend": {
+          "marker": "DDDD",
+          "pid": 40100,
+          "pageCount": 80,
+          "reusedPrefix": true,
+          "replayRung": 18,
+          "changed": [
+            39
+          ],
+          "compileMs": 141.96,
+          "exportMs": 206.14,
+          "publishMs": 1.07,
+          "backendMs": 349.17
+        }
+      }
+    ]
+  }
+}
