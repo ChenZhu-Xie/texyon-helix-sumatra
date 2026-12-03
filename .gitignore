@@ -1,0 +1,65 @@
+# Downloaded tools and machine-specific runtime state (tokens, logs, outputs)
+.tools/
+.runtime/
+*.local.json
+*.local.toml
+*.local.yaml
+*.local.yml
+.env
+.env.*
+!.env.example
+!.env.sample
+
+# Dependencies, build output and test coverage; keep dependency lockfiles tracked
+node_modules/
+/target/
+/dist/
+/build/
+coverage/
+.nyc_output/
+
+# Python caches and virtual environments
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Generated documents and synchronization metadata
+*.pdf
+*.synctex
+*.synctex.gz
+*.sync.json
+*.log
+
+# Temporary files and OS metadata; keep shared editor configuration tracked
+*.tmp
+*.temp
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# LaTeX build artifacts
+*.aux
+*.bbl
+*.bcf
+*.blg
+*.fdb_latexmk
+*.fls
+*.xdv
+*.dvi
+*.fmt
+*.lof
+*.lot
+*.toc
+*.out
+*.run.xml
+*.nav
+*.snm
+*.vrb
+*.synctex(busy)
