@@ -16,3 +16,7 @@ viewer sample sumatra:
 
 live sample sumatra:
     pwsh -NoProfile -File scripts/viewer-probe.ps1 -SampleDirectory '{{sample}}' -Sumatra '{{sumatra}}' -Live
+
+# Serial actual-service comparison; sources and all outputs stay in .runtime.
+benchmark-modes thesis_stage:
+    pwsh -NoProfile -File scripts/run-mode-benchmark.ps1 -ThesisStage '{{thesis_stage}}'
