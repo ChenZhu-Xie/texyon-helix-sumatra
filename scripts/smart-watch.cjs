@@ -10,6 +10,7 @@ class BuildScheduler {
  request(mode='preview'){
   if(this.stopped)return;
   if(!['preview','final'].includes(mode))throw Error('Invalid build mode');
+  clearTimeout(this.prepareTimer);this.builder.cancelWarmup?.();
   this.pending=this.pending==='final'?'final':mode;
   clearTimeout(this.idleTimer);clearTimeout(this.timer);
   this.timer=setTimeout(()=>this.drain(),mode==='final'?0:this.debounceMs);
@@ -20,6 +21,10 @@ class BuildScheduler {
   this.active=(async()=>{
    try{const result=await this.builder.build(mode);this.onResult(result);
     if(result.status==='superseded')this.request(mode);
+    else if(result.synctex&&this.builder.texEngine==='xelatex'&&(this.builder.config.route||'auto')==='auto')this.prepareTimer=setTimeout(()=>{
+     if(this.active||this.pending||this.stopped)return;
+     this.active=this.builder.warmup().then(this.onResult).catch(this.onError).finally(()=>{this.active=null;this.idleSince=this.now();if(this.pending)void this.drain();});
+    },1000);
    }catch(e){this.onError(e);}
   })();
   await this.active;this.active=null;
@@ -40,7 +45,7 @@ class BuildScheduler {
   if(released)this.onResult({status:'engine-released',reason,elapsedMs:this.now()-start,...details});
   if(this.pending)this.timer=setTimeout(()=>this.drain(),this.debounceMs);
  }
- async stop(){this.stopped=true;this.pending=null;clearTimeout(this.timer);clearTimeout(this.idleTimer);await this.active;await this.builder.close();}
+ async stop(){this.stopped=true;this.pending=null;clearTimeout(this.timer);clearTimeout(this.idleTimer);clearTimeout(this.prepareTimer);this.builder.cancelWarmup?.();await this.active;await this.builder.close();}
 }
 
 function watch(config,{onResult=r=>console.log(JSON.stringify(r)),onError=e=>console.error(e.message)}={}){

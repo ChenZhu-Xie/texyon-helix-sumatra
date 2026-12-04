@@ -9,9 +9,11 @@ const report=path.join(builder.state,'preview-probe-'+Date.now()+'.json');
 const edit=marker=>fs.writeFileSync(main,original.toString().replace('\\end{document}',marker+'\n\\end{document}'));
 (async()=>{try{
  rows.push({label:'baseline',...await builder.build('final')});
+ const warmed=await builder.warmup();rows.push({label:'prepare',...warmed});
  edit('SmartTailAAAA');rows.push({label:'first-preview',...await builder.build('preview')});const engine=builder.engine;
  edit('SmartTailBBBB');const result=await builder.build('preview');rows.push({label:'tail-edit',...result});
- assert.equal(builder.engine,engine);assert.equal(result.syncedFiles,1);
+ if(warmed.status==='warmup-ready'){assert.equal(builder.engine,engine);assert.equal(result.syncedFiles,1);}
+ else assert.match(result.backend,/latexmk/);
  const text=execFileSync('pdftotext',[result.output,'-'],{encoding:'utf8',windowsHide:true,maxBuffer:32*1024*1024,stdio:['ignore','pipe','ignore']});
  assert.match(text,/SmartTailBBBB/);assert.doesNotMatch(text,/SmartTailAAAA/);
  console.log('PASS '+report);

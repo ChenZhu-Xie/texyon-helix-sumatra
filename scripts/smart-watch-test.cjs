@@ -21,15 +21,16 @@ async function until(test){const start=Date.now();while(!test()){if(Date.now()-s
  fs.writeFileSync(main,source('WatchAAAA'));
  const events=[],errors=[];const service=watch({root,primary:'main.tex',output:path.join(out,'main.pdf'),watch:{debounceMs:100,idleMs:1000}},{onResult:r=>events.push(r),onError:e=>errors.push(e)});
  try{
-  await until(()=>events.some(r=>r.status==='built'));const first=service.builder.engine;
-  assert.equal(events.find(r=>r.status==='built').timings.lifecycle.action,'started');
+  await until(()=>events.some(r=>r.status==='warmup-ready'));const first=service.builder.engine;
+  assert.equal(events.find(r=>r.status==='warmup-ready').timings.lifecycle.action,'started');
   for(let i=0;i<10;i++)fs.writeFileSync(main,source('WatchBBBB'));
   await until(()=>events.filter(r=>r.status==='built').length===2);assert.equal(service.builder.engine,first);
   assert.equal(events.filter(r=>r.status==='built')[1].timings.lifecycle.action,'reused');
   const text=require('node:child_process').execFileSync('pdftotext',[path.join(out,'main.preview.pdf'),'-'],{encoding:'utf8',windowsHide:true});assert.match(text,/WatchBBBB/);
   await until(()=>events.some(r=>r.status==='engine-released'));assert.equal(service.builder.engine,null);
+  const nativeCount=events.filter(r=>r.backend==='latexmk-xelatex-biber').length;
   fs.writeFileSync(service.commandFile,JSON.stringify({id:1,mode:'final'}));
-  await until(()=>events.some(r=>r.backend==='latexmk-xelatex-biber'));assert.equal(errors.length,0);
+  await until(()=>events.filter(r=>r.backend==='latexmk-xelatex-biber').length>nativeCount);assert.equal(errors.length,0);
   console.log('PASS '+out);fs.writeFileSync(path.join(out,'results.json'),JSON.stringify(events,null,2));
  }finally{await service.stop();fs.writeFileSync(path.join(out,'diagnostics.json'),JSON.stringify({events,errors:errors.map(e=>e.message)},null,2));}
 })().catch(e=>{console.error(e);process.exitCode=1;});

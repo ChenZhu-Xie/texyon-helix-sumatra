@@ -1,0 +1,404 @@
+{
+  "date": "2026-12-05",
+  "method": "Same staged article and thesis fixtures as mode-benchmark; focused actual-service sequence, not a paired rerun of the full historical matrix. Four GiB Job limit with four GiB free-memory reserve; serial runs, 250 ms CPU sampling. All responses on one published PDF path; original source directory receives no generated PDF. Warmup delay 100 ms for cancellation testing (production default 1000 ms). Inspection and PDF extraction excluded from row wall times. GUI not tested.",
+  "runs": [
+    {
+      "sample": "short-xelatex",
+      "completed": true,
+      "runner": {
+        "memoryLimitMiB": 4096,
+        "reserveMiB": 4096,
+        "verifiedLimitFlags": 8704,
+        "exitCode": 0,
+        "elapsedSeconds": 23.0743492,
+        "cpuSeconds": 21.71875,
+        "sampledPeakWorkingSetMiB": 512.5859375,
+        "sampledPeakPrivateMiB": 590.18359375,
+        "logicalProcessors": 32,
+        "peakJobMiB": 590.8828125,
+        "reason": "completed"
+      },
+      "warmups": [
+        {
+          "status": "warmup-cancelled",
+          "elapsedMs": 55
+        },
+        {
+          "status": "warmup-ready",
+          "elapsedMs": 3770,
+          "passes": 2,
+          "pages": 4
+        },
+        {
+          "status": "warmup-deferred",
+          "elapsedMs": 14
+        }
+      ],
+      "rows": [
+        {
+          "label": "initial",
+          "totalMs": 7916,
+          "status": "built",
+          "backend": "latexmk-xelatex-biber",
+          "reason": "bibliography-changed",
+          "pages": 4,
+          "synctex": true,
+          "referenceStatus": "native",
+          "newNativeCalls": 1,
+          "bodyCurrent": true,
+          "referencesCurrent": true,
+          "timings": {
+            "snapshotMs": 0.731599999999986,
+            "latexmkMs": 7812.3626
+          },
+          "runs": [
+            "xelatex",
+            "biber main",
+            "xelatex",
+            "xelatex",
+            "xelatex",
+            "xdvipdfmx"
+          ],
+          "cpuSeconds": 7.424328227322185
+        },
+        {
+          "label": "jump-after-initial",
+          "totalMs": 142,
+          "status": "skipped",
+          "backend": "latexmk-xelatex-biber",
+          "pages": 4,
+          "synctex": true,
+          "referenceStatus": "native",
+          "newNativeCalls": 0,
+          "bodyCurrent": true,
+          "referencesCurrent": true,
+          "cpuSeconds": 0.1277663181896722
+        },
+        {
+          "label": "body-end",
+          "totalMs": 662,
+          "status": "built",
+          "backend": "texyon",
+          "pages": 4,
+          "passes": 1,
+          "synctex": false,
+          "referenceStatus": "converged",
+          "newNativeCalls": 0,
+          "bodyCurrent": true,
+          "referencesCurrent": true,
+          "timings": {
+            "snapshotMs": 14.893699999998717,
+            "lifecycle": {
+              "action": "reused",
+              "reasons": [],
+              "changedFiles": [
+                "main.tex"
+              ]
+            },
+            "syncMs": 0.3726999999998952,
+            "compileMs": 28.16109999999935,
+            "settleMs": 333.15779999999904,
+            "exportMs": 179.40359999999964
+          },
+          "cpuSeconds": 0.659383968469637
+        },
+        {
+          "label": "jump-after-body",
+          "totalMs": 2407,
+          "status": "built",
+          "backend": "latexmk-xelatex-biber",
+          "pages": 4,
+          "synctex": true,
+          "referenceStatus": "native",
+          "newNativeCalls": 1,
+          "bodyCurrent": true,
+          "referencesCurrent": true,
+          "timings": {
+            "snapshotMs": 12.45129999999881,
+            "latexmkMs": 2287.766599999999
+          },
+          "runs": [
+            "xelatex",
+            "xdvipdfmx"
+          ],
+          "cpuSeconds": 2.188129814479245
+        },
+        {
+          "label": "bib-title",
+          "totalMs": 5114,
+          "status": "built",
+          "backend": "latexmk-xelatex-biber",
+          "reason": "bibliography-changed",
+          "pages": 4,
+          "synctex": true,
+          "referenceStatus": "native",
+          "newNativeCalls": 1,
+          "bodyCurrent": true,
+          "referencesCurrent": true,
+          "timings": {
+            "snapshotMs": 13.748900000000503,
+            "latexmkMs": 4937.7906
+          },
+          "runs": [
+            "biber main",
+            "xelatex",
+            "xelatex",
+            "xdvipdfmx"
+          ],
+          "cpuSeconds": 4.964138068214433
+        },
+        {
+          "label": "jump-after-bib",
+          "totalMs": 92,
+          "status": "skipped",
+          "backend": "latexmk-xelatex-biber",
+          "pages": 4,
+          "synctex": true,
+          "referenceStatus": "native",
+          "newNativeCalls": 0,
+          "bodyCurrent": true,
+          "referencesCurrent": true,
+          "cpuSeconds": 0.046246700958668896
+        },
+        {
+          "label": "save-after-jump",
+          "totalMs": 2376,
+          "status": "built",
+          "backend": "latexmk-xelatex-biber",
+          "reason": "preview-not-ready",
+          "pages": 4,
+          "synctex": true,
+          "referenceStatus": "native",
+          "newNativeCalls": 1,
+          "bodyCurrent": true,
+          "referencesCurrent": true,
+          "timings": {
+            "snapshotMs": 12.981699999996636,
+            "latexmkMs": 2243.0157999999974
+          },
+          "runs": [
+            "xelatex",
+            "xdvipdfmx"
+          ],
+          "cpuSeconds": 2.1723431363453756
+        },
+        {
+          "label": "unchanged",
+          "totalMs": 102,
+          "status": "skipped",
+          "backend": "latexmk-xelatex-biber",
+          "reason": "native-cache",
+          "pages": 4,
+          "synctex": true,
+          "referenceStatus": "native",
+          "newNativeCalls": 0,
+          "bodyCurrent": true,
+          "referencesCurrent": true,
+          "cpuSeconds": 0.046145485873335446
+        }
+      ]
+    },
+    {
+      "sample": "thesis-xelatex",
+      "completed": true,
+      "runner": {
+        "memoryLimitMiB": 4096,
+        "reserveMiB": 4096,
+        "verifiedLimitFlags": 8704,
+        "exitCode": 0,
+        "elapsedSeconds": 391.4851031,
+        "cpuSeconds": 388.28125,
+        "sampledPeakWorkingSetMiB": 716.9765625,
+        "sampledPeakPrivateMiB": 722.7421875,
+        "logicalProcessors": 32,
+        "peakJobMiB": 723.046875,
+        "reason": "completed"
+      },
+      "warmups": [
+        {
+          "status": "warmup-cancelled",
+          "elapsedMs": 176
+        },
+        {
+          "status": "warmup-disabled",
+          "elapsedMs": 5148,
+          "reason": "preview-budget-exceeded"
+        },
+        {
+          "status": "warmup-disabled",
+          "elapsedMs": 100,
+          "reason": "preview-budget-exceeded"
+        },
+        {
+          "status": "warmup-deferred",
+          "elapsedMs": 75
+        },
+        {
+          "status": "warmup-cancelled",
+          "elapsedMs": 146
+        },
+        {
+          "status": "warmup-deferred",
+          "elapsedMs": 71
+        },
+        {
+          "status": "warmup-cancelled",
+          "elapsedMs": 154
+        },
+        {
+          "status": "warmup-cancelled",
+          "elapsedMs": 150
+        }
+      ],
+      "rows": [
+        {
+          "label": "initial",
+          "totalMs": 177557,
+          "status": "built",
+          "backend": "latexmk-xelatex-biber",
+          "reason": "bibliography-changed",
+          "pages": 205,
+          "synctex": true,
+          "referenceStatus": "native",
+          "newNativeCalls": 1,
+          "bodyCurrent": true,
+          "referencesCurrent": true,
+          "timings": {
+            "snapshotMs": 34.3381,
+            "latexmkMs": 176844.26380000002
+          },
+          "runs": [
+            "xelatex",
+            "biber njuthesis-sample",
+            "xelatex",
+            "xelatex",
+            "xelatex",
+            "xdvipdfmx"
+          ],
+          "cpuSeconds": 176.13252533723553
+        },
+        {
+          "label": "jump-after-initial",
+          "totalMs": 808,
+          "status": "skipped",
+          "backend": "latexmk-xelatex-biber",
+          "pages": 205,
+          "synctex": true,
+          "referenceStatus": "native",
+          "newNativeCalls": 0,
+          "bodyCurrent": true,
+          "referencesCurrent": true,
+          "cpuSeconds": 0.8851740655235858
+        },
+        {
+          "label": "body-end",
+          "totalMs": 51454,
+          "status": "built",
+          "backend": "latexmk-xelatex-biber",
+          "reason": "preview-not-ready",
+          "pages": 205,
+          "synctex": true,
+          "referenceStatus": "native",
+          "newNativeCalls": 1,
+          "bodyCurrent": true,
+          "referencesCurrent": true,
+          "timings": {
+            "snapshotMs": 73.19719999999506,
+            "latexmkMs": 50685.45010000002
+          },
+          "runs": [
+            "xelatex",
+            "xdvipdfmx"
+          ],
+          "cpuSeconds": 50.8139035944655
+        },
+        {
+          "label": "jump-after-body",
+          "totalMs": 686,
+          "status": "skipped",
+          "backend": "latexmk-xelatex-biber",
+          "pages": 205,
+          "synctex": true,
+          "referenceStatus": "native",
+          "newNativeCalls": 0,
+          "bodyCurrent": true,
+          "referencesCurrent": true,
+          "cpuSeconds": 0.6940321212489948
+        },
+        {
+          "label": "bib-title",
+          "totalMs": 96757,
+          "status": "built",
+          "backend": "latexmk-xelatex-biber",
+          "reason": "bibliography-changed",
+          "pages": 205,
+          "synctex": true,
+          "referenceStatus": "native",
+          "newNativeCalls": 1,
+          "bodyCurrent": true,
+          "referencesCurrent": true,
+          "timings": {
+            "snapshotMs": 70.09030000001076,
+            "latexmkMs": 95883.21599999999
+          },
+          "runs": [
+            "biber njuthesis-sample",
+            "xelatex",
+            "xelatex",
+            "xdvipdfmx"
+          ],
+          "cpuSeconds": 96.11402328780594
+        },
+        {
+          "label": "jump-after-bib",
+          "totalMs": 754,
+          "status": "skipped",
+          "backend": "latexmk-xelatex-biber",
+          "pages": 205,
+          "synctex": true,
+          "referenceStatus": "native",
+          "newNativeCalls": 0,
+          "bodyCurrent": true,
+          "referencesCurrent": true,
+          "cpuSeconds": 0.8862017352587941
+        },
+        {
+          "label": "save-after-jump",
+          "totalMs": 46496,
+          "status": "built",
+          "backend": "latexmk-xelatex-biber",
+          "reason": "preview-not-ready",
+          "pages": 205,
+          "synctex": true,
+          "referenceStatus": "native",
+          "newNativeCalls": 1,
+          "bodyCurrent": true,
+          "referencesCurrent": true,
+          "timings": {
+            "snapshotMs": 68.07560000004014,
+            "latexmkMs": 45645.4645
+          },
+          "runs": [
+            "xelatex",
+            "xdvipdfmx"
+          ],
+          "cpuSeconds": 46.22314724532174
+        },
+        {
+          "label": "unchanged",
+          "totalMs": 894,
+          "status": "skipped",
+          "backend": "latexmk-xelatex-biber",
+          "reason": "native-cache",
+          "pages": 205,
+          "synctex": true,
+          "referenceStatus": "native",
+          "newNativeCalls": 0,
+          "bodyCurrent": true,
+          "referencesCurrent": true,
+          "cpuSeconds": 0.9838125747552908
+        }
+      ]
+    }
+  ]
+}

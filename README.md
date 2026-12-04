@@ -78,7 +78,7 @@ GUI 测试 profile 显式设置 `ReuseInstance = false`，并检查新窗口属�
 
 实测结论与资源表见 [对照报告](docs/comparison-report.md)。本论文中后段编辑有增量收益，文首及从零编译没有普遍优势；必须同时考虑常驻内存代价。
 
-当前三种保存模式的短篇 pdfLaTeX、短篇 XeLaTeX、整篇博论对照见[模式测评](docs/mode-benchmark-report.md)，包含文献修改、各位置编辑、失去常驻状态、无变化请求和显式跳转。`just benchmark-modes '<staged thesis directory>'` 串行复现，论文与原始结果只写 `.runtime`。
+三种保存模式修复前的短篇 pdfLaTeX、短篇 XeLaTeX、整篇博论对照见[模式测评](docs/mode-benchmark-report.md)，包含文献修改、各位置编辑、失去常驻状态、无变化请求和显式跳转。当前行为见[智能构建](docs/smart-build.md)，结果见[共享状态与收敛修复报告](docs/hybrid-fix-report.md)。`just benchmark-modes '<staged thesis directory>'` 可测当前实现，结果不会与旧版预览收敛程度相同；论文与原始结果只写 `.runtime`。
 
 `scripts/compare-probe.cjs` 对同一 staged 副本预置文首、中间、末尾三个等长标记。支持 `xelatex`（直接运行 xelatex.exe -no-pdf，再直接运行 xdvipdfmx.exe）、`texyon`（一次常驻进程）、`latexmk`（日常自动多轮构建）。每个模式在自己的目录中生成辅助文件，修改原论文前必须先制作副本。
 
@@ -98,9 +98,9 @@ set FONTCONFIG_FILE=E:\Runtime\texlive\2024\texmf-var\fonts\conf\fonts.conf
 
 ## 实现文件
 
-新增[智能构建实验入口](docs/smart-build.md)：默认 auto 将正式构建交给 latexmk / XeLaTeX，预览交给 TeXyoN；含文献正文编辑复用已有 bbl 和常驻引擎，文献变化再触发完整调度。支持磁盘保存监听、连续请求合并、仅同步变化文本和空闲释放引擎。支持纯 latexmk 路线及显式原生 `fullPass/rerun` 收敛检查；预览不保证引用已收敛。
+新增[智能构建实验入口](docs/smart-build.md)：auto 首先交付 latexmk 完整结果，空闲时在预算内准备 TeXyoN，只有通过 `fullPass/rerun` 收敛检查的预览才会发布。文献更新直接返回原生结果；Helix 保存与跳转共享原生辅助状态和发布路径。支持磁盘保存监听、连续请求合并、仅同步变化文本和空闲释放引擎。纯 TeXyoN 的自备 bbl 仍不能证明文献源已更新。
 
-配置 `engine` 可选 `xelatex`（默认）、`pdflatex`、`lualatex`。后两者走对应的 latexmk 模式，共享调度优化，不使用 TeXyoN 增量排版。渲染资产变动不再单独触发文献完整构建，仍会使预览与正式构建缓存失效。
+配置 `engine` 可选 `xelatex`（默认）、`pdflatex`、`lualatex`。后两者走对应的 latexmk 模式，共享调度优化，不使用 TeXyoN。资产和文献变化保守使用原生构建，由 latexmk 判断需要重新运行的规则。
 
 - `scripts/setup.ps1`：固定版本下载和校验。
 - `scripts/probe.cjs`：引擎排版／PDF 导出测量。

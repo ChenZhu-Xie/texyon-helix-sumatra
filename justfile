@@ -20,3 +20,13 @@ live sample sumatra:
 # Serial actual-service comparison; sources and all outputs stay in .runtime.
 benchmark-modes thesis_stage:
     pwsh -NoProfile -File scripts/run-mode-benchmark.ps1 -ThesisStage '{{thesis_stage}}'
+
+# Run each recipe serially; binaries and logs stay local.
+test-build:
+    .runtime/bounded-runner.exe 4096 240 .runtime/test-build node.exe scripts/smart-build-test.cjs
+
+test-service:
+    .runtime/bounded-runner.exe 4096 120 .runtime/test-service node.exe scripts/helix-build-service-test.cjs
+
+test-watch:
+    .runtime/bounded-runner.exe 4096 120 .runtime/test-watch node.exe scripts/smart-watch-test.cjs
