@@ -128,7 +128,14 @@ class SmartBuild {
    return {status:'built',backend:this.cache.backend,elapsedMs:Date.now()-start,timings,warnings:this.cache.warnings,runs,log,output:this.output};
   }
   const changed=this.last?Object.keys({...this.last.manifest,...s.manifest}).filter(n=>this.last.manifest[n]!==s.manifest[n]):[];
-  if(!this.engine||changed.some(n=>!n.endsWith('.tex')||!s.files[n])||(this.last&&this.last.contextKey!==s.contextKey))await this.start(s);
+  const restartReasons=[];
+  if(!this.engine)restartReasons.push('no-resident-engine');
+  if(changed.some(n=>!s.files[n]))restartReasons.push('source-deleted');
+  if(changed.some(n=>!n.endsWith('.tex')))restartReasons.push('non-tex-input-changed');
+  if(this.last&&this.last.contextKey!==s.contextKey)restartReasons.push('external-input-or-context-changed');
+  const lifecycle={action:restartReasons.length?'started':'reused',reasons:restartReasons,changedFiles:changed};
+  if(restartReasons.length){const openedAt=performance.now();await this.start(s);timings.engineStartMs=performance.now()-openedAt;}
+  timings.lifecycle=lifecycle;
   // Bibliography bytes were installed before opening this session.
   if(s.bibliography&&!bibliographyReady())throw Error('Bibliography baseline unavailable');
   const syncStart=performance.now(),texts={},files={};let syncedBytes=0;

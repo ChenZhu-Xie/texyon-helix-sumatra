@@ -3,8 +3,9 @@ const {SmartBuild}=require('./smart-build.cjs');
 
 // At most one active build and one pending request. Final dominates preview.
 class BuildScheduler {
- constructor(builder,{debounceMs=300,idleMs=300000,onResult=()=>{},onError=()=>{}}={}){
-  Object.assign(this,{builder,debounceMs,idleMs,onResult,onError});this.pending=null;this.active=null;this.stopped=false;
+ constructor(builder,{debounceMs=300,idleMs=null,warmIdleMs=1800000,constrainedIdleMs=300000,retainFreeMiB=8192,releaseFreeMiB=5120,freeMiB=()=>os.freemem()/1048576,now=()=>Date.now(),onResult=()=>{},onError=()=>{}}={}){
+  for(const value of [debounceMs,warmIdleMs,constrainedIdleMs,retainFreeMiB,releaseFreeMiB,...(idleMs===null?[]:[idleMs])])if(!Number.isFinite(value)||value<0)throw Error('Invalid idle policy');
+  Object.assign(this,{builder,debounceMs,idleMs,warmIdleMs,constrainedIdleMs,retainFreeMiB,releaseFreeMiB,freeMiB,now,onResult,onError});this.pending=null;this.active=null;this.stopped=false;this.idleSince=this.now();
  }
  request(mode='preview'){
   if(this.stopped)return;
@@ -23,12 +24,20 @@ class BuildScheduler {
   })();
   await this.active;this.active=null;
   if(this.pending&&!this.stopped){clearTimeout(this.timer);this.timer=setTimeout(()=>this.drain(),this.debounceMs);}
-  else if(this.idleMs>0&&!this.stopped)this.idleTimer=setTimeout(()=>this.release(),this.idleMs);
+  else if(!this.stopped){this.idleSince=this.now();if(this.idleMs>0)this.idleTimer=setTimeout(()=>this.checkIdle(),this.idleMs);}
  }
- async release(){
+ async checkIdle(){
   if(this.active||this.pending||this.stopped||!this.builder.engine)return;
-  this.active=this.builder.close();try{await this.active;}catch(e){this.onError(e);}finally{this.active=null;}
-  this.onResult({status:'engine-released'});
+  const freeMiB=this.freeMiB(),idleForMs=this.now()-this.idleSince;
+  if(freeMiB<this.releaseFreeMiB)return this.release('memory-pressure',{freeMiB,idleForMs});
+  const limit=this.idleMs===null?(freeMiB>=this.retainFreeMiB?this.warmIdleMs:this.constrainedIdleMs):this.idleMs;
+  if(limit>0&&idleForMs>=limit)return this.release(this.idleMs===null?'adaptive-idle':'fixed-idle',{freeMiB,idleForMs,idleLimitMs:limit});
+ }
+ async release(reason='manual',details={}){
+  if(this.active||this.pending||this.stopped||!this.builder.engine)return;
+  const start=this.now();let released=false;
+  this.active=this.builder.close();try{await this.active;released=true;}catch(e){this.onError(e);}finally{this.active=null;}
+  if(released)this.onResult({status:'engine-released',reason,elapsedMs:this.now()-start,...details});
   if(this.pending)this.timer=setTimeout(()=>this.drain(),this.debounceMs);
  }
  async stop(){this.stopped=true;this.pending=null;clearTimeout(this.timer);clearTimeout(this.idleTimer);await this.active;await this.builder.close();}
@@ -51,7 +60,7 @@ function watch(config,{onResult=r=>console.log(JSON.stringify(r)),onError=e=>con
  }));
  for(const w of watchers)w.on('error',onError);
  // Release idle memory before the job protector's 4 GiB free-memory threshold.
- const memoryTimer=setInterval(()=>{if(os.freemem()<5*1024**3)void scheduler.release();},5000);
+ const memoryTimer=setInterval(()=>void scheduler.checkIdle(),5000);
  scheduler.request();
  return {builder,scheduler,stop,commandFile};
 }

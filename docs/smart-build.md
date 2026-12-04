@@ -67,7 +67,7 @@ set FONTCONFIG_FILE=E:\Runtime\texlive\2024\texmf-var\fonts\conf\fonts.conf
 
 向输出旁 `.smart-build-<文件名>/request.json` 写入 `{"id":1,"mode":"final"}` 可请求正式构建，mode 也可为 preview 或 stop。每次使用不同 id；推荐先写临时文件再重命名为 request.json。stop 等当前任务结束后关闭服务。不通过 stdin 控制，因为保护器关闭了子进程 stdin。不要让多个监听实例管理同一个输出；也不要同时以 CLI 操作同一输出，正式请求通过 request.json 发送。
 
-默认空闲五分钟释放引擎；每五秒检查系统空闲物理内存，低于 5 GiB 时尝试释放未在编译的引擎。正在编译时由保护器的 4 GiB 系统余量和 Job 内存上限兜底。尚未实现运行中无损切换后端；需要稳定低内存时配置 route=latexmk。监听只覆盖源目录，项目外依赖变化需要显式请求构建；构建时仍校验已跟踪的外部依赖。监听错误写 stderr，不保证网络目录文件事件可靠。
+默认采用自适应空闲策略，每五秒检查：可用物理内存至少 8 GiB 时保留引擎最多 30 分钟；低于 8 GiB 时空闲 5 分钟释放；低于 5 GiB 时尝试立即释放未在编译且无待执行请求的引擎。这是可配置的启发式策略，未宣称阈值最优。显式 watch.idleMs 仍使用固定超时，0 禁用超时释放但保留内存压力释放。可配置 warmIdleMs、constrainedIdleMs、retainFreeMiB、releaseFreeMiB；省略 idleMs 或设为 null 才启用自适应策略。正在编译时由保护器的 4 GiB 系统余量和 Job 内存上限兜底。尚未实现运行中无损切换后端；需要稳定低内存时配置 route=latexmk。监听只覆盖源目录，项目外依赖变化需要显式请求构建；构建时仍校验已跟踪的外部依赖。监听错误写 stderr，不保证网络目录文件事件可靠。
 
 TeXyoN 协议仍发送完整文件 revision 表，但仅变化的 tex 更新 revision、传输文本和写入工作副本；首次会话发送全部文本。输入快照仍按内容哈希读取项目，未引入仅凭时间戳判断内容的缓存。过期预览在 compile 后、export 后分别检查：前者跳过导出，后者丢弃导出结果；保留已接受的引擎快照以便处理最新输入。PDF export 实现未改动。
 
@@ -124,3 +124,5 @@ TeXyoN 协议仍发送完整文件 revision 表，但仅变化的 tex 更新 rev
 新增条目的首次出现、标题替换后旧标题消失、新增引用后新条目出现均经 PDF 文本断言通过。原论文仍缺 `OriginDependenceMaterial`、`berryChapterConicalDiffraction2007`，并有持续标签警告，所以结果均报告 warnings；这不等于修复了原论文所有引用。
 
 最终版本小样本回归也通过：`.runtime/smart-test-1796375565807`，保护器记录 `.runtime/smart-final-regression`；31.07 秒，峰值提交内存 423.65 MiB。包含文献 preview 读取新 bbl、真实原生 final/preview、5 次仍 rerun 的拒绝发布、失败保留 PDF、并发锁等断言。整篇论文测试在最后补充文件锁、工作区源文件清单及缓存上下文键之前运行；最后这些调度保护由本轮回归验证，未为纯调度调整重复整篇论文基准。
+
+调度生命周期诊断：原生构建结果 timings.lifecycle 记录 started/reused、重启原因及变化文件，timings.engineStartMs 记录会话启动耗时（不含首次 compile）。释放事件记录 reason、空闲时长、可用内存和关闭耗时。watch 的 stdout 由保护器在进程退出后保存到 stdout.log，未新增遥测服务。.runtime/adaptive-idle-test 回归通过，模拟时钟验证高内存保留、低内存缩短、压力释放及待执行任务保护；真实引擎验证启动/复用和固定超时释放，未做长时间真实空闲性能基准。

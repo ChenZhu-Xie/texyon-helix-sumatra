@@ -3,6 +3,14 @@ const {BuildScheduler,watch}=require('./smart-watch.cjs');
 const delay=ms=>new Promise(r=>setTimeout(r,ms));
 async function until(test){const start=Date.now();while(!test()){if(Date.now()-start>30000)throw Error('Timed out');await delay(20);}}
 (async()=>{
+ let clock=0,free=10000;const releases=[];
+ const fake={engine:{},close:async()=>{fake.engine=null;}};
+ const adaptive=new BuildScheduler(fake,{now:()=>clock,freeMiB:()=>free,onResult:r=>releases.push(r)});
+ clock=300001;await adaptive.checkIdle();assert.ok(fake.engine);
+ free=7000;await adaptive.checkIdle();assert.equal(fake.engine,null);assert.equal(releases[0].reason,'adaptive-idle');
+ fake.engine={};clock=1800001;free=10000;await adaptive.checkIdle();assert.equal(fake.engine,null);
+ fake.engine={};clock=1;free=5000;adaptive.pending='preview';await adaptive.checkIdle();assert.ok(fake.engine);
+ adaptive.pending=null;await adaptive.checkIdle();assert.equal(releases[2].reason,'memory-pressure');await adaptive.stop();
  let finish;const calls=[],results=[];
  const scheduler=new BuildScheduler({build:async mode=>{calls.push(mode);if(calls.length===1)await new Promise(r=>finish=r);return {status:'built'};},close:async()=>{}},{debounceMs:10,idleMs:0,onResult:r=>results.push(r),onError:e=>{throw e;}});
  for(let i=0;i<30;i++)scheduler.request();await until(()=>finish);
@@ -14,8 +22,10 @@ async function until(test){const start=Date.now();while(!test()){if(Date.now()-s
  const events=[],errors=[];const service=watch({root,primary:'main.tex',output:path.join(out,'main.pdf'),watch:{debounceMs:100,idleMs:1000}},{onResult:r=>events.push(r),onError:e=>errors.push(e)});
  try{
   await until(()=>events.some(r=>r.status==='built'));const first=service.builder.engine;
+  assert.equal(events.find(r=>r.status==='built').timings.lifecycle.action,'started');
   for(let i=0;i<10;i++)fs.writeFileSync(main,source('WatchBBBB'));
   await until(()=>events.filter(r=>r.status==='built').length===2);assert.equal(service.builder.engine,first);
+  assert.equal(events.filter(r=>r.status==='built')[1].timings.lifecycle.action,'reused');
   const text=require('node:child_process').execFileSync('pdftotext',[path.join(out,'main.preview.pdf'),'-'],{encoding:'utf8',windowsHide:true});assert.match(text,/WatchBBBB/);
   await until(()=>events.some(r=>r.status==='engine-released'));assert.equal(service.builder.engine,null);
   fs.writeFileSync(service.commandFile,JSON.stringify({id:1,mode:'final'}));
