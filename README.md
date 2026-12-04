@@ -74,7 +74,27 @@ GUI 测试 profile 显式设置 `ReuseInstance = false`，并检查新窗口属�
 
 离线重放其他 PDF 对时可传 `-Page 1 -ExpectedPages <页数>`，需要 `pdfinfo` 校验两份 PDF 的页数。`-PageLabel` 可指定与物理页序不同的工具栏标签（本次论文首页为空，使用 `-PageLabel ''`）；`-CaptureTop 180` 可排除临时缩放提示，默认只比较中间三分之一区域。`-FullWidthCapture` 仅用于必要时扩展截图区域，可能包含书签和提示。`-Live` 仍仅支持原 80 页样本。
 
-## 结构与后续边界
+## XeLaTeX / TeXyoN 对照与资源采样
+
+实测结论与资源表见 [对照报告](docs/comparison-report.md)。本论文中后段编辑有增量收益，文首及从零编译没有普遍优势；必须同时考虑常驻内存代价。
+
+`scripts/compare-probe.cjs` 对同一 staged 副本预置文首、中间、末尾三个等长标记。支持 `xelatex`（直接运行 xelatex.exe -no-pdf，再直接运行 xdvipdfmx.exe）、`texyon`（一次常驻进程）、`latexmk`（日常自动多轮构建）。每个模式在自己的目录中生成辅助文件，修改原论文前必须先制作副本。
+
+新增原生内存保护器 `scripts/bounded-runner.cs`，编译后直接执行 `.exe`，不需要 PowerShell 监控进程。以下是 cmd 命令行示例；二进制和结果只存 `.runtime`：
+
+```bat
+"%WINDIR%\Microsoft.NET\Framework64\v4.0.30319\csc.exe" /nologo /target:exe /platform:x64 /r:System.Web.Extensions.dll /out:.runtime\bounded-runner.exe scripts\bounded-runner.cs
+set FONTCONFIG_FILE=E:\Runtime\texlive\2024\texmf-var\fonts\conf\fonts.conf
+.runtime\bounded-runner.exe 4096 1200 .runtime\native-texyon-compare node.exe scripts\compare-probe.cjs .runtime\project-<时间戳>\project texyon
+```
+
+一次仅运行一个测试。将模式和结果目录分别换为 `xelatex`、`latexmk` 即可对比；输出目录应使用新名字，避免覆盖旧数据。使用 latexmk 前还须把论文的 `referfence` 目录复制到 staged 项目，供 Biber 使用。脚本没有自动补齐所有任意项目依赖的能力。
+
+原生保护器维持 4 GiB 系统物理内存余量，进程树提交内存上限不得超过 4 GiB；使用 Windows API 每 250 ms 记录累计 CPU 时间、进程私有内存、工作集和活动进程数。`resources.csv` 用于阶段分析，`result.json` 包含整体峰值和 CPU 总量。工作集相加可能重复计算共享页；提交内存与物理内存不能混为一谈。
+
+`node scripts/summarize-comparison.cjs <原生保护器结果目录> ...` 输出带各阶段 CPU/内存指标的 JSON；CPU 秒用采样边界插值估算。平均核心数 = CPU 秒 / 墙钟秒，整机百分比还需除以逻辑处理器数。三秒等待区间用于观察常驻内存，未计入编辑耗时。
+
+## 实现文件
 
 - `scripts/setup.ps1`：固定版本下载和校验。
 - `scripts/probe.cjs`：引擎排版／PDF 导出测量。

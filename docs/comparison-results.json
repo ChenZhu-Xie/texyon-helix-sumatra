@@ -1,0 +1,1300 @@
+{
+  "sampling": "250 ms job-wide cumulative CPU, summed process working sets and private bytes. Phase CPU interpolated at boundaries; shared pages may be counted more than once in summed working sets.",
+  "runs": [
+    {
+      "mode": "xelatex",
+      "passed": true,
+      "initialSourceSha256": "a6e6e137980d45d607cfbd1192e6373e425432e143343b6ea3193448d82f9246",
+      "runner": {
+        "memoryLimitMiB": 4096,
+        "reserveMiB": 4096,
+        "verifiedLimitFlags": 8704,
+        "exitCode": 0,
+        "elapsedSeconds": 342.2147179,
+        "cpuSeconds": 334.109375,
+        "sampledPeakWorkingSetMiB": 378.625,
+        "sampledPeakPrivateMiB": 447.953125,
+        "logicalProcessors": 32,
+        "peakJobMiB": 447.97265625,
+        "reason": "completed"
+      },
+      "idle": {
+        "cpuSeconds": 0.06903828015296654,
+        "averageCores": 0.022905866009610663,
+        "machineCpuPercent": 0.07158083128003333,
+        "peakPrivateMiB": 30.168,
+        "peakWorkingSetMiB": 52.699
+      },
+      "rows": [
+        {
+          "label": "initial",
+          "startEpochMs": 1796372688914,
+          "endEpochMs": 1796372722865.6619,
+          "compileMs": 28835.0119,
+          "exportMs": 5116.6499,
+          "totalMs": 33951.6618,
+          "pdfPages": 193,
+          "textSha256": "5f87035183536adce90650784c44196ebebb9a386faba74fb8270041b7c2362c",
+          "markerPages": [
+            {
+              "token": "BENCHSTARTAAAA",
+              "page": 11
+            },
+            {
+              "token": "BENCHMIDDLEAAAA",
+              "page": 82
+            },
+            {
+              "token": "BENCHENDAAAA",
+              "page": 193
+            }
+          ],
+          "pdfBytes": 28485522,
+          "resources": {
+            "cpuSeconds": 33.55768968583889,
+            "averageCores": 0.9883960855595435,
+            "machineCpuPercent": 3.0887377673735736,
+            "peakPrivateMiB": 439.289,
+            "peakWorkingSetMiB": 364.559
+          },
+          "compileResources": {
+            "cpuSeconds": 28.47003601702158,
+            "averageCores": 0.9873426116022164,
+            "machineCpuPercent": 3.085445661256926,
+            "peakPrivateMiB": 439.289,
+            "peakWorkingSetMiB": 364.559
+          },
+          "exportResources": {
+            "cpuSeconds": 5.087653668817303,
+            "averageCores": 0.9943329651080555,
+            "machineCpuPercent": 3.1072905159626734,
+            "peakPrivateMiB": 277.617,
+            "peakWorkingSetMiB": 286.734
+          }
+        },
+        {
+          "label": "warm-1",
+          "startEpochMs": 1796372724049,
+          "endEpochMs": 1796372760757.7366,
+          "compileMs": 31267.671000000002,
+          "exportMs": 5441.065699999992,
+          "totalMs": 36708.736699999994,
+          "pdfPages": 205,
+          "textSha256": "d676967c0991b0eebb797298428df97dfb373836b37c8ea588b3514cde8d2fa0",
+          "markerPages": [
+            {
+              "token": "BENCHSTARTAAAA",
+              "page": 13
+            },
+            {
+              "token": "BENCHMIDDLEAAAA",
+              "page": 88
+            },
+            {
+              "token": "BENCHENDAAAA",
+              "page": 205
+            }
+          ],
+          "pdfBytes": 28718225,
+          "resources": {
+            "cpuSeconds": 35.89767737833992,
+            "averageCores": 0.9779055541089235,
+            "machineCpuPercent": 3.055954856590386,
+            "peakPrivateMiB": 444.109,
+            "peakWorkingSetMiB": 374.633
+          },
+          "compileResources": {
+            "cpuSeconds": 30.69490746358035,
+            "averageCores": 0.9816819283816316,
+            "machineCpuPercent": 3.067756026192599,
+            "peakPrivateMiB": 444.109,
+            "peakWorkingSetMiB": 374.633
+          },
+          "exportResources": {
+            "cpuSeconds": 5.202769914759571,
+            "averageCores": 0.9562042119405447,
+            "machineCpuPercent": 2.9881381623142023,
+            "peakPrivateMiB": 280.895,
+            "peakWorkingSetMiB": 292.387
+          }
+        },
+        {
+          "label": "warm-2",
+          "startEpochMs": 1796372762031,
+          "endEpochMs": 1796372798264.0154,
+          "compileMs": 31026.247400000007,
+          "exportMs": 5206.768100000001,
+          "totalMs": 36233.01550000001,
+          "pdfPages": 205,
+          "textSha256": "11e1a01262b87404fb677cee8140423d0dd128e14dae5e8168268ced1bb3247b",
+          "markerPages": [
+            {
+              "token": "BENCHSTARTAAAA",
+              "page": 13
+            },
+            {
+              "token": "BENCHMIDDLEAAAA",
+              "page": 88
+            },
+            {
+              "token": "BENCHENDAAAA",
+              "page": 205
+            }
+          ],
+          "pdfBytes": 28718359,
+          "resources": {
+            "cpuSeconds": 35.57375501812109,
+            "averageCores": 0.9818049821189724,
+            "machineCpuPercent": 3.068140569121789,
+            "peakPrivateMiB": 446.246,
+            "peakWorkingSetMiB": 377.27
+          },
+          "compileResources": {
+            "cpuSeconds": 30.480420141465956,
+            "averageCores": 0.9824075671332348,
+            "machineCpuPercent": 3.070023647291359,
+            "peakPrivateMiB": 446.246,
+            "peakWorkingSetMiB": 377.27
+          },
+          "exportResources": {
+            "cpuSeconds": 5.093334876655135,
+            "averageCores": 0.9782142802782058,
+            "machineCpuPercent": 3.056919625869393,
+            "peakPrivateMiB": 283.004,
+            "peakWorkingSetMiB": 291.609
+          }
+        },
+        {
+          "label": "end-1",
+          "startEpochMs": 1796372802547,
+          "endEpochMs": 1796372838760.1172,
+          "compileMs": 31127.131100000013,
+          "exportMs": 5085.986199999985,
+          "totalMs": 36213.1173,
+          "pdfPages": 205,
+          "textSha256": "9da4763ff82173ec258691e531f64eba61ed0601c31c91f6eaf53adb9baefcab",
+          "markerPages": [
+            {
+              "token": "BENCHSTARTAAAA",
+              "page": 13
+            },
+            {
+              "token": "BENCHMIDDLEAAAA",
+              "page": 88
+            },
+            {
+              "token": "BENCHENDBBBB",
+              "page": 205
+            }
+          ],
+          "pdfBytes": 28718351,
+          "resources": {
+            "cpuSeconds": 35.60168501877985,
+            "averageCores": 0.9831157266701357,
+            "machineCpuPercent": 3.072236645844174,
+            "peakPrivateMiB": 447.582,
+            "peakWorkingSetMiB": 377.934
+          },
+          "compileResources": {
+            "cpuSeconds": 30.51550846308669,
+            "averageCores": 0.9803508187633824,
+            "machineCpuPercent": 3.06359630863557,
+            "peakPrivateMiB": 447.582,
+            "peakWorkingSetMiB": 377.934
+          },
+          "exportResources": {
+            "cpuSeconds": 5.086176555693157,
+            "averageCores": 1.0000374503008143,
+            "machineCpuPercent": 3.1251170321900448,
+            "peakPrivateMiB": 284.531,
+            "peakWorkingSetMiB": 298.297
+          }
+        },
+        {
+          "label": "middle-1",
+          "startEpochMs": 1796372840022,
+          "endEpochMs": 1796372875540.007,
+          "compileMs": 30248.47080000001,
+          "exportMs": 5269.536199999973,
+          "totalMs": 35518.00699999998,
+          "pdfPages": 205,
+          "textSha256": "c2f3a8b786a5113dbd9154a05efdd67906d2f3470f08a3523896ae5f6377db36",
+          "markerPages": [
+            {
+              "token": "BENCHSTARTAAAA",
+              "page": 13
+            },
+            {
+              "token": "BENCHMIDDLEBBBB",
+              "page": 88
+            },
+            {
+              "token": "BENCHENDBBBB",
+              "page": 205
+            }
+          ],
+          "pdfBytes": 28718326,
+          "resources": {
+            "cpuSeconds": 34.99830888219134,
+            "averageCores": 0.9853680360861721,
+            "machineCpuPercent": 3.0792751127692877,
+            "peakPrivateMiB": 447.516,
+            "peakWorkingSetMiB": 377.879
+          },
+          "compileResources": {
+            "cpuSeconds": 29.85905088950946,
+            "averageCores": 0.9871259668815155,
+            "machineCpuPercent": 3.084768646504736,
+            "peakPrivateMiB": 447.516,
+            "peakWorkingSetMiB": 377.879
+          },
+          "exportResources": {
+            "cpuSeconds": 5.139257992681877,
+            "averageCores": 0.9752770689958542,
+            "machineCpuPercent": 3.0477408406120445,
+            "peakPrivateMiB": 284.676,
+            "peakWorkingSetMiB": 296.484
+          }
+        },
+        {
+          "label": "start-1",
+          "startEpochMs": 1796372876786,
+          "endEpochMs": 1796372912565.3245,
+          "compileMs": 30599.730700000015,
+          "exportMs": 5179.593800000002,
+          "totalMs": 35779.32450000002,
+          "pdfPages": 205,
+          "textSha256": "064a6001e2fef021cec48db4e90aff5e4a8d1c8bf363df044ce2bbe88a66f3a7",
+          "markerPages": [
+            {
+              "token": "BENCHSTARTBBBB",
+              "page": 13
+            },
+            {
+              "token": "BENCHMIDDLEBBBB",
+              "page": 88
+            },
+            {
+              "token": "BENCHENDBBBB",
+              "page": 205
+            }
+          ],
+          "pdfBytes": 28718351,
+          "resources": {
+            "cpuSeconds": 35.37952079998064,
+            "averageCores": 0.9888258465213715,
+            "machineCpuPercent": 3.090080770379286,
+            "peakPrivateMiB": 447.82,
+            "peakWorkingSetMiB": 378.184
+          },
+          "compileResources": {
+            "cpuSeconds": 30.259280029373286,
+            "averageCores": 0.9888740627585354,
+            "machineCpuPercent": 3.090231446120423,
+            "peakPrivateMiB": 447.82,
+            "peakWorkingSetMiB": 378.184
+          },
+          "exportResources": {
+            "cpuSeconds": 5.120240770607353,
+            "averageCores": 0.9885409971790456,
+            "machineCpuPercent": 3.0891906161845175,
+            "peakPrivateMiB": 284.418,
+            "peakWorkingSetMiB": 293.141
+          }
+        },
+        {
+          "label": "end-2",
+          "startEpochMs": 1796372913766,
+          "endEpochMs": 1796372948718.92,
+          "compileMs": 29847.9822,
+          "exportMs": 5104.937799999985,
+          "totalMs": 34952.919999999984,
+          "pdfPages": 205,
+          "textSha256": "e4c20fb3d2c58174d8c615047334b7484745435f5ca0e3b992a37da437aec317",
+          "markerPages": [
+            {
+              "token": "BENCHSTARTBBBB",
+              "page": 13
+            },
+            {
+              "token": "BENCHMIDDLEBBBB",
+              "page": 88
+            },
+            {
+              "token": "BENCHENDAAAA",
+              "page": 205
+            }
+          ],
+          "pdfBytes": 28718355,
+          "resources": {
+            "cpuSeconds": 34.6578470246304,
+            "averageCores": 0.9915579900648034,
+            "machineCpuPercent": 3.0986187189525105,
+            "peakPrivateMiB": 447.953,
+            "peakWorkingSetMiB": 378.332
+          },
+          "compileResources": {
+            "cpuSeconds": 29.595102739372436,
+            "averageCores": 0.991527754309952,
+            "machineCpuPercent": 3.0985242322186,
+            "peakPrivateMiB": 447.953,
+            "peakWorkingSetMiB": 378.332
+          },
+          "exportResources": {
+            "cpuSeconds": 5.062744285257963,
+            "averageCores": 0.9917347750359755,
+            "machineCpuPercent": 3.0991711719874235,
+            "peakPrivateMiB": 284.555,
+            "peakWorkingSetMiB": 293.465
+          }
+        },
+        {
+          "label": "middle-2",
+          "startEpochMs": 1796372949977,
+          "endEpochMs": 1796372985158.204,
+          "compileMs": 30024.73919999998,
+          "exportMs": 5156.465000000026,
+          "totalMs": 35181.20420000001,
+          "pdfPages": 205,
+          "textSha256": "954072c48edebde747e0943a9bd16e7f23763ced8a57391dfabfee4248d2addc",
+          "markerPages": [
+            {
+              "token": "BENCHSTARTBBBB",
+              "page": 13
+            },
+            {
+              "token": "BENCHMIDDLEAAAA",
+              "page": 88
+            },
+            {
+              "token": "BENCHENDAAAA",
+              "page": 205
+            }
+          ],
+          "pdfBytes": 28718349,
+          "resources": {
+            "cpuSeconds": 34.86554855935864,
+            "averageCores": 0.9910277220389442,
+            "machineCpuPercent": 3.0969616313717006,
+            "peakPrivateMiB": 447.492,
+            "peakWorkingSetMiB": 378.137
+          },
+          "compileResources": {
+            "cpuSeconds": 29.763796253990705,
+            "averageCores": 0.9913090667805251,
+            "machineCpuPercent": 3.097840833689141,
+            "peakPrivateMiB": 447.492,
+            "peakWorkingSetMiB": 378.137
+          },
+          "exportResources": {
+            "cpuSeconds": 5.101752305367938,
+            "averageCores": 0.9893895255683984,
+            "machineCpuPercent": 3.091842267401245,
+            "peakPrivateMiB": 284.551,
+            "peakWorkingSetMiB": 297.516
+          }
+        },
+        {
+          "label": "start-2",
+          "startEpochMs": 1796372986406,
+          "endEpochMs": 1796373029727.5276,
+          "compileMs": 37753.00939999998,
+          "exportMs": 5568.518199999991,
+          "totalMs": 43321.52759999997,
+          "pdfPages": 205,
+          "textSha256": "11e1a01262b87404fb677cee8140423d0dd128e14dae5e8168268ced1bb3247b",
+          "markerPages": [
+            {
+              "token": "BENCHSTARTAAAA",
+              "page": 13
+            },
+            {
+              "token": "BENCHMIDDLEAAAA",
+              "page": 88
+            },
+            {
+              "token": "BENCHENDAAAA",
+              "page": 205
+            }
+          ],
+          "pdfBytes": 28718358,
+          "resources": {
+            "cpuSeconds": 42.38590099325984,
+            "averageCores": 0.9784027330815472,
+            "machineCpuPercent": 3.057508540879835,
+            "peakPrivateMiB": 447.566,
+            "peakWorkingSetMiB": 378.625
+          },
+          "compileResources": {
+            "cpuSeconds": 36.919719725696154,
+            "averageCores": 0.9779278577694842,
+            "machineCpuPercent": 3.056024555529638,
+            "peakPrivateMiB": 447.566,
+            "peakWorkingSetMiB": 378.625
+          },
+          "exportResources": {
+            "cpuSeconds": 5.466181267563684,
+            "averageCores": 0.9816222561151514,
+            "machineCpuPercent": 3.067569550359848,
+            "peakPrivateMiB": 284.438,
+            "peakWorkingSetMiB": 294.328
+          }
+        }
+      ]
+    },
+    {
+      "mode": "texyon",
+      "passed": true,
+      "initialSourceSha256": "a6e6e137980d45d607cfbd1192e6373e425432e143343b6ea3193448d82f9246",
+      "openMs": 153.7262,
+      "finalIncrementalMatchesFullText": true,
+      "runner": {
+        "memoryLimitMiB": 4096,
+        "reserveMiB": 4096,
+        "verifiedLimitFlags": 8704,
+        "exitCode": 0,
+        "elapsedSeconds": 317.72055,
+        "cpuSeconds": 307.46875,
+        "sampledPeakWorkingSetMiB": 3641.4765625,
+        "sampledPeakPrivateMiB": 3663.1171875,
+        "logicalProcessors": 32,
+        "peakJobMiB": 3663.1640625,
+        "reason": "completed"
+      },
+      "idle": {
+        "cpuSeconds": 0.0896678675742777,
+        "averageCores": 0.02974058626012527,
+        "machineCpuPercent": 0.09293933206289147,
+        "peakPrivateMiB": 3332.641,
+        "peakWorkingSetMiB": 3319.621
+      },
+      "rows": [
+        {
+          "label": "initial",
+          "startEpochMs": 1796372362055,
+          "endEpochMs": 1796372408628.3582,
+          "compileMs": 41221.469600000004,
+          "exportMs": 5351.888399999996,
+          "totalMs": 46573.358,
+          "reusedPrefix": false,
+          "shipouts": 193,
+          "checkpointBytes": 267090326,
+          "checkpointRungs": 60,
+          "pdfPages": 193,
+          "textSha256": "efb531854215c1eefe89eadd2ae3dae75eede5bf35180ce5758d4dd8f97c54fd",
+          "markerPages": [
+            {
+              "token": "BENCHSTARTAAAA",
+              "page": 11
+            },
+            {
+              "token": "BENCHMIDDLEAAAA",
+              "page": 82
+            },
+            {
+              "token": "BENCHENDAAAA",
+              "page": 193
+            }
+          ],
+          "pdfBytes": 28491528,
+          "resources": {
+            "cpuSeconds": 44.32116797990277,
+            "averageCores": 0.9516420918815295,
+            "machineCpuPercent": 2.9738815371297798,
+            "peakPrivateMiB": 3352.461,
+            "peakWorkingSetMiB": 3328.473
+          },
+          "compileResources": {
+            "cpuSeconds": 39.033534983372334,
+            "averageCores": 0.9469224526315699,
+            "machineCpuPercent": 2.959132664473656,
+            "peakPrivateMiB": 3023.27,
+            "peakWorkingSetMiB": 3015.352
+          },
+          "exportResources": {
+            "cpuSeconds": 5.287632996530434,
+            "averageCores": 0.9879938318444029,
+            "machineCpuPercent": 3.087480724513759,
+            "peakPrivateMiB": 3352.461,
+            "peakWorkingSetMiB": 3328.473
+          }
+        },
+        {
+          "label": "warm-1",
+          "startEpochMs": 1796372409890,
+          "endEpochMs": 1796372449506.4656,
+          "compileMs": 34166.543699999995,
+          "exportMs": 5449.922099999996,
+          "totalMs": 39616.46579999999,
+          "reusedPrefix": false,
+          "shipouts": 205,
+          "rerun": true,
+          "checkpointBytes": 265202726,
+          "checkpointRungs": 51,
+          "pdfPages": 205,
+          "textSha256": "f574168e3586ef4ede30321185ce317c79f88a84e81e60b1d9c908442417a820",
+          "markerPages": [
+            {
+              "token": "BENCHSTARTAAAA",
+              "page": 13
+            },
+            {
+              "token": "BENCHMIDDLEAAAA",
+              "page": 88
+            },
+            {
+              "token": "BENCHENDAAAA",
+              "page": 205
+            }
+          ],
+          "pdfBytes": 28728115,
+          "resources": {
+            "cpuSeconds": 38.41616225025838,
+            "averageCores": 0.969701907818969,
+            "machineCpuPercent": 3.0303184619342782,
+            "peakPrivateMiB": 3603.148,
+            "peakWorkingSetMiB": 3583.379
+          },
+          "compileResources": {
+            "cpuSeconds": 33.08958165950176,
+            "averageCores": 0.9684790463123967,
+            "machineCpuPercent": 3.0264970197262397,
+            "peakPrivateMiB": 3429.379,
+            "peakWorkingSetMiB": 3417.68
+          },
+          "exportResources": {
+            "cpuSeconds": 5.32658059075662,
+            "averageCores": 0.9773682472754016,
+            "machineCpuPercent": 3.0542757727356302,
+            "peakPrivateMiB": 3603.148,
+            "peakWorkingSetMiB": 3583.379
+          }
+        },
+        {
+          "label": "warm-2",
+          "startEpochMs": 1796372450823,
+          "endEpochMs": 1796372490166.4995,
+          "compileMs": 33747.325899999996,
+          "exportMs": 5596.173699999999,
+          "totalMs": 39343.499599999996,
+          "reusedPrefix": false,
+          "shipouts": 205,
+          "rerun": true,
+          "checkpointBytes": 265131448,
+          "checkpointRungs": 51,
+          "pdfPages": 205,
+          "textSha256": "e42425e66188de893633f7169ee25c4c345eed1610fb3e649dc327a1c8523bc8",
+          "markerPages": [
+            {
+              "token": "BENCHSTARTAAAA",
+              "page": 13
+            },
+            {
+              "token": "BENCHMIDDLEAAAA",
+              "page": 88
+            },
+            {
+              "token": "BENCHENDAAAA",
+              "page": 205
+            }
+          ],
+          "pdfBytes": 28728299,
+          "resources": {
+            "cpuSeconds": 38.64135389355387,
+            "averageCores": 0.9821534528733079,
+            "machineCpuPercent": 3.0692295402290872,
+            "peakPrivateMiB": 3608.613,
+            "peakWorkingSetMiB": 3591.141
+          },
+          "compileResources": {
+            "cpuSeconds": 33.13590322520601,
+            "averageCores": 0.9818823362823577,
+            "machineCpuPercent": 3.0683823008823676,
+            "peakPrivateMiB": 3469.098,
+            "peakWorkingSetMiB": 3455.254
+          },
+          "exportResources": {
+            "cpuSeconds": 5.505450668347862,
+            "averageCores": 0.9837884021510427,
+            "machineCpuPercent": 3.074338756722008,
+            "peakPrivateMiB": 3608.613,
+            "peakWorkingSetMiB": 3591.141
+          }
+        },
+        {
+          "label": "end-1",
+          "startEpochMs": 1796372494538,
+          "endEpochMs": 1796372500519.4053,
+          "compileMs": 226.77460000000428,
+          "exportMs": 5754.630700000009,
+          "totalMs": 5981.405300000013,
+          "reusedPrefix": true,
+          "shipouts": 3,
+          "checkpointBytes": 265131580,
+          "checkpointRungs": 51,
+          "pdfPages": 205,
+          "textSha256": "4ea7429fd4553c7a9b8f7cfd4cadd945f9f09147bdb60ea24e07b4ba0120a803",
+          "markerPages": [
+            {
+              "token": "BENCHSTARTAAAA",
+              "page": 13
+            },
+            {
+              "token": "BENCHMIDDLEAAAA",
+              "page": 88
+            },
+            {
+              "token": "BENCHENDBBBB",
+              "page": 205
+            }
+          ],
+          "pdfBytes": 28728299,
+          "resources": {
+            "cpuSeconds": 5.845004925988732,
+            "averageCores": 0.9771959362034035,
+            "machineCpuPercent": 3.053737300635636,
+            "peakPrivateMiB": 3610.215,
+            "peakWorkingSetMiB": 3586.895
+          },
+          "compileResources": {
+            "cpuSeconds": 0.17349318770180844,
+            "averageCores": 0.7650466285629162,
+            "machineCpuPercent": 2.390770714259113,
+            "peakPrivateMiB": 3366.23,
+            "peakWorkingSetMiB": 3351.637
+          },
+          "exportResources": {
+            "cpuSeconds": 5.671511738286924,
+            "averageCores": 0.9855561751040269,
+            "machineCpuPercent": 3.0798630472000843,
+            "peakPrivateMiB": 3610.215,
+            "peakWorkingSetMiB": 3586.895
+          }
+        },
+        {
+          "label": "middle-1",
+          "startEpochMs": 1796372501795,
+          "endEpochMs": 1796372524962.016,
+          "compileMs": 17790.730500000005,
+          "exportMs": 5376.285700000008,
+          "totalMs": 23167.016200000013,
+          "reusedPrefix": true,
+          "shipouts": 136,
+          "checkpointBytes": 265108306,
+          "checkpointRungs": 51,
+          "pdfPages": 205,
+          "textSha256": "29e107acddaa9f5d35cf11848ceba474aa22ce849480359f15a5a874fc47a0b8",
+          "markerPages": [
+            {
+              "token": "BENCHSTARTAAAA",
+              "page": 13
+            },
+            {
+              "token": "BENCHMIDDLEBBBB",
+              "page": 88
+            },
+            {
+              "token": "BENCHENDBBBB",
+              "page": 205
+            }
+          ],
+          "pdfBytes": 28728294,
+          "resources": {
+            "cpuSeconds": 22.906957886985055,
+            "averageCores": 0.9887746343756757,
+            "machineCpuPercent": 3.0899207324239866,
+            "peakPrivateMiB": 3609.762,
+            "peakWorkingSetMiB": 3593.875
+          },
+          "compileResources": {
+            "cpuSeconds": 17.635473931249322,
+            "averageCores": 0.9912731780309195,
+            "machineCpuPercent": 3.0977286813466236,
+            "peakPrivateMiB": 3514.086,
+            "peakWorkingSetMiB": 3482.172
+          },
+          "exportResources": {
+            "cpuSeconds": 5.271483955735732,
+            "averageCores": 0.9805066739892956,
+            "machineCpuPercent": 3.064083356216549,
+            "peakPrivateMiB": 3609.762,
+            "peakWorkingSetMiB": 3593.875
+          }
+        },
+        {
+          "label": "start-1",
+          "startEpochMs": 1796372526275,
+          "endEpochMs": 1796372565085.435,
+          "compileMs": 33108.62760000001,
+          "exportMs": 5701.807399999991,
+          "totalMs": 38810.435,
+          "reusedPrefix": false,
+          "shipouts": 205,
+          "checkpointBytes": 265150118,
+          "checkpointRungs": 54,
+          "pdfPages": 205,
+          "textSha256": "7c350fc511c4fc3f1e0dd11194fdc0c585b5e2afac2bf3311f7f6b6ee6032da5",
+          "markerPages": [
+            {
+              "token": "BENCHSTARTBBBB",
+              "page": 13
+            },
+            {
+              "token": "BENCHMIDDLEBBBB",
+              "page": 88
+            },
+            {
+              "token": "BENCHENDBBBB",
+              "page": 205
+            }
+          ],
+          "pdfBytes": 28728300,
+          "resources": {
+            "cpuSeconds": 38.149262737690805,
+            "averageCores": 0.9829640579935591,
+            "machineCpuPercent": 3.071762681229872,
+            "peakPrivateMiB": 3651.477,
+            "peakWorkingSetMiB": 3629.371
+          },
+          "compileResources": {
+            "cpuSeconds": 32.707522233870634,
+            "averageCores": 0.9878851683166759,
+            "machineCpuPercent": 3.0871411509896123,
+            "peakPrivateMiB": 3518.988,
+            "peakWorkingSetMiB": 3507.969
+          },
+          "exportResources": {
+            "cpuSeconds": 5.441740503820171,
+            "averageCores": 0.9543886960376685,
+            "machineCpuPercent": 2.982464675117714,
+            "peakPrivateMiB": 3651.477,
+            "peakWorkingSetMiB": 3629.371
+          }
+        },
+        {
+          "label": "end-2",
+          "startEpochMs": 1796372566469,
+          "endEpochMs": 1796372572350.1704,
+          "compileMs": 351.6506999999983,
+          "exportMs": 5529.519900000014,
+          "totalMs": 5881.170600000012,
+          "reusedPrefix": true,
+          "shipouts": 5,
+          "checkpointBytes": 264983406,
+          "checkpointRungs": 51,
+          "pdfPages": 205,
+          "textSha256": "b50559d554dc5eb51d619915779a6697b56907593f3ab137f0b73ec9e77777e6",
+          "markerPages": [
+            {
+              "token": "BENCHSTARTBBBB",
+              "page": 13
+            },
+            {
+              "token": "BENCHMIDDLEBBBB",
+              "page": 88
+            },
+            {
+              "token": "BENCHENDAAAA",
+              "page": 205
+            }
+          ],
+          "pdfBytes": 28728300,
+          "resources": {
+            "cpuSeconds": 5.763673233818281,
+            "averageCores": 0.9800214637319363,
+            "machineCpuPercent": 3.0625670741623012,
+            "peakPrivateMiB": 3643.773,
+            "peakWorkingSetMiB": 3624.121
+          },
+          "compileResources": {
+            "cpuSeconds": 0.36577979177226894,
+            "averageCores": 1.0401795293674387,
+            "machineCpuPercent": 3.250561029273246,
+            "peakPrivateMiB": 3431.121,
+            "peakWorkingSetMiB": 3414.273
+          },
+          "exportResources": {
+            "cpuSeconds": 5.397893442046012,
+            "averageCores": 0.9761957025761221,
+            "machineCpuPercent": 3.0506115705503816,
+            "peakPrivateMiB": 3643.773,
+            "peakWorkingSetMiB": 3624.121
+          }
+        },
+        {
+          "label": "middle-2",
+          "startEpochMs": 1796372573614,
+          "endEpochMs": 1796372598224.7485,
+          "compileMs": 19256.195799999987,
+          "exportMs": 5354.5527,
+          "totalMs": 24610.748499999987,
+          "reusedPrefix": true,
+          "shipouts": 145,
+          "checkpointBytes": 265322784,
+          "checkpointRungs": 51,
+          "pdfPages": 205,
+          "textSha256": "d80791e0cecd305326d231a41fe97d3089658a52912d9a03080f4e9062c7d664",
+          "markerPages": [
+            {
+              "token": "BENCHSTARTBBBB",
+              "page": 13
+            },
+            {
+              "token": "BENCHMIDDLEAAAA",
+              "page": 88
+            },
+            {
+              "token": "BENCHENDAAAA",
+              "page": 205
+            }
+          ],
+          "pdfBytes": 28728301,
+          "resources": {
+            "cpuSeconds": 24.17025671513531,
+            "averageCores": 0.9821016488225986,
+            "machineCpuPercent": 3.0690676525706206,
+            "peakPrivateMiB": 3646.965,
+            "peakWorkingSetMiB": 3632.691
+          },
+          "compileResources": {
+            "cpuSeconds": 18.893322190394457,
+            "averageCores": 0.9811554881275112,
+            "machineCpuPercent": 3.0661109003984723,
+            "peakPrivateMiB": 3548.188,
+            "peakWorkingSetMiB": 3536.469
+          },
+          "exportResources": {
+            "cpuSeconds": 5.276934524740852,
+            "averageCores": 0.9855042589951806,
+            "machineCpuPercent": 3.0797008093599394,
+            "peakPrivateMiB": 3646.965,
+            "peakWorkingSetMiB": 3632.691
+          }
+        },
+        {
+          "label": "start-2",
+          "startEpochMs": 1796372599487,
+          "endEpochMs": 1796372638306.1506,
+          "compileMs": 33319.67300000004,
+          "exportMs": 5499.477799999993,
+          "totalMs": 38819.15080000003,
+          "reusedPrefix": false,
+          "shipouts": 205,
+          "checkpointBytes": 265150118,
+          "checkpointRungs": 54,
+          "pdfPages": 205,
+          "textSha256": "e42425e66188de893633f7169ee25c4c345eed1610fb3e649dc327a1c8523bc8",
+          "markerPages": [
+            {
+              "token": "BENCHSTARTAAAA",
+              "page": 13
+            },
+            {
+              "token": "BENCHMIDDLEAAAA",
+              "page": 88
+            },
+            {
+              "token": "BENCHENDAAAA",
+              "page": 205
+            }
+          ],
+          "pdfBytes": 28728299,
+          "resources": {
+            "cpuSeconds": 38.16556881312411,
+            "averageCores": 0.9831634177730777,
+            "machineCpuPercent": 3.072385680540868,
+            "peakPrivateMiB": 3616.977,
+            "peakWorkingSetMiB": 3602
+          },
+          "compileResources": {
+            "cpuSeconds": 32.70703906053248,
+            "averageCores": 0.9816134440031572,
+            "machineCpuPercent": 3.0675420125098665,
+            "peakPrivateMiB": 3523.391,
+            "peakWorkingSetMiB": 3510.621
+          },
+          "exportResources": {
+            "cpuSeconds": 5.45852975259163,
+            "averageCores": 0.992554240620128,
+            "machineCpuPercent": 3.1017320019378998,
+            "peakPrivateMiB": 3616.977,
+            "peakWorkingSetMiB": 3602
+          }
+        },
+        {
+          "label": "final-full",
+          "startEpochMs": 1796372639629,
+          "endEpochMs": 1796372677957.8184,
+          "compileMs": 32755.997399999993,
+          "exportMs": 5572.820999999996,
+          "totalMs": 38328.81839999999,
+          "reusedPrefix": false,
+          "shipouts": 205,
+          "rerun": false,
+          "checkpointBytes": 265131448,
+          "checkpointRungs": 51,
+          "pdfPages": 205,
+          "textSha256": "e42425e66188de893633f7169ee25c4c345eed1610fb3e649dc327a1c8523bc8",
+          "markerPages": [
+            {
+              "token": "BENCHSTARTAAAA",
+              "page": 13
+            },
+            {
+              "token": "BENCHMIDDLEAAAA",
+              "page": 88
+            },
+            {
+              "token": "BENCHENDAAAA",
+              "page": 205
+            }
+          ],
+          "pdfBytes": 28728299,
+          "resources": {
+            "cpuSeconds": 37.83030976526186,
+            "averageCores": 0.986993896095646,
+            "machineCpuPercent": 3.084355925298894,
+            "peakPrivateMiB": 3663.117,
+            "peakWorkingSetMiB": 3641.477
+          },
+          "compileResources": {
+            "cpuSeconds": 32.34653984900024,
+            "averageCores": 0.9874997710641459,
+            "machineCpuPercent": 3.085936784575456,
+            "peakPrivateMiB": 3592.211,
+            "peakWorkingSetMiB": 3579.672
+          },
+          "exportResources": {
+            "cpuSeconds": 5.483769916261622,
+            "averageCores": 0.9840204578717991,
+            "machineCpuPercent": 3.0750639308493724,
+            "peakPrivateMiB": 3663.117,
+            "peakWorkingSetMiB": 3641.477
+          }
+        }
+      ]
+    },
+    {
+      "mode": "latexmk",
+      "passed": true,
+      "initialSourceSha256": "a6e6e137980d45d607cfbd1192e6373e425432e143343b6ea3193448d82f9246",
+      "runner": {
+        "memoryLimitMiB": 4096,
+        "reserveMiB": 4096,
+        "verifiedLimitFlags": 8704,
+        "exitCode": 0,
+        "elapsedSeconds": 442.55952809999997,
+        "cpuSeconds": 430.21875,
+        "sampledPeakWorkingSetMiB": 430.87890625,
+        "sampledPeakPrivateMiB": 490.84765625,
+        "logicalProcessors": 32,
+        "peakJobMiB": 490.8671875,
+        "reason": "completed"
+      },
+      "idle": {
+        "cpuSeconds": 0.10853693229864803,
+        "averageCores": 0.03607076513747027,
+        "machineCpuPercent": 0.11272114105459459,
+        "peakPrivateMiB": 28.008,
+        "peakWorkingSetMiB": 44.379
+      },
+      "rows": [
+        {
+          "label": "initial",
+          "startEpochMs": 1796373038567,
+          "endEpochMs": 1796373197795.8708,
+          "compileMs": null,
+          "exportMs": null,
+          "totalMs": 159228.8708,
+          "pdfPages": 205,
+          "textSha256": "11e1a01262b87404fb677cee8140423d0dd128e14dae5e8168268ced1bb3247b",
+          "markerPages": [
+            {
+              "token": "BENCHSTARTAAAA",
+              "page": 13
+            },
+            {
+              "token": "BENCHMIDDLEAAAA",
+              "page": 88
+            },
+            {
+              "token": "BENCHENDAAAA",
+              "page": 205
+            }
+          ],
+          "pdfBytes": 28718348,
+          "resources": {
+            "cpuSeconds": 156.128022698286,
+            "averageCores": 0.9805258422371651,
+            "machineCpuPercent": 3.064143256991141,
+            "peakPrivateMiB": 488.426,
+            "peakWorkingSetMiB": 428.742
+          },
+          "compileResources": null,
+          "exportResources": null
+        },
+        {
+          "label": "warm-1",
+          "startEpochMs": 1796373199125,
+          "endEpochMs": 1796373199597.463,
+          "compileMs": null,
+          "exportMs": null,
+          "totalMs": 472.4630000000179,
+          "pdfPages": 205,
+          "textSha256": "11e1a01262b87404fb677cee8140423d0dd128e14dae5e8168268ced1bb3247b",
+          "markerPages": [
+            {
+              "token": "BENCHSTARTAAAA",
+              "page": 13
+            },
+            {
+              "token": "BENCHMIDDLEAAAA",
+              "page": 88
+            },
+            {
+              "token": "BENCHENDAAAA",
+              "page": 205
+            }
+          ],
+          "pdfBytes": 28718348,
+          "resources": {
+            "cpuSeconds": 0.46639709510660055,
+            "averageCores": 0.9871613291990503,
+            "machineCpuPercent": 3.0848791537470324,
+            "peakPrivateMiB": 48.793,
+            "peakWorkingSetMiB": 66.25
+          },
+          "compileResources": null,
+          "exportResources": null
+        },
+        {
+          "label": "end-1",
+          "startEpochMs": 1796373203865,
+          "endEpochMs": 1796373252213.6467,
+          "compileMs": null,
+          "exportMs": null,
+          "totalMs": 48348.64680000002,
+          "pdfPages": 205,
+          "textSha256": "9da4763ff82173ec258691e531f64eba61ed0601c31c91f6eaf53adb9baefcab",
+          "markerPages": [
+            {
+              "token": "BENCHSTARTAAAA",
+              "page": 13
+            },
+            {
+              "token": "BENCHMIDDLEAAAA",
+              "page": 88
+            },
+            {
+              "token": "BENCHENDBBBB",
+              "page": 205
+            }
+          ],
+          "pdfBytes": 28718350,
+          "resources": {
+            "cpuSeconds": 47.167061697302444,
+            "averageCores": 0.9755611560785156,
+            "machineCpuPercent": 3.048628612745361,
+            "peakPrivateMiB": 490.191,
+            "peakWorkingSetMiB": 430.262
+          },
+          "compileResources": null,
+          "exportResources": null
+        },
+        {
+          "label": "middle-1",
+          "startEpochMs": 1796373253553,
+          "endEpochMs": 1796373300355.3782,
+          "compileMs": null,
+          "exportMs": null,
+          "totalMs": 46802.37820000001,
+          "pdfPages": 205,
+          "textSha256": "c2f3a8b786a5113dbd9154a05efdd67906d2f3470f08a3523896ae5f6377db36",
+          "markerPages": [
+            {
+              "token": "BENCHSTARTAAAA",
+              "page": 13
+            },
+            {
+              "token": "BENCHMIDDLEBBBB",
+              "page": 88
+            },
+            {
+              "token": "BENCHENDBBBB",
+              "page": 205
+            }
+          ],
+          "pdfBytes": 28718334,
+          "resources": {
+            "cpuSeconds": 45.65997526557504,
+            "averageCores": 0.9755909218114922,
+            "machineCpuPercent": 3.0487216306609133,
+            "peakPrivateMiB": 490.426,
+            "peakWorkingSetMiB": 430.879
+          },
+          "compileResources": null,
+          "exportResources": null
+        },
+        {
+          "label": "start-1",
+          "startEpochMs": 1796373301793,
+          "endEpochMs": 1796373339678.4478,
+          "compileMs": null,
+          "exportMs": null,
+          "totalMs": 37885.44780000002,
+          "pdfPages": 205,
+          "textSha256": "064a6001e2fef021cec48db4e90aff5e4a8d1c8bf363df044ce2bbe88a66f3a7",
+          "markerPages": [
+            {
+              "token": "BENCHSTARTBBBB",
+              "page": 13
+            },
+            {
+              "token": "BENCHMIDDLEBBBB",
+              "page": 88
+            },
+            {
+              "token": "BENCHENDBBBB",
+              "page": 205
+            }
+          ],
+          "pdfBytes": 28718359,
+          "resources": {
+            "cpuSeconds": 37.200855713294345,
+            "averageCores": 0.9819299472172315,
+            "machineCpuPercent": 3.0685310850538485,
+            "peakPrivateMiB": 490.645,
+            "peakWorkingSetMiB": 430.57
+          },
+          "compileResources": null,
+          "exportResources": null
+        },
+        {
+          "label": "end-2",
+          "startEpochMs": 1796373340991,
+          "endEpochMs": 1796373386386.8167,
+          "compileMs": null,
+          "exportMs": null,
+          "totalMs": 45395.81679999997,
+          "pdfPages": 205,
+          "textSha256": "e4c20fb3d2c58174d8c615047334b7484745435f5ca0e3b992a37da437aec317",
+          "markerPages": [
+            {
+              "token": "BENCHSTARTBBBB",
+              "page": 13
+            },
+            {
+              "token": "BENCHMIDDLEBBBB",
+              "page": 88
+            },
+            {
+              "token": "BENCHENDAAAA",
+              "page": 205
+            }
+          ],
+          "pdfBytes": 28718354,
+          "resources": {
+            "cpuSeconds": 44.33617997957458,
+            "averageCores": 0.9766578343776324,
+            "machineCpuPercent": 3.052055732430101,
+            "peakPrivateMiB": 490.098,
+            "peakWorkingSetMiB": 430.633
+          },
+          "compileResources": null,
+          "exportResources": null
+        },
+        {
+          "label": "middle-2",
+          "startEpochMs": 1796373387615,
+          "endEpochMs": 1796373433088.1707,
+          "compileMs": null,
+          "exportMs": null,
+          "totalMs": 45473.17079999996,
+          "pdfPages": 205,
+          "textSha256": "954072c48edebde747e0943a9bd16e7f23763ced8a57391dfabfee4248d2addc",
+          "markerPages": [
+            {
+              "token": "BENCHSTARTBBBB",
+              "page": 13
+            },
+            {
+              "token": "BENCHMIDDLEAAAA",
+              "page": 88
+            },
+            {
+              "token": "BENCHENDAAAA",
+              "page": 205
+            }
+          ],
+          "pdfBytes": 28718350,
+          "resources": {
+            "cpuSeconds": 44.4028114000173,
+            "averageCores": 0.9764617413107869,
+            "machineCpuPercent": 3.051442941596209,
+            "peakPrivateMiB": 490.848,
+            "peakWorkingSetMiB": 430.625
+          },
+          "compileResources": null,
+          "exportResources": null
+        },
+        {
+          "label": "start-2",
+          "startEpochMs": 1796373434435,
+          "endEpochMs": 1796373479806.898,
+          "compileMs": null,
+          "exportMs": null,
+          "totalMs": 45371.89790000004,
+          "pdfPages": 205,
+          "textSha256": "11e1a01262b87404fb677cee8140423d0dd128e14dae5e8168268ced1bb3247b",
+          "markerPages": [
+            {
+              "token": "BENCHSTARTAAAA",
+              "page": 13
+            },
+            {
+              "token": "BENCHMIDDLEAAAA",
+              "page": 88
+            },
+            {
+              "token": "BENCHENDAAAA",
+              "page": 205
+            }
+          ],
+          "pdfBytes": 28718349,
+          "resources": {
+            "cpuSeconds": 44.42552706919463,
+            "averageCores": 0.9791419155292265,
+            "machineCpuPercent": 3.0598184860288327,
+            "peakPrivateMiB": 489.871,
+            "peakWorkingSetMiB": 430.754
+          },
+          "compileResources": null,
+          "exportResources": null
+        }
+      ]
+    },
+    {
+      "mode": "texyon",
+      "raster": false,
+      "quick": true,
+      "error": "Error: Timeout compile",
+      "initialSourceSha256": "a6e6e137980d45d607cfbd1192e6373e425432e143343b6ea3193448d82f9246",
+      "openMs": 18.451899999999995,
+      "runner": {
+        "memoryLimitMiB": 4096,
+        "reserveMiB": 4096,
+        "verifiedLimitFlags": 8704,
+        "exitCode": 1,
+        "elapsedSeconds": 180.1367582,
+        "cpuSeconds": 51.953125,
+        "sampledPeakWorkingSetMiB": 3831.2578125,
+        "sampledPeakPrivateMiB": 3937.24609375,
+        "logicalProcessors": 32,
+        "peakJobMiB": 4104.84765625,
+        "reason": "completed"
+      },
+      "idle": null,
+      "rows": []
+    }
+  ]
+}
