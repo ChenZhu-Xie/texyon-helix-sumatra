@@ -96,7 +96,7 @@ set FONTCONFIG_FILE=E:\Runtime\texlive\2024\texmf-var\fonts\conf\fonts.conf
 
 ## 实现文件
 
-新增[智能构建实验入口](docs/smart-build.md)：无变化跳过、原生 `fullPass/rerun` 收敛检查、文献项目交由 latexmk 完整调度。尚未接入编辑器；含文献的正式构建不是 TeXyoN 原生编译。
+新增[智能构建实验入口](docs/smart-build.md)：默认 auto 将正式构建交给 latexmk / XeLaTeX，预览交给 TeXyoN；含文献正文编辑复用已有 bbl 和常驻引擎，文献变化再触发完整调度。支持纯 latexmk 路线及显式原生 `fullPass/rerun` 收敛检查。尚未接入编辑器；预览不保证引用已收敛。
 
 - `scripts/setup.ps1`：固定版本下载和校验。
 - `scripts/probe.cjs`：引擎排版／PDF 导出测量。

@@ -26,6 +26,15 @@ async function build(label){const r=await builder.build();rows.push({label,...r}
  await build('new-citation');assert.match(text(),/NewEntryTitle/);
  const bibPreview=await builder.build('preview');
  assert.match(execFileSync('pdftotext',[bibPreview.output,'-'],{encoding:'utf8',windowsHide:true}),/NewEntryTitle/);
+ const engine=builder.engine,logCount=fs.readdirSync(builder.state).filter(n=>n.startsWith('latexmk-')).length;
+ fs.writeFileSync(path.join(root,'main.tex'),fs.readFileSync(path.join(root,'main.tex'),'utf8').replace('BodyAAAA','BodyCCCC'));
+ const fast=await builder.build('preview');assert.equal(fast.requiresFinal,true);assert.equal(builder.engine,engine);
+ assert.equal(fs.readdirSync(builder.state).filter(n=>n.startsWith('latexmk-')).length,logCount);
+ assert.match(execFileSync('pdftotext',[fast.output,'-'],{encoding:'utf8',windowsHide:true}),/BodyCCCC/);
+ await builder.build();
+ fs.writeFileSync(path.join(root,'refs.bib'),fs.readFileSync(path.join(root,'refs.bib'),'utf8').replace('UpdatedTitle','PreviewUpdatedTitle'));
+ const refreshed=await builder.build('preview');assert.notEqual(builder.engine,engine);
+ assert.match(execFileSync('pdftotext',[refreshed.output,'-'],{encoding:'utf8',windowsHide:true}),/PreviewUpdatedTitle/);
  await builder.close();
  const restarted=new SmartBuild({root,primary:'main.tex',output:path.join(out,'main.pdf')});
  try{assert.equal((await restarted.build()).status,'skipped');}finally{await restarted.close();}
@@ -33,7 +42,7 @@ async function build(label){const r=await builder.build();rows.push({label,...r}
  fs.writeFileSync(path.join(root,'main.tex'),tex.replace('BodyAAAA','\\unknowncommand'));
  await assert.rejects(builder.build());assert.deepEqual(fs.readFileSync(path.join(out,'main.pdf')),old);
  const plainRoot=path.join(out,'plain');fs.mkdirSync(plainRoot);fs.writeFileSync(path.join(plainRoot,'main.tex'),String.raw`\documentclass{article}\begin{document}HelloAAAA.\label{first} Reference \ref{first}.\end{document}`);
- const plain=new SmartBuild({root:plainRoot,primary:'main.tex',output:path.join(out,'plain.pdf')});
+ const plain=new SmartBuild({root:plainRoot,primary:'main.tex',output:path.join(out,'plain.pdf'),route:'texyon'});
  try{
   const final=await plain.build();assert.equal(final.backend,'texyon');assert.ok(final.passes>=1&&final.passes<=5);
   assert.equal((await plain.build()).status,'skipped');
@@ -49,5 +58,7 @@ async function build(label){const r=await builder.build();rows.push({label,...r}
   const lock=path.join(plain.state,'build.lock');fs.writeFileSync(lock,'test');
   try{await assert.rejects(plain.build(),/Build locked/);}finally{fs.unlinkSync(lock);}
  }finally{await plain.close();}
+ const strict=new SmartBuild({root:plainRoot,primary:'main.tex',output:path.join(out,'strict.pdf'),route:'latexmk'});
+ try{const r=await strict.build('preview');assert.equal(r.reason,'strict-xelatex');assert.equal(strict.engine,null);assert.equal((await strict.build()).status,'skipped');}finally{await strict.close();}
  console.log('PASS '+out);
 }finally{await builder.close();}})().catch(e=>{console.error(e);process.exitCode=1;});

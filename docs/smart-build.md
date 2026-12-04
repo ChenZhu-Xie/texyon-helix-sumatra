@@ -8,15 +8,24 @@
 | --- | --- |
 | 输入与已发布 PDF 的 SHA-256 均未变化 | 跳过构建，跨进程保留缓存 |
 | 无参考文献，preview | 常驻 TeXyoN 增量 compile → export，另存 `.preview.pdf` |
-| 无参考文献，final | compile → fullPass，直到 rerun=false，再 export |
+| 默认 auto，final | latexmk → XeLaTeX，执行所需的辅助工具和多轮构建 |
+| 显式 route=texyon，无参考文献，final | compile → fullPass，直到 rerun=false，再 export |
 | 含参考文献，final | 隔离工作目录中运行 latexmk.exe，由其调度 XeLaTeX、Biber/BibTeX、PDF 导出 |
-| 含参考文献，preview | 输入变动后先完成上述 final，再把生成的 bbl 装入新的 TeXyoN 会话 |
+| 含参考文献，preview，仅正文变化 | 复用已生成 bbl 和常驻 TeXyoN，直接增量预览 |
+| 含参考文献，preview，文献或常见引用命令变化 | 先完成上述 final，再把生成的 bbl 装入新的 TeXyoN 会话 |
+| route=latexmk，任何模式 | 只走 latexmk / XeLaTeX，不启动 TeXyoN |
 | 非 TeX 文件改变或源文件删除 | 重启 TeXyoN 会话，避免缓存旧资产 |
 | 错误、输入在构建中变化、原生路径 5 轮仍不收敛 | 拒绝发布，保留原 PDF |
 
 参考官方包 `vscode-v0.4.0/extension/extension.js` 的 `MAX_EXPORT_PASSES = 5` 与 `fullPass/rerun` 循环。增量 compile 不等同于重新读入辅助文件；final 必须执行 fullPass。与上游达到轮数上限后继续导出不同，本适配器在仍有 rerun 时拒绝发布。
 
-该版本常驻协议没有导出内存中 `.bcf/.aux` 的接口，不能凭已有 bbl 声称支持完整 Biber 调度。因此当前文献路径是 **latexmk 回退**，不是 TeXyoN 原生文献支持。含文献正文编辑的 preview 也会先走正式构建，尚未保留论文中后段编辑的速度优势。要同时实现安全文献调度和最快常驻预览，需要进一步扩展辅助文件接口及失效机制。
+该版本常驻协议没有导出内存中 `.bcf/.aux` 的接口，不能凭已有 bbl 声称支持完整 Biber 调度。因此完整文献路径使用 latexmk，不是 TeXyoN 原生文献支持。现在将优化放在调度层：正文编辑复用上次文献结果，跳过完整构建，保留常驻增量能力。TeXyoN 不调用本机 xelatex.exe，两条链路的排版结果不能假设完全相同。
+
+`route` 可设为 `auto`（默认）、`latexmk`（严格 XeLaTeX、低常驻内存）或 `texyon`（无文献 final 也尝试原生收敛，文献仍由 latexmk 处理）。默认 auto 根据请求模式、文献变化和缓存状态分流，不按未经测量的机器资源阈值自动猜测。低内存时应选 latexmk；原生保护器仍负责内存硬限制。
+
+文献变化提示包括非 tex 输入、已跟踪外部依赖，以及 tex 中名称含 cite/bibliography/bibresource 的命令及其参数。它是保守调度提示而非 TeX 解析器；自定义宏、条件引用、跨行复杂参数可能漏检，也可能误触发完整构建。因此所有 TeXyoN preview 都报告 `referenceStatus: preview-not-validated`，输入与正式 PDF 不一致时返回 `requiresFinal: true`，绝不把快速预览提升为正式构建。正式 final 无条件采用完整调度（或命中已验证缓存）。文献重建前会关闭常驻引擎，避免两条重型链路同时占用内存。
+
+调度回归新增检查：含文献正文修改后引擎对象不变、不产生新的 latexmk 日志，PDF 中正文更新；文献标题修改后重建并检查预览新标题；纯 latexmk 模式不创建 TeXyoN 引擎。生成的 bbl 也使用哈希校验，避免复用被失败构建改写的文献结果。本次调度优化没有重复整篇论文性能基准，下方论文耗时是此前完整构建测试，不代表新预览耗时。
 
 latexmk 成功退出是其依赖收敛判断；论文可能仍有标签变化、缺少引用等警告，返回 `warnings: true`，详细信息留在工作目录日志中。不会把此状态称为引用全部正确；仍请求 Biber 则拒绝发布。
 
@@ -29,6 +38,7 @@ latexmk 成功退出是其依赖收敛判断；论文可能仍有标签变化、
   "root": "D:/test/staged-thesis",
   "primary": "njuthesis-sample.tex",
   "output": "D:/test/output/thesis.pdf",
+  "route": "auto",
   "extraDependencies": []
 }
 ```
