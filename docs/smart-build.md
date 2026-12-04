@@ -13,7 +13,9 @@
 | 含参考文献，final | 隔离工作目录中运行 latexmk.exe，由其调度 XeLaTeX、Biber/BibTeX、PDF 导出 |
 | 含参考文献，preview，仅正文变化 | 复用已生成 bbl 和常驻 TeXyoN，直接增量预览 |
 | 含参考文献，preview，文献或常见引用命令变化 | 先完成上述 final，再把生成的 bbl 装入新的 TeXyoN 会话 |
-| route=latexmk，任何模式 | 只走 latexmk / XeLaTeX，不启动 TeXyoN |
+| route=latexmk，任何模式 | 只走 latexmk / 配置的引擎，不启动 TeXyoN |
+| engine=pdflatex 或 lualatex，任何模式 | latexmk -pdf 或 -lualatex；共享缓存、请求合并和过期结果保护 |
+| 图片/PDF 资产变动，preview | 刷新预览、保守重启 TeXyoN，但不单独触发文献完整构建 |
 | 非 TeX 文件改变或源文件删除 | 重启 TeXyoN 会话，避免缓存旧资产 |
 | 错误、输入在构建中变化、原生路径 5 轮仍不收敛 | 拒绝发布，保留原 PDF |
 
@@ -21,9 +23,9 @@
 
 该版本常驻协议没有导出内存中 `.bcf/.aux` 的接口，不能凭已有 bbl 声称支持完整 Biber 调度。因此完整文献路径使用 latexmk，不是 TeXyoN 原生文献支持。现在将优化放在调度层：正文编辑复用上次文献结果，跳过完整构建，保留常驻增量能力。TeXyoN 不调用本机 xelatex.exe，两条链路的排版结果不能假设完全相同。
 
-`route` 可设为 `auto`（默认）、`latexmk`（严格 XeLaTeX、低常驻内存）或 `texyon`（无文献 final 也尝试原生收敛，文献仍由 latexmk 处理）。默认 auto 根据请求模式、文献变化和缓存状态分流，不按未经测量的机器资源阈值自动猜测。低内存时应选 latexmk；原生保护器仍负责内存硬限制。
+`engine` 可设为 `xelatex`（默认）、`pdflatex` 或 `lualatex`，并非自动读取编辑器的 magic comment。`route` 可设为 `auto`（默认）、`latexmk`（严格使用配置引擎、低常驻内存）或 `texyon`（仅允许 engine=xelatex；无文献 final 也尝试原生收敛，文献仍由 latexmk 处理）。非 XeLaTeX 项目的预览请求使用正式 latexmk 链路，不获得 TeXyoN checkpoint 增量排版收益，但仍共享无变化跳过、请求合并、异步执行、失败和过期结果保护。小样本已验证 pdfLaTeX/LuaLaTeX 实际被调用，不能据此推断特定项目的加速比。默认 auto 不按未经测量的机器资源阈值自动猜测。
 
-文献变化提示包括非 tex 输入、已跟踪外部依赖，以及 tex 中名称含 cite/bibliography/bibresource 的命令及其参数。它是保守调度提示而非 TeX 解析器；自定义宏、条件引用、跨行复杂参数可能漏检，也可能误触发完整构建。因此所有 TeXyoN preview 都报告 `referenceStatus: preview-not-validated`，输入与正式 PDF 不一致时返回 `requiresFinal: true`，绝不把快速预览提升为正式构建。正式 final 无条件采用完整调度（或命中已验证缓存）。文献重建前会关闭常驻引擎，避免两条重型链路同时占用内存。
+文献变化提示包括非 tex 输入（排除 PDF/PNG/JPEG/GIF/BMP/TIFF/EPS/SVG 渲染资产）、同样排除渲染资产的已跟踪外部依赖，以及 tex 中名称含 cite/bibliography/bibresource 的命令及其参数。`.bib`、宏包、类文件、未知文件类型仍保守触发；渲染资产仍进入完整输入哈希，变化会令正式构建缓存失效并刷新预览。此规则假设这些扩展名用于图件，不支持把图像扩展名文件当作宏代码或文献数据库。它是调度提示而非 TeX 解析器；自定义宏、条件引用、跨行复杂参数可能漏检。因此所有 TeXyoN preview 都报告 `referenceStatus: preview-not-validated`，输入与正式 PDF 不一致时返回 `requiresFinal: true`。正式 final 执行完整调度（或命中已验证缓存）。文献重建前会关闭常驻引擎，避免两条重型链路同时占用内存。
 
 调度回归新增检查：含文献正文修改后引擎对象不变、不产生新的 latexmk 日志，PDF 中正文更新；文献标题修改后重建并检查预览新标题；纯 latexmk 模式不创建 TeXyoN 引擎。生成的 bbl 也使用哈希校验，避免复用被失败构建改写的文献结果。本次调度优化没有重复整篇论文性能基准，下方论文耗时是此前完整构建测试，不代表新预览耗时。
 
@@ -39,6 +41,7 @@ latexmk 成功退出是其依赖收敛判断；论文可能仍有标签变化、
   "primary": "njuthesis-sample.tex",
   "output": "D:/test/output/thesis.pdf",
   "route": "auto",
+  "engine": "xelatex",
   "extraDependencies": []
 }
 ```
@@ -69,6 +72,10 @@ set FONTCONFIG_FILE=E:\Runtime\texlive\2024\texmf-var\fonts\conf\fonts.conf
 TeXyoN 协议仍发送完整文件 revision 表，但仅变化的 tex 更新 revision、传输文本和写入工作副本；首次会话发送全部文本。输入快照仍按内容哈希读取项目，未引入仅凭时间戳判断内容的缓存。过期预览在 compile 后、export 后分别检查：前者跳过导出，后者丢弃导出结果；保留已接受的引擎快照以便处理最新输入。PDF export 实现未改动。
 
 结果新增 timings（首次快照、同步、compile、export 或 latexmk 毫秒数）、syncedFiles 和 syncedBytes。timings 不覆盖所有阶段，不能简单相加替代 elapsedMs。latexmk 通过异步直接子进程运行，监听在完整构建期间仍能接收编辑事件。
+
+快照优化：普通 TeXyoN 预览从四次完整源目录扫描减少为三次（构建开始、compile 后、export 后）。export 后的检查直接用于紧接着的同步发布，无异步间隔，不再重复扫描；latexmk 完成后用已经验证的项目字节计算新依赖缓存，避免再次读取整个项目。仍重新读取外部依赖；未引入跨构建的时间戳缓存。运行中的外部程序仍可能与文件检查发生竞争，文件系统快照并非事务。
+
+本轮回归 `.runtime/route-assets-engines-final` 通过：50.45 秒，Job 峰值提交内存 425.66 MiB，上限 6144 MiB。样本实际引用新增 PDF 图件，预览刷新未新增 latexmk 调用，随后正式构建确实重新执行；三次源目录扫描有断言。pdfLaTeX/LuaLaTeX 分别验证实际编译规则、PDF 正文、无变化跳过和不启动 TeXyoN，并拒绝非 XeLaTeX 与 route=texyon 的不兼容组合。本轮未重测整篇论文耗时，不据此宣称长文加速比。
 
 ## 调度优化验证（2026-12-04）
 

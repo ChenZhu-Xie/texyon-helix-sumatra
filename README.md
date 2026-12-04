@@ -98,6 +98,8 @@ set FONTCONFIG_FILE=E:\Runtime\texlive\2024\texmf-var\fonts\conf\fonts.conf
 
 新增[智能构建实验入口](docs/smart-build.md)：默认 auto 将正式构建交给 latexmk / XeLaTeX，预览交给 TeXyoN；含文献正文编辑复用已有 bbl 和常驻引擎，文献变化再触发完整调度。支持磁盘保存监听、连续请求合并、仅同步变化文本和空闲释放引擎。支持纯 latexmk 路线及显式原生 `fullPass/rerun` 收敛检查；预览不保证引用已收敛。
 
+配置 `engine` 可选 `xelatex`（默认）、`pdflatex`、`lualatex`。后两者走对应的 latexmk 模式，共享调度优化，不使用 TeXyoN 增量排版。渲染资产变动不再单独触发文献完整构建，仍会使预览与正式构建缓存失效。
+
 - `scripts/setup.ps1`：固定版本下载和校验。
 - `scripts/probe.cjs`：引擎排版／PDF 导出测量。
 - `scripts/live-probe.cjs`：GUI 测试使用的常驻引擎 JSON-lines 驱动。

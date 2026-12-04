@@ -4,10 +4,11 @@ const {SmartBuild}=require('./smart-build.cjs');
 const out=path.resolve(__dirname,'../.runtime/smart-test-'+Date.now());fs.mkdirSync(out,{recursive:true});
 const root=path.join(out,'sources');fs.mkdirSync(root);
 const tex=String.raw`\documentclass{article}
+\usepackage{graphicx}
 \usepackage[backend=biber]{biblatex}
 \addbibresource{refs.bib}
 \begin{document}
-BodyAAAA. Citation \cite{alpha}.\printbibliography
+BodyAAAA. Citation \cite{alpha}.\IfFileExists{figure.pdf}{\includegraphics[width=1cm]{figure.pdf}}{}\printbibliography
 \end{document}`;
 fs.writeFileSync(path.join(root,'main.tex'),tex);
 fs.writeFileSync(path.join(root,'refs.bib'),'@book{alpha,author={Alpha, Alice},title={OriginalTitle},year={2020}}\n');
@@ -31,6 +32,12 @@ async function build(label){const r=await builder.build();rows.push({label,...r}
  const fast=await builder.build('preview');assert.equal(fast.requiresFinal,true);assert.equal(builder.engine,engine);
  assert.equal(fs.readdirSync(builder.state).filter(n=>n.startsWith('latexmk-')).length,logCount);
  assert.match(execFileSync('pdftotext',[fast.output,'-'],{encoding:'utf8',windowsHide:true}),/BodyCCCC/);
+ // A valid PDF asset changes the input snapshot but not bibliography readiness.
+ fs.copyFileSync(path.join(out,'main.pdf'),path.join(root,'figure.pdf'));
+ const imagePreview=await builder.build('preview');assert.equal(imagePreview.requiresFinal,true);
+ assert.notEqual(builder.engine,engine);
+ assert.equal(fs.readdirSync(builder.state).filter(n=>n.startsWith('latexmk-')).length,logCount);
+ assert.equal((await builder.build()).status,'built');
  await builder.build();
  fs.writeFileSync(path.join(root,'refs.bib'),fs.readFileSync(path.join(root,'refs.bib'),'utf8').replace('UpdatedTitle','PreviewUpdatedTitle'));
  const refreshed=await builder.build('preview');assert.notEqual(builder.engine,engine);
@@ -49,7 +56,10 @@ async function build(label){const r=await builder.build();rows.push({label,...r}
   const final=await plain.build();assert.equal(final.backend,'texyon');assert.ok(final.passes>=1&&final.passes<=5);
   assert.equal((await plain.build()).status,'skipped');
   fs.writeFileSync(path.join(plainRoot,'main.tex'),fs.readFileSync(path.join(plainRoot,'main.tex'),'utf8').replace('HelloAAAA','HelloBBBB'));
+  const nativeSnapshot=plain.snapshot.bind(plain);let snapshots=0;
+  plain.snapshot=(...args)=>{snapshots++;return nativeSnapshot(...args);};
   const preview=await plain.build('preview');assert.equal(preview.mode,'preview');
+  assert.equal(snapshots,3);plain.snapshot=nativeSnapshot;
   assert.equal(preview.syncedFiles,1);
   assert.match(execFileSync('pdftotext',[preview.output,'-'],{encoding:'utf8',windowsHide:true}),/HelloBBBB/);
   const settled=await plain.build();assert.ok(settled.passes>=1);
@@ -71,5 +81,13 @@ async function build(label){const r=await builder.build();rows.push({label,...r}
  }finally{await plain.close();}
  const strict=new SmartBuild({root:plainRoot,primary:'main.tex',output:path.join(out,'strict.pdf'),route:'latexmk'});
  try{const r=await strict.build('preview');assert.equal(r.reason,'strict-xelatex');assert.equal(strict.engine,null);assert.equal((await strict.build()).status,'skipped');}finally{await strict.close();}
+ for(const engine of ['pdflatex','lualatex']){
+  const other=new SmartBuild({root:plainRoot,primary:'main.tex',output:path.join(out,engine+'.pdf'),engine});
+  try{const r=await other.build('preview');assert.equal(r.reason,'strict-'+engine);assert.equal(other.engine,null);
+   assert.ok(r.runs.includes(engine));assert.equal((await other.build()).status,'skipped');
+   assert.match(execFileSync('pdftotext',[r.output,'-'],{encoding:'utf8',windowsHide:true}),/ChapterBBBB/);
+  }finally{await other.close();}
+ }
+ assert.throws(()=>new SmartBuild({root:plainRoot,primary:'main.tex',output:path.join(out,'invalid.pdf'),engine:'lualatex',route:'texyon'}),/requires engine=xelatex/);
  console.log('PASS '+out);
 }finally{await builder.close();}})().catch(e=>{console.error(e);process.exitCode=1;});
