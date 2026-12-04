@@ -36,7 +36,7 @@ public static class BoundedRunner {
  public static int Main(string[] args) {
   if(args.Length<5){Console.Error.WriteLine("bounded-runner.exe memoryMiB timeoutSeconds outputDir node.exe script.cjs [args...]");return 2;}
   int memory=int.Parse(args[0]),timeout=int.Parse(args[1]);
-  if(memory<256||memory>4096||timeout<1)throw new Exception("Memory must be 256..4096 MiB; timeout positive");
+  if(memory<256||memory>6144||timeout<1)throw new Exception("Memory must be 256..6144 MiB; timeout positive");
   if(FreeMiB()<memory+4096)throw new Exception("Insufficient memory headroom");
   string output=Path.GetFullPath(args[2]);Directory.CreateDirectory(output);
   IntPtr job=CreateJobObject(IntPtr.Zero,null);if(job==IntPtr.Zero)throw new Exception("CreateJobObject failed");

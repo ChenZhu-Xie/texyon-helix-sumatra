@@ -1,6 +1,6 @@
 # 智能构建适配器（实验入口）
 
-`scripts/smart-build.cjs` 增加可复用的 `SmartBuild` 类与单次命令行入口；未修改 TeXyoN，也尚未接入编辑器保存事件或 Sumatra 自动启动。
+`scripts/smart-build.cjs` 提供可复用的 `SmartBuild` 类与单次命令行入口；`scripts/smart-watch.cjs` 提供监听磁盘保存的常驻入口。未修改 TeXyoN，未增加编辑器未保存 buffer 同步或 Sumatra 自动启动。
 
 ## 调度规则
 
@@ -47,10 +47,45 @@ cmd 示例，使用实际 node.exe 路径可以再省去 PATH 查找：
 
 ```bat
 set FONTCONFIG_FILE=E:\Runtime\texlive\2024\texmf-var\fonts\conf\fonts.conf
-.runtime\bounded-runner.exe 4096 1200 .runtime\smart-run-001 node.exe scripts\smart-build.cjs D:\test\build.local.json final
+.runtime\bounded-runner.exe 6144 1200 .runtime\smart-run-001 node.exe scripts\smart-build.cjs D:\test\build.local.json final
 ```
 
 模式可换为 `preview`。CLI 每次结束都会关闭引擎；需要常驻增量时在同一个受保护 Node 进程中创建 `new SmartBuild(config)`，反复 `await builder.build('preview')`，结束时 `await builder.close()`。同一实例的任务串行排队，输出目录文件锁拒绝同时构建。进程被强制终止可能留下 `build.lock`，确认原进程已退出后才可移除该锁。
+
+也可以用常驻监听入口（cmd，保护器此例最多运行一小时）：
+
+```bat
+.runtime\bounded-runner.exe 6144 3600 .runtime\watch-run-001 node.exe scripts\smart-watch.cjs D:\test\build.local.json
+```
+
+启动后自动请求预览；项目目录保存会触发后续预览。可在配置中增加 `"watch": {"debounceMs": 300, "idleMs": 300000}`，单位毫秒，idleMs=0 禁用空闲释放。只保留一个运行任务和一个待执行请求；连续编辑合并，待执行的 final 不被 preview 覆盖。已开始的 final 不会因新编辑被取消；输入变化时拒绝发布旧结果，由后续请求处理最新输入。
+
+按用户要求，保护器现在允许 6 GiB（6144 MiB）进程树提交内存，上述入口使用此上限；并非预分配 6 GiB。启动前要求至少 10 GiB 可用物理内存（6 GiB 预算 + 4 GiB 余量），运行期间系统余量阈值仍为 4 GiB。需重新编译 bounded-runner.exe 才能使用新上限，旧 PowerShell 入口的允许上限也同步更新；历史测试的 4 GiB 数据保持原样。
+
+向输出旁 `.smart-build-<文件名>/request.json` 写入 `{"id":1,"mode":"final"}` 可请求正式构建，mode 也可为 preview 或 stop。每次使用不同 id；推荐先写临时文件再重命名为 request.json。stop 等当前任务结束后关闭服务。不通过 stdin 控制，因为保护器关闭了子进程 stdin。不要让多个监听实例管理同一个输出；也不要同时以 CLI 操作同一输出，正式请求通过 request.json 发送。
+
+默认空闲五分钟释放引擎；每五秒检查系统空闲物理内存，低于 5 GiB 时尝试释放未在编译的引擎。正在编译时由保护器的 4 GiB 系统余量和 Job 内存上限兜底。尚未实现运行中无损切换后端；需要稳定低内存时配置 route=latexmk。监听只覆盖源目录，项目外依赖变化需要显式请求构建；构建时仍校验已跟踪的外部依赖。监听错误写 stderr，不保证网络目录文件事件可靠。
+
+TeXyoN 协议仍发送完整文件 revision 表，但仅变化的 tex 更新 revision、传输文本和写入工作副本；首次会话发送全部文本。输入快照仍按内容哈希读取项目，未引入仅凭时间戳判断内容的缓存。过期预览在 compile 后、export 后分别检查：前者跳过导出，后者丢弃导出结果；保留已接受的引擎快照以便处理最新输入。PDF export 实现未改动。
+
+结果新增 timings（首次快照、同步、compile、export 或 latexmk 毫秒数）、syncedFiles 和 syncedBytes。timings 不覆盖所有阶段，不能简单相加替代 elapsedMs。latexmk 通过异步直接子进程运行，监听在完整构建期间仍能接收编辑事件。
+
+## 调度优化验证（2026-12-04）
+
+真实引擎回归验证：多文件项目只发送变化文件，稳定文件 revision 保持不变；compile 期间修改源文件会得到 superseded 且不执行 export，随后增量编译的 PDF 包含最新内容。监听测试覆盖连续请求合并、final 优先、磁盘保存自动刷新、同一引擎复用、空闲释放、请求文件触发正式构建。
+
+论文副本实测（`.runtime/optimize-thesis-preview`）：
+
+| 阶段 | 同步文件数 | 同步文本字节 | compile | export | 总耗时 |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 首次预览 | 7 | 1,386,929 | 43.555 s | 6.220 s | 50.145 s |
+| 末尾正文修改 | 1 | 28,069 | 0.194 s | 5.587 s | 6.089 s |
+
+末尾修改复用同一引擎和排版前缀；同步文本量相对于再次发送全部文本减少约 98%。PDF 文本检查确认新标记存在、旧标记消失。整次探测峰值提交内存 3466.05 MiB，采样峰值工作集 3446.47 MiB。源文件在测试后恢复。该副本新增过文献测试条目，预览为 191 页；未声称与其他基准逐页等价或引用已经收敛。
+
+这证明减少了同步与重复工作，不证明单次完整 PDF 刷新显著提速；导出仍占主要耗时，遵照当前范围没有优化导出。输入快照本次约 62–70 ms，仍完整读入并哈希，不用不可靠的时间戳捷径。真实论文探测后只追加了不保留上一轮源文件 Buffer、超时清理及 CLI 入口识别修正，最终小样本回归负责覆盖这些代码路径的常规运行；未重复整篇性能基准。
+
+最终回归 `.runtime/optimize-regression-final` 通过（42.33 秒）；真实 CLI 启动、生成预览和 request.json 停止在 `.runtime/optimize-watch-cli` 通过。6 GiB 保护器重新编译后，`.runtime/optimize-watch-6g` 监听回归通过（6.30 秒），Job 上限回读验证为 6144 MiB、系统余量 4096 MiB；这是配置与运行验证，未刻意分配 6 GiB 内存。超时 taskkill 分支未单独注入故障测试。
 
 链路为保护器 exe → Node → 原生 TeXyoN，或 Node → latexmk.exe → TeX 工具；适配器不启动 cmd/PowerShell，不使用轮询监控脚本。latexmk 内部如何启动工具由其自己决定。
 

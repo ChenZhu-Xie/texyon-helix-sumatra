@@ -68,7 +68,7 @@ $env:FONTCONFIG_FILE = 'E:/Runtime/texlive/2024/texmf-var/fonts/conf/fonts.conf'
 
 `--desktop-root` 仅针对本论文：复制 `.fls` 中该 Desktop 下 `article_fig` 的图件，并将副本的 `\getenv[\Desktop]{Desktop}` 改为本地相对目录；不会修改原论文。切片模式 `front`、`chapter0` 到 `chapter5` 用于缩小故障范围。`whole` 保留整篇正文，首次编译后在文档开头插入并修改可见标记，验证同一引擎的 PDF 导出与 checkpoint 复用；没有稳定引用或最终构建的一致性保证。
 
-编译入口要求经内存保护启动器运行；最高允许 4 GiB，启动前还需额外 4 GiB 可用内存余量。`bounded-*/result.json` 保存上限回读、退出码和峰值提交内存，stdout/stderr 日志同目录保存。
+编译入口要求经内存保护启动器运行；最高允许 6 GiB，启动前还需额外 4 GiB 可用内存余量。`bounded-*/result.json` 保存上限回读、退出码和峰值提交内存，stdout/stderr 日志同目录保存。
 
 GUI 测试 profile 显式设置 `ReuseInstance = false`，并检查新窗口属于启动所得 PID、PID 不在已有 Sumatra 进程中、命令行使用测试 profile。`-new-window` 本身只表示新窗口。进程隔离证据写入 `results.json` 的 `isolation` 字段。
 
@@ -90,13 +90,13 @@ set FONTCONFIG_FILE=E:\Runtime\texlive\2024\texmf-var\fonts\conf\fonts.conf
 
 一次仅运行一个测试。将模式和结果目录分别换为 `xelatex`、`latexmk` 即可对比；输出目录应使用新名字，避免覆盖旧数据。使用 latexmk 前还须把论文的 `referfence` 目录复制到 staged 项目，供 Biber 使用。脚本没有自动补齐所有任意项目依赖的能力。
 
-原生保护器维持 4 GiB 系统物理内存余量，进程树提交内存上限不得超过 4 GiB；使用 Windows API 每 250 ms 记录累计 CPU 时间、进程私有内存、工作集和活动进程数。`resources.csv` 用于阶段分析，`result.json` 包含整体峰值和 CPU 总量。工作集相加可能重复计算共享页；提交内存与物理内存不能混为一谈。
+原生保护器维持 4 GiB 系统物理内存余量，进程树提交内存上限最高 6 GiB；使用 Windows API 每 250 ms 记录累计 CPU 时间、进程私有内存、工作集和活动进程数。`resources.csv` 用于阶段分析，`result.json` 包含整体峰值和 CPU 总量。工作集相加可能重复计算共享页；提交内存与物理内存不能混为一谈。
 
 `node scripts/summarize-comparison.cjs <原生保护器结果目录> ...` 输出带各阶段 CPU/内存指标的 JSON；CPU 秒用采样边界插值估算。平均核心数 = CPU 秒 / 墙钟秒，整机百分比还需除以逻辑处理器数。三秒等待区间用于观察常驻内存，未计入编辑耗时。
 
 ## 实现文件
 
-新增[智能构建实验入口](docs/smart-build.md)：默认 auto 将正式构建交给 latexmk / XeLaTeX，预览交给 TeXyoN；含文献正文编辑复用已有 bbl 和常驻引擎，文献变化再触发完整调度。支持纯 latexmk 路线及显式原生 `fullPass/rerun` 收敛检查。尚未接入编辑器；预览不保证引用已收敛。
+新增[智能构建实验入口](docs/smart-build.md)：默认 auto 将正式构建交给 latexmk / XeLaTeX，预览交给 TeXyoN；含文献正文编辑复用已有 bbl 和常驻引擎，文献变化再触发完整调度。支持磁盘保存监听、连续请求合并、仅同步变化文本和空闲释放引擎。支持纯 latexmk 路线及显式原生 `fullPass/rerun` 收敛检查；预览不保证引用已收敛。
 
 - `scripts/setup.ps1`：固定版本下载和校验。
 - `scripts/probe.cjs`：引擎排版／PDF 导出测量。

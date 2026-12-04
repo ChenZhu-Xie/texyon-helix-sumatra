@@ -43,13 +43,24 @@ async function build(label){const r=await builder.build();rows.push({label,...r}
  await assert.rejects(builder.build());assert.deepEqual(fs.readFileSync(path.join(out,'main.pdf')),old);
  const plainRoot=path.join(out,'plain');fs.mkdirSync(plainRoot);fs.writeFileSync(path.join(plainRoot,'main.tex'),String.raw`\documentclass{article}\begin{document}HelloAAAA.\label{first} Reference \ref{first}.\end{document}`);
  const plain=new SmartBuild({root:plainRoot,primary:'main.tex',output:path.join(out,'plain.pdf'),route:'texyon'});
+ fs.writeFileSync(path.join(plainRoot,'chapter.tex'),'ChapterAAAA.');
+ fs.writeFileSync(path.join(plainRoot,'main.tex'),fs.readFileSync(path.join(plainRoot,'main.tex'),'utf8').replace('HelloAAAA.','HelloAAAA.\\input{chapter}'));
  try{
   const final=await plain.build();assert.equal(final.backend,'texyon');assert.ok(final.passes>=1&&final.passes<=5);
   assert.equal((await plain.build()).status,'skipped');
   fs.writeFileSync(path.join(plainRoot,'main.tex'),fs.readFileSync(path.join(plainRoot,'main.tex'),'utf8').replace('HelloAAAA','HelloBBBB'));
   const preview=await plain.build('preview');assert.equal(preview.mode,'preview');
+  assert.equal(preview.syncedFiles,1);
   assert.match(execFileSync('pdftotext',[preview.output,'-'],{encoding:'utf8',windowsHide:true}),/HelloBBBB/);
   const settled=await plain.build();assert.ok(settled.passes>=1);
+  const nativeRequest=plain.request.bind(plain);let exports=0,editDuringCompile=true;
+  plain.request=async m=>{const r=await nativeRequest(m);if(m.op==='export')exports++;
+   if(m.op==='compile'&&editDuringCompile){editDuringCompile=false;fs.writeFileSync(path.join(plainRoot,'chapter.tex'),'ChapterBBBB.');}return r;};
+  fs.appendFileSync(path.join(plainRoot,'main.tex'),'\n% obsolete\n');
+  assert.equal((await plain.build('preview')).status,'superseded');assert.equal(exports,0);
+  const latest=await plain.build('preview');assert.equal(latest.syncedFiles,1);
+  assert.match(execFileSync('pdftotext',[latest.output,'-'],{encoding:'utf8',windowsHide:true}),/ChapterBBBB/);
+  plain.request=nativeRequest;
   const saved=fs.readFileSync(plain.output);let fullPasses=0;
   fs.appendFileSync(path.join(plainRoot,'main.tex'),'\n% force new snapshot\n');
   plain.request=async m=>{if(m.op==='fullPass'){fullPasses++;return {status:'passed',rerun:true};}if(m.op==='export')throw Error('Must not export');return {};};

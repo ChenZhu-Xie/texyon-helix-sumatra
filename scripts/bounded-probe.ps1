@@ -6,7 +6,7 @@ param(
     [int]$TimeoutSeconds = 120
 )
 $ErrorActionPreference = 'Stop'
-if ($MemoryMiB -lt 256 -or $MemoryMiB -gt 4096) { throw 'MemoryMiB must be 256..4096' }
+if ($MemoryMiB -lt 256 -or $MemoryMiB -gt 6144) { throw 'MemoryMiB must be 256..6144' }
 if ($ReserveMiB -lt 4096 -or $TimeoutSeconds -lt 1) { throw 'Reserve must be at least 4096 MiB; timeout must be positive' }
 Add-Type @'
 using System;
