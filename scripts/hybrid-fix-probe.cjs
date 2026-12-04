@@ -13,7 +13,7 @@ const config=path.join(out,'config.json');fs.writeFileSync(config,JSON.stringify
 const result={sample:fixture.sample,rows:[],warmups:[]};let builder;
 const nativeBuild=SmartBuild.prototype.build,nativeWarmup=SmartBuild.prototype.warmup;
 SmartBuild.prototype.build=function(...args){builder=this;return nativeBuild.apply(this,args);};
-SmartBuild.prototype.warmup=async function(){const start=Date.now(),r=await nativeWarmup.call(this);result.warmups.push({...r,elapsedMs:Date.now()-start});save();return r;};
+SmartBuild.prototype.warmup=async function(){const start=Date.now(),r=await nativeWarmup.call(this);result.warmups.push({...r,elapsedMs:Date.now()-start,previewPolicy:this.performancePolicy?.state&&JSON.parse(JSON.stringify(this.performancePolicy.state))});save();return r;};
 function save(){fs.writeFileSync(path.join(out,'results.json'),JSON.stringify(result,null,2));}
 process.argv[2]=config;require('./helix-build-service.cjs');
 function request(data){return new Promise((resolve,reject)=>{let response='';const s=net.connect(pipe,()=>s.write(JSON.stringify(data)+'\n'));s.on('data',b=>response+=b);s.on('error',reject);s.on('end',()=>{try{const r=JSON.parse(response);if(r.error)throw Error(r.error);resolve(r);}catch(e){reject(e);}});});}
@@ -24,7 +24,7 @@ async function run(label,data={}){
  const source=fs.readFileSync(primary,'utf8'),markers=source.match(/BENCH(?:START|MIDDLE|END)[AB]{4}/g);
  for(const marker of markers)assert.ok(text.includes(marker));
  const title=fs.readFileSync(bib,'utf8').match(/title=\{(BenchAlpha[A-Z]+)\}/)[1];assert.ok(text.includes(title));
- const row={label,startEpochMs:start,endEpochMs:end,totalMs:end-start,newNativeCalls:logCount()-before,...r,pages:(text.match(/\f/g)||[]).length,bodyCurrent:true,referencesCurrent:true};
+ const row={label,startEpochMs:start,endEpochMs:end,totalMs:end-start,newNativeCalls:logCount()-before,...r,pages:(text.match(/\f/g)||[]).length,bodyCurrent:true,referencesCurrent:true,previewPolicy:builder?.performancePolicy?.state&&JSON.parse(JSON.stringify(builder.performancePolicy.state))};
  if(fixture.sample.startsWith('thesis'))assert.equal(row.pages,205);
  result.rows.push(row);save();console.log(JSON.stringify({label,ms:row.totalMs,backend:r.backend,status:r.status,newNativeCalls:row.newNativeCalls,pages:row.pages}));
  return row;

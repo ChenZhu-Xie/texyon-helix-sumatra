@@ -22,6 +22,12 @@ benchmark-modes thesis_stage:
     pwsh -NoProfile -File scripts/run-mode-benchmark.ps1 -ThesisStage '{{thesis_stage}}'
 
 # Run each recipe serially; binaries and logs stay local.
+build-runner:
+    & "$env:WINDIR\Microsoft.NET\Framework64\v4.0.30319\csc.exe" /nologo /target:exe /platform:x64 /r:System.Web.Extensions.dll '/out:{{justfile_directory()}}\.runtime\bounded-runner.exe' '{{justfile_directory()}}\scripts\bounded-runner.cs'
+
+test-policy:
+    node scripts/preview-policy-test.cjs
+
 test-build:
     .runtime/bounded-runner.exe 4096 240 .runtime/test-build node.exe scripts/smart-build-test.cjs
 

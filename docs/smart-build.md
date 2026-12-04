@@ -23,9 +23,17 @@
 
 保存服务先交付原生结果，空闲一秒后尝试准备 TeXyoN：只排版和收敛，不导出或替换 PDF；新请求会中断准备，避免排队等待。`previewBudgetMs` 默认 5000，限制准备和一次前台预览的整段耗时。超时后对相同环境和非 TeX 输入记住停用原因，不在每次正文编辑后反复探测；改变相关输入后可重新准备。长篇一次排版就超过预算时，hybrid 自动保持原生链路，失去旧的未收敛增量预览速度，但保留稳定输出和有界额外成本。严格纯模式不受此原生回退策略影响。
 
+auto 还通过 `preview-policy.cjs` 依据实测决定是否准备和保留引擎。原生耗时用完整调用时间除以本次 XeLaTeX 轮数，取当前配置下已观察到的最小值，作为保守的单轮参考；这不是与每种编辑逐一配对的性能测量。准备时先用 fullPass 均值作为预览耗时下界，明显不可能获益就退出；实际预览包含 compile、收敛、export、资源查询及检查，继续累计节省时间与尚未回收的准备成本。两个实际预览连续未达到默认 20% 且至少 100 ms 的节省要求则停用；准备成本按最多八次后续编辑回收评估。取消准备的耗时也计入成本。默认阈值为启发式，可用 `previewPolicy` 覆盖，不声称适合所有项目。
+
+同一份预览若随后又要求原生更新，其额外成本也计入；至少出现两次且达到预览次数的一半时，停用原因是 `preview-frequent-native-refresh`。准备两次被新请求取消则冷却五分钟，避免连续编辑期间反复启动。还未回收准备成本的引擎空闲一分钟就释放并冷却；已经回收成本的仍遵循原有自适应空闲/内存压力策略。
+
+`bounded-runner.exe memory <pid>` 只读查询原生引擎工作集，Node 加上自身 RSS 估算常驻开销。默认最多每十秒查询一次，512 MiB 以上则停止保留预览引擎；这不是整个进程树的硬内存上限，也可能重复统计共享页。未知内存值时先关闭引擎并冷却，不假定资源为零。继续由原有 Job 保护器限制整个进程树。升级源代码后先运行 `just build-runner` 更新本机二进制，旧二进制没有 memory 子命令时只影响 hybrid 准备，不影响纯 latexmk。
+
+诊断保存在输出旁 `.smart-build-<文件名>/preview-profile.json`，包含原生参考、准备成本、实际预览耗时、节省估计、驻留内存和停用/冷却状态。它按环境、非 TeX 输入及主文件导言区内容隔离；正文变化不重置，相关配置/文献/宏包或导言区变化后重新评估。已有原生缓存但还没有性能样本时，不盲目准备，等待下一次实际原生构建。纯 TeXyoN 和显式纯路线不使用收益回退。
+
 该版本常驻协议没有导出内存中 `.bcf/.aux` 的接口，也没有廉价的 compile 辅助文件变化检查。不能凭已有 bbl 声称支持完整 Biber 调度，不能仅凭页数稳定声称引用收敛。因此文献更新直接交付 latexmk 结果，TeXyoN 必须用完整重排证明自身辅助文件稳定。TeXyoN 不调用本机 xelatex.exe，两条链路的排版结果不能假设完全相同。
 
-`engine` 可设为 `xelatex`（默认）、`pdflatex` 或 `lualatex`，并非自动读取编辑器的 magic comment。`route` 可设为 `auto`（默认）、`latexmk`（严格使用配置引擎、低常驻内存）或 `texyon`（仅允许 engine=xelatex；无文献 final 也尝试原生收敛，文献仍由 latexmk 处理）。非 XeLaTeX 项目的预览请求使用正式 latexmk 链路，不获得 TeXyoN checkpoint 增量排版收益，但仍共享无变化跳过、请求合并、异步执行、失败和过期结果保护。小样本已验证 pdfLaTeX/LuaLaTeX 实际被调用，不能据此推断特定项目的加速比。默认 auto 不按未经测量的机器资源阈值自动猜测。
+`engine` 可设为 `xelatex`（默认）、`pdflatex` 或 `lualatex`，并非自动读取编辑器的 magic comment。`route` 可设为 `auto`（默认）、`latexmk`（严格使用配置引擎、低常驻内存）或 `texyon`（仅允许 engine=xelatex；无文献 final 也尝试原生收敛，文献仍由 latexmk 处理）。非 XeLaTeX 项目的预览请求使用正式 latexmk 链路，不获得 TeXyoN checkpoint 增量排版收益，但仍共享无变化跳过、请求合并、异步执行、失败和过期结果保护。小样本已验证 pdfLaTeX/LuaLaTeX 实际被调用，不能据此推断特定项目的加速比。auto 的收益策略使用实际测量和可配置阈值；这些默认阈值仍是启发式，不是经过广泛项目验证的最优值。
 
 文献变化提示包括非 tex 输入（排除 PDF/PNG/JPEG/GIF/BMP/TIFF/EPS/SVG 渲染资产）、同样排除渲染资产的已跟踪外部依赖，以及 tex 中名称含 cite/bibliography/bibresource 的命令及其参数。这是调度提示而非 TeX 解析器；自定义宏、条件引用、复杂参数可能漏检，正式构建始终交由原生工具处理。结果 `referenceStatus`：原生为 `native`，通过 TeXyoN 收敛检查为 `converged`；纯 TeXyoN 含文献仍为 `supplied-bibliography-not-validated`，不保证提供的 bbl 与文献源对应。TeXyoN 预览与原生完整结果对应不同输入时仍返回 `requiresFinal: true`。
 
@@ -35,11 +43,13 @@ latexmk 成功退出是其依赖收敛判断；论文可能仍有标签变化、
 
 ## 使用
 
-本机 dotfiles 的共享开关：`D:/C2D/dotfiles/helix/latex/mode.json`，默认 `hybrid`，也可设 `latexmk` 或 `texyon`。手动入口是同目录 `build.cjs`，接收项目 JSON 及 preview/final/watch；也可在项目 JSON 增加 `modeFile` 指向该文件。手动 watch 切换后需重启。
+本机 dotfiles 的共享开关：`D:/C2D/dotfiles/helix/latex/mode.json`，默认已改为 `latexmk`，`hybrid` 和 `texyon` 可选。Helix 下一次保存读取新开关；手动入口是同目录 `build.cjs`，接收项目 JSON 及 preview/final/watch，也可在项目 JSON 增加 `modeFile` 指向开关。手动 watch 切换后需重启。
 
 Helix 保存入口为 dotfiles 的 `latex/save.cjs`，通过 named pipe 调用本仓库 `helix-build-service.cjs`，每次请求读取 mode.json，模式变化时关闭旧引擎。纯 latexmk 模式保留原目录行为。**hybrid 保存与跳转共用同一个 SmartBuild、隔离目录中的 `final` 状态和已发布 PDF 路径**，不再在原项目目录另建第二套 aux/bbl。跳转返回当前原生结果；输入无变化则复用缓存。正文变化但文献和依赖未失效时，跳转保留可用的 TeXyoN 引擎。两条引擎链路仍有各自辅助状态，不能跨引擎直接混用 aux。
 
 `synctex-map.cjs` 将原生 SyncTeX 中属于项目副本的 Input 路径映射回原源码，并按 UTF-8 字节数重算 `!` 锚点；与发布 PDF 使用相同文件名。TeXyoN 预览替换该 PDF 时移除旧 SyncTeX，不冒用其他排版的坐标。显式跳转会恢复/构建匹配的原生 PDF 和 SyncTeX。保存客户端已有的 record/jump 接口无需更改，原 ViewerBridge/profile 保留。纯模式仍仅打开预览。尚未进行 Helix/Sumatra GUI 跳转验证；本机 synctex CLI 的中文路径正向查询有编码限制，不能由 ASCII/空格路径的 CLI 成功推断所有 GUI 路径成功。
+
+映射后的 SyncTeX 现在按原生 SyncTeX 内容、根目录映射和输入文件清单缓存到 `mapped.synctex.gz`，关联元数据在 `mapped-synctex.json`；跨进程复用，缓存损坏则重建。原生缓存命中仍校验输入、原生 PDF/SyncTeX 和发布文件的内容哈希，但不重复解压映射，也不重写相同的发布 PDF/SyncTeX。原文内容相同但保存时间变新时，仅更新 PDF 时间戳，兼容阅读器跳转前的新鲜度检查。结果 `publication` 标明 mapping/pdf/synctex 是复用还是写入。针对性 A/B 和策略回归见[收益策略与发布缓存](hybrid-policy-report.md)。
 
 验证入口：`smart-build-test.cjs` 检查构建和收敛，`helix-build-service-test.cjs` 检查真实 named pipe 服务的模式切换、统一 PDF、缓存跳转和后台准备，`smart-watch-test.cjs` 检查监听调度与空闲释放。GUI 仍未验证。下方保留的历史耗时及旧回归结果不代表本次策略。
 
@@ -54,6 +64,12 @@ Helix 保存入口为 dotfiles 的 `latex/save.cjs`，通过 named pipe 调用�
   "output": "D:/test/output/thesis.pdf",
   "route": "auto",
   "engine": "xelatex",
+  "previewPolicy": {
+    "minSavingRatio": 0.2,
+    "minSavingMs": 100,
+    "maxResidentMiB": 512,
+    "paybackEdits": 8
+  },
   "extraDependencies": []
 }
 ```

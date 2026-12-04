@@ -100,6 +100,8 @@ set FONTCONFIG_FILE=E:\Runtime\texlive\2024\texmf-var\fonts\conf\fonts.conf
 
 新增[智能构建实验入口](docs/smart-build.md)：auto 首先交付 latexmk 完整结果，空闲时在预算内准备 TeXyoN，只有通过 `fullPass/rerun` 收敛检查的预览才会发布。文献更新直接返回原生结果；Helix 保存与跳转共享原生辅助状态和发布路径。支持磁盘保存监听、连续请求合并、仅同步变化文本和空闲释放引擎。纯 TeXyoN 的自备 bbl 仍不能证明文献源已更新。
 
+本机 Helix 默认已切为 `latexmk`。可选 hybrid 现会复用映射后的 SyncTeX，未变化时避免重写文件，并依据实际准备/预览耗时、额外原生更新及驻留内存判断是否保留引擎。数据与策略边界见[发布缓存和收益策略](docs/hybrid-policy-report.md)。升级时先执行 `just build-runner` 更新本机资源查询入口。
+
 配置 `engine` 可选 `xelatex`（默认）、`pdflatex`、`lualatex`。后两者走对应的 latexmk 模式，共享调度优化，不使用 TeXyoN。资产和文献变化保守使用原生构建，由 latexmk 判断需要重新运行的规则。
 
 - `scripts/setup.ps1`：固定版本下载和校验。

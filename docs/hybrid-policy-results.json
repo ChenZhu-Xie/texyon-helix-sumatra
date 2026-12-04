@@ -1,0 +1,412 @@
+{
+  "date": "2026-12-05",
+  "helixDefault": {
+    "mode": "latexmk",
+    "commit": "dfdbf8f",
+    "serviceCheck": "Actual shared mode.json read through local named-pipe save service; native PDF and SyncTeX returned."
+  },
+  "cacheAB": {
+    "beforeCommit": "6f1bacd",
+    "fixture": "Same staged 205-page thesis; unchanged sources and valid native cache; refuses compilation.",
+    "method": "One process, alternating implementation order over five rounds; warm OS cache; compares old/new SmartBuild final cache-hit publication including hashing, snapshot, mapping and publication. Pure engines and full builds were not rebenchmarked. Wall from performance.now; CPU from process.cpuUsage, not Job sampling. PDF mtime may change with the old implementation; contents and cache inputs remain identical.",
+    "completed": true,
+    "statistics": {
+      "before": {
+        "count": 5,
+        "meanMs": 463.4616599999998,
+        "minMs": 426.59609999999986,
+        "maxMs": 556.7626999999998,
+        "meanCpuMs": 500.2
+      },
+      "after": {
+        "count": 5,
+        "meanMs": 183.85590000000002,
+        "minMs": 175.36969999999997,
+        "maxMs": 212.41139999999996,
+        "meanCpuMs": 203
+      }
+    },
+    "rows": [
+      {
+        "round": 1,
+        "implementation": "before",
+        "elapsedMs": 426.59609999999986,
+        "cpuMs": 548
+      },
+      {
+        "round": 1,
+        "implementation": "after",
+        "elapsedMs": 179.6142000000002,
+        "cpuMs": 249,
+        "publication": {
+          "mapping": "reused",
+          "pdf": "reused",
+          "synctex": "reused",
+          "mtimeRefreshed": false
+        }
+      },
+      {
+        "round": 2,
+        "implementation": "after",
+        "elapsedMs": 175.36969999999997,
+        "cpuMs": 173,
+        "publication": {
+          "mapping": "reused",
+          "pdf": "reused",
+          "synctex": "reused",
+          "mtimeRefreshed": false
+        }
+      },
+      {
+        "round": 2,
+        "implementation": "before",
+        "elapsedMs": 435.4532999999999,
+        "cpuMs": 436
+      },
+      {
+        "round": 3,
+        "implementation": "before",
+        "elapsedMs": 438.2842999999998,
+        "cpuMs": 453
+      },
+      {
+        "round": 3,
+        "implementation": "after",
+        "elapsedMs": 176.45100000000002,
+        "cpuMs": 173,
+        "publication": {
+          "mapping": "reused",
+          "pdf": "reused",
+          "synctex": "reused",
+          "mtimeRefreshed": false
+        }
+      },
+      {
+        "round": 4,
+        "implementation": "after",
+        "elapsedMs": 175.43319999999994,
+        "cpuMs": 202,
+        "publication": {
+          "mapping": "reused",
+          "pdf": "reused",
+          "synctex": "reused",
+          "mtimeRefreshed": false
+        }
+      },
+      {
+        "round": 4,
+        "implementation": "before",
+        "elapsedMs": 460.2118999999998,
+        "cpuMs": 485
+      },
+      {
+        "round": 5,
+        "implementation": "before",
+        "elapsedMs": 556.7626999999998,
+        "cpuMs": 579
+      },
+      {
+        "round": 5,
+        "implementation": "after",
+        "elapsedMs": 212.41139999999996,
+        "cpuMs": 218,
+        "publication": {
+          "mapping": "reused",
+          "pdf": "reused",
+          "synctex": "reused",
+          "mtimeRefreshed": false
+        }
+      }
+    ]
+  },
+  "policyProbe": {
+    "sample": "short-xelatex",
+    "completed": true,
+    "runner": {
+      "memoryLimitMiB": 4096,
+      "reserveMiB": 4096,
+      "verifiedLimitFlags": 8704,
+      "exitCode": 0,
+      "elapsedSeconds": 21.397574499999997,
+      "cpuSeconds": 20.8125,
+      "sampledPeakWorkingSetMiB": 523.24609375,
+      "sampledPeakPrivateMiB": 602.03125,
+      "logicalProcessors": 32,
+      "peakJobMiB": 602.7265625,
+      "reason": "completed"
+    },
+    "warmups": [
+      {
+        "status": "warmup-ready",
+        "elapsedMs": 3607,
+        "passes": 2,
+        "previewPolicy": {
+          "version": 1,
+          "nativeMs": 1620.75,
+          "nativeSamples": 1,
+          "warmupMs": 3606,
+          "debtMs": 3606,
+          "pendingCancelledMs": 0,
+          "cancelled": 0,
+          "previews": 0,
+          "poor": 0,
+          "nativeRefreshes": 0,
+          "totalSavingMs": 0,
+          "residentMiB": 237.359375
+        }
+      },
+      {
+        "status": "warmup-cancelled",
+        "elapsedMs": 29,
+        "previewPolicy": {
+          "version": 1,
+          "nativeMs": 2492,
+          "nativeSamples": 1,
+          "cancelled": 1,
+          "cancelledPreparationMs": 28,
+          "pendingCancelledMs": 28
+        }
+      }
+    ],
+    "rows": [
+      {
+        "label": "initial",
+        "totalMs": 6554,
+        "backend": "latexmk-xelatex-biber",
+        "status": "built",
+        "publication": {
+          "mapping": "mapped",
+          "pdf": "written",
+          "synctex": "written",
+          "mtimeRefreshed": false
+        },
+        "newNativeCalls": 1,
+        "bodyCurrent": true,
+        "referencesCurrent": true,
+        "previewPolicy": {
+          "version": 1,
+          "nativeMs": 1620.75,
+          "nativeSamples": 1
+        }
+      },
+      {
+        "label": "jump-after-initial",
+        "totalMs": 91,
+        "backend": "latexmk-xelatex-biber",
+        "status": "skipped",
+        "publication": {
+          "mapping": "reused",
+          "pdf": "reused",
+          "synctex": "reused",
+          "mtimeRefreshed": false
+        },
+        "newNativeCalls": 0,
+        "bodyCurrent": true,
+        "referencesCurrent": true,
+        "previewPolicy": {
+          "version": 1,
+          "nativeMs": 1620.75,
+          "nativeSamples": 1
+        }
+      },
+      {
+        "label": "body-end",
+        "totalMs": 867,
+        "backend": "texyon",
+        "status": "built",
+        "passes": 1,
+        "newNativeCalls": 0,
+        "bodyCurrent": true,
+        "referencesCurrent": true,
+        "previewPolicy": {
+          "version": 1,
+          "nativeMs": 1620.75,
+          "nativeSamples": 1,
+          "warmupMs": 3606,
+          "debtMs": 2786.25,
+          "pendingCancelledMs": 0,
+          "cancelled": 0,
+          "previews": 1,
+          "poor": 0,
+          "nativeRefreshes": 0,
+          "totalSavingMs": 819.75,
+          "residentMiB": 224.8359375,
+          "previewMs": 801
+        }
+      },
+      {
+        "label": "jump-after-body",
+        "totalMs": 2159,
+        "backend": "latexmk-xelatex-biber",
+        "status": "built",
+        "publication": {
+          "mapping": "mapped",
+          "pdf": "written",
+          "synctex": "written",
+          "mtimeRefreshed": false
+        },
+        "newNativeCalls": 1,
+        "bodyCurrent": true,
+        "referencesCurrent": true,
+        "previewPolicy": {
+          "version": 1,
+          "nativeMs": 1620.75,
+          "nativeSamples": 2,
+          "warmupMs": 3606,
+          "debtMs": 4407,
+          "pendingCancelledMs": 0,
+          "cancelled": 0,
+          "previews": 1,
+          "poor": 0,
+          "nativeRefreshes": 1,
+          "totalSavingMs": -801,
+          "residentMiB": 224.8359375,
+          "previewMs": 801
+        }
+      },
+      {
+        "label": "bib-title",
+        "totalMs": 5103,
+        "backend": "latexmk-xelatex-biber",
+        "status": "built",
+        "publication": {
+          "mapping": "mapped",
+          "pdf": "written",
+          "synctex": "written",
+          "mtimeRefreshed": false
+        },
+        "newNativeCalls": 1,
+        "bodyCurrent": true,
+        "referencesCurrent": true,
+        "previewPolicy": {
+          "version": 1,
+          "nativeMs": 2492,
+          "nativeSamples": 1
+        }
+      },
+      {
+        "label": "jump-after-bib",
+        "totalMs": 118,
+        "backend": "latexmk-xelatex-biber",
+        "status": "skipped",
+        "publication": {
+          "mapping": "reused",
+          "pdf": "reused",
+          "synctex": "reused",
+          "mtimeRefreshed": false
+        },
+        "newNativeCalls": 0,
+        "bodyCurrent": true,
+        "referencesCurrent": true,
+        "previewPolicy": {
+          "version": 1,
+          "nativeMs": 2492,
+          "nativeSamples": 1,
+          "cancelled": 1,
+          "cancelledPreparationMs": 28,
+          "pendingCancelledMs": 28
+        }
+      },
+      {
+        "label": "save-after-jump",
+        "totalMs": 2287,
+        "backend": "latexmk-xelatex-biber",
+        "status": "built",
+        "publication": {
+          "mapping": "mapped",
+          "pdf": "written",
+          "synctex": "written",
+          "mtimeRefreshed": false
+        },
+        "newNativeCalls": 1,
+        "bodyCurrent": true,
+        "referencesCurrent": true,
+        "previewPolicy": {
+          "version": 1,
+          "nativeMs": 2221,
+          "nativeSamples": 2,
+          "cancelled": 1,
+          "cancelledPreparationMs": 28,
+          "pendingCancelledMs": 28
+        }
+      },
+      {
+        "label": "unchanged",
+        "totalMs": 98,
+        "backend": "latexmk-xelatex-biber",
+        "status": "skipped",
+        "publication": {
+          "mapping": "reused",
+          "pdf": "reused",
+          "synctex": "reused",
+          "mtimeRefreshed": false
+        },
+        "newNativeCalls": 0,
+        "bodyCurrent": true,
+        "referencesCurrent": true,
+        "previewPolicy": {
+          "version": 1,
+          "nativeMs": 2221,
+          "nativeSamples": 2,
+          "cancelled": 1,
+          "cancelledPreparationMs": 28,
+          "pendingCancelledMs": 28
+        }
+      }
+    ]
+  },
+  "regressions": {
+    "test-build": {
+      "memoryLimitMiB": 4096,
+      "reserveMiB": 4096,
+      "verifiedLimitFlags": 8704,
+      "exitCode": 0,
+      "elapsedSeconds": 66.1467981,
+      "cpuSeconds": 65.5625,
+      "sampledPeakWorkingSetMiB": 500.5546875,
+      "sampledPeakPrivateMiB": 581.1796875,
+      "logicalProcessors": 32,
+      "peakJobMiB": 581.76953125,
+      "reason": "completed"
+    },
+    "test-service": {
+      "memoryLimitMiB": 4096,
+      "reserveMiB": 4096,
+      "verifiedLimitFlags": 8704,
+      "exitCode": 0,
+      "elapsedSeconds": 8.987504099999999,
+      "cpuSeconds": 8.421875,
+      "sampledPeakWorkingSetMiB": 254.375,
+      "sampledPeakPrivateMiB": 309.32421875,
+      "logicalProcessors": 32,
+      "peakJobMiB": 428.33984375,
+      "reason": "completed"
+    },
+    "test-watch": {
+      "memoryLimitMiB": 4096,
+      "reserveMiB": 4096,
+      "verifiedLimitFlags": 8704,
+      "exitCode": 0,
+      "elapsedSeconds": 8.1111566,
+      "cpuSeconds": 5.75,
+      "sampledPeakWorkingSetMiB": 264.515625,
+      "sampledPeakPrivateMiB": 321.30859375,
+      "logicalProcessors": 32,
+      "peakJobMiB": 393.9453125,
+      "reason": "completed"
+    },
+    "helix-default-monitor": {
+      "memoryLimitMiB": 4096,
+      "reserveMiB": 4096,
+      "verifiedLimitFlags": 8704,
+      "exitCode": 0,
+      "elapsedSeconds": 1.678323,
+      "cpuSeconds": 1.5,
+      "sampledPeakWorkingSetMiB": 320.83203125,
+      "sampledPeakPrivateMiB": 378.25390625,
+      "logicalProcessors": 32,
+      "peakJobMiB": 382.6640625,
+      "reason": "completed"
+    }
+  }
+}

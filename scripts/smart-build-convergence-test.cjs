@@ -12,7 +12,9 @@ BodyAAAA.\input{chapter}\label{first} Reference \ref{first}. Citation \cite{alph
 \end{document}`;
 fs.writeFileSync(main,source);fs.writeFileSync(path.join(root,'chapter.tex'),'ChapterAAAA.');
 fs.writeFileSync(bib,'@book{alpha,author={Alpha, Alice},title={OriginalTitle},year={2020}}');
-const config={root,primary:'main.tex',output:path.join(out,'document.pdf'),unifiedOutput:true,previewBudgetMs:10000};
+// Correctness assertions must not depend on noisy performance thresholds;
+// policy math is tested separately and the real service probe uses defaults.
+const config={root,primary:'main.tex',output:path.join(out,'document.pdf'),unifiedOutput:true,previewBudgetMs:10000,previewPolicy:{paybackEdits:10000,minSavingMs:0,minSavingRatio:0}};
 const b=new SmartBuild(config),rows=[];
 const text=file=>execFileSync('pdftotext',['-layout',file,'-'],{encoding:'utf8',windowsHide:true});
 const logs=()=>fs.readdirSync(b.state).filter(n=>n.startsWith('latexmk-')).length;
@@ -20,7 +22,13 @@ async function build(label,mode='preview'){const r=await b.build(mode);rows.push
 (async()=>{try{
  const first=await build('first-native');assert.match(first.backend,/latexmk/);assert.equal(b.engine,null);assert.equal(first.synctex,true);assert.match(text(first.output),/OriginalTitle/);
  assert.equal(fs.existsSync(path.join(root,'main.pdf')),false);
+ const firstMtime=fs.statSync(first.output).mtimeMs;
  const count=logs();const jump=await build('jump-cache','final');assert.equal(jump.status,'skipped');assert.equal(jump.output,first.output);assert.equal(logs(),count);
+ assert.deepEqual(jump.publication,{mapping:'reused',pdf:'reused',synctex:'reused',mtimeRefreshed:false});assert.equal(fs.statSync(jump.output).mtimeMs,firstMtime);
+ const reopened=new SmartBuild(config);try{const cached=await reopened.build();assert.equal(cached.status,'skipped');assert.equal(cached.publication.mapping,'reused');assert.equal(cached.publication.pdf,'reused');}finally{await reopened.close();}
+ fs.writeFileSync(path.join(b.state,'mapped.synctex.gz'),'corrupt');assert.equal((await build('mapped-corruption-repaired','final')).publication.mapping,'mapped');
+ const unchangedBytes=fs.readFileSync(first.output),future=new Date(Date.now()+2000);fs.utimesSync(main,future,future);
+ const touched=await build('identical-source-touched','final');assert.equal(touched.publication.pdf,'reused');assert.equal(touched.publication.mtimeRefreshed,true);assert.deepEqual(fs.readFileSync(first.output),unchangedBytes);assert.ok(fs.statSync(first.output).mtimeMs>=fs.statSync(main).mtimeMs);
  const syncfile=first.output.replace('.pdf','.synctex.gz'),sync=zlib.gunzipSync(fs.readFileSync(syncfile)).toString();
  assert.ok(sync.includes(main.replaceAll('\\','/')));
  let previous=0;for(const m of sync.matchAll(/^!(\d+)$/gm)){const offset=Buffer.byteLength(sync.slice(0,m.index));assert.equal(+m[1],offset-previous);previous=offset;}
@@ -47,7 +55,7 @@ async function build(label,mode='preview'){const r=await b.build(mode);rows.push
  try{await tiny.build();const old=fs.readFileSync(tiny.output);const disabled=await tiny.warmup();assert.equal(disabled.status,'warmup-disabled');assert.equal(tiny.engine,null);assert.deepEqual(fs.readFileSync(tiny.output),old);assert.equal((await tiny.warmup()).status,'warmup-disabled');}finally{await tiny.close();}
  await b.close();const original=b.request.bind(b);let compiling;
  b.request=async m=>{if(m.op==='compile')compiling=true;return original(m);};
- const warming=b.warmup();while(!compiling)await new Promise(r=>setTimeout(r,5));b.cancelWarmup();assert.equal((await warming).status,'warmup-cancelled');assert.equal(b.engine,null);assert.equal((await b.build()).status,'skipped');b.request=original;
+ let warmFinished=false;const warming=b.warmup().finally(()=>{warmFinished=true;});while(!compiling){assert.equal(warmFinished,false,'Preparation must reach compile');await new Promise(r=>setTimeout(r,5));}b.cancelWarmup();assert.equal((await warming).status,'warmup-cancelled');assert.equal(b.engine,null);assert.equal((await b.build()).status,'skipped');b.request=original;
  const pureRoot=path.join(out,'pure');fs.mkdirSync(pureRoot);fs.writeFileSync(path.join(pureRoot,'main.tex'),String.raw`\documentclass{article}\begin{document}Hello\label{first} Ref \ref{first}.\end{document}`);
  const pure=new SmartBuild({root:pureRoot,primary:'main.tex',output:path.join(out,'pure.pdf'),route:'texyon',pureTeXyoN:true});
  try{const p=await pure.build('preview');assert.equal(p.referenceStatus,'converged');assert.equal((await pure.request({op:'fullPass'})).rerun,false);
@@ -58,6 +66,10 @@ async function build(label,mode='preview'){const r=await b.build(mode);rows.push
  b.request=async m=>{const r=await request(m);if(m.op==='compile'&&editOnce){editOnce=false;fs.writeFileSync(path.join(root,'chapter.tex'),'ChapterBBBB.');}return r;};
  fs.appendFileSync(main,'\n% changed\n');assert.equal((await b.build('preview')).status,'superseded');b.request=request;
  const current=await b.build('preview');assert.match(text(current.output),/ChapterBBBB/);
+ // Real resource-based rejection must release the engine and preserve the
+ // native PDF; it must not export a high-residency preview first.
+ await b.close();await b.build('final');const savedNative=fs.readFileSync(b.output),usage=b.memoryUsage;
+ b.memoryUsage=async()=>1024;const rejected=await b.warmup();assert.equal(rejected.reason,'preview-memory-budget');assert.equal(b.engine,null);assert.deepEqual(fs.readFileSync(b.output),savedNative);b.memoryUsage=usage;
  const lock=path.join(b.state,'build.lock');fs.writeFileSync(lock,'test');try{await assert.rejects(b.build(),/Build locked/);}finally{fs.unlinkSync(lock);}
  const modeFile=path.join(out,'mode.json');
  for(const [mode,route] of [['hybrid','auto'],['latexmk','latexmk'],['texyon','texyon']]){

@@ -35,5 +35,6 @@ const server=net.createServer(socket=>{
 });
 server.on('error',e=>{console.error(e.message);process.exitCode=1;});server.listen(config.pipe);
 setInterval(()=>{const free=require('node:os').freemem()/1048576;
- if(!busy&&builder?.engine&&(free<5120||Date.now()-lastUse>(free>=8192?1800000:300000))){busy++;queue=queue.then(()=>builder.close()).finally(()=>busy--).catch(e=>console.error(e.message));}
+ const idleMs=Math.min(free>=8192?1800000:300000,builder?.previewIdleLimitMs()??Infinity);
+ if(!busy&&builder?.engine&&(free<5120||Date.now()-lastUse>idleMs)){busy++;queue=queue.then(()=>{builder.notePreviewIdle();return builder.close();}).finally(()=>busy--).catch(e=>console.error(e.message));}
 },5000).unref();

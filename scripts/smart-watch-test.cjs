@@ -11,6 +11,9 @@ async function until(test){const start=Date.now();while(!test()){if(Date.now()-s
  fake.engine={};clock=1800001;free=10000;await adaptive.checkIdle();assert.equal(fake.engine,null);
  fake.engine={};clock=1;free=5000;adaptive.pending='preview';await adaptive.checkIdle();assert.ok(fake.engine);
  adaptive.pending=null;await adaptive.checkIdle();assert.equal(releases[2].reason,'memory-pressure');await adaptive.stop();
+ let benefitIdleMarked=false;const unproven={engine:{},previewIdleLimitMs:()=>1000,notePreviewIdle:()=>{benefitIdleMarked=true;},close:async()=>{unproven.engine=null;}};
+ const benefit=new BuildScheduler(unproven,{now:()=>clock,freeMiB:()=>10000,onResult:r=>releases.push(r)});clock+=1001;
+ await benefit.checkIdle();assert.equal(unproven.engine,null);assert.equal(benefitIdleMarked,true);assert.equal(releases.at(-1).reason,'preview-benefit-idle');await benefit.stop();
  let finish;const calls=[],results=[];
  const scheduler=new BuildScheduler({build:async mode=>{calls.push(mode);if(calls.length===1)await new Promise(r=>finish=r);return {status:'built'};},close:async()=>{}},{debounceMs:10,idleMs:0,onResult:r=>results.push(r),onError:e=>{throw e;}});
  for(let i=0;i<30;i++)scheduler.request();await until(()=>finish);

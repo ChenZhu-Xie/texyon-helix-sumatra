@@ -35,12 +35,15 @@ class BuildScheduler {
   if(this.active||this.pending||this.stopped||!this.builder.engine)return;
   const freeMiB=this.freeMiB(),idleForMs=this.now()-this.idleSince;
   if(freeMiB<this.releaseFreeMiB)return this.release('memory-pressure',{freeMiB,idleForMs});
+  const benefitLimit=this.builder.previewIdleLimitMs?.()??Infinity;
+  if(idleForMs>=benefitLimit)return this.release('preview-benefit-idle',{idleForMs,idleLimitMs:benefitLimit});
   const limit=this.idleMs===null?(freeMiB>=this.retainFreeMiB?this.warmIdleMs:this.constrainedIdleMs):this.idleMs;
   if(limit>0&&idleForMs>=limit)return this.release(this.idleMs===null?'adaptive-idle':'fixed-idle',{freeMiB,idleForMs,idleLimitMs:limit});
  }
  async release(reason='manual',details={}){
   if(this.active||this.pending||this.stopped||!this.builder.engine)return;
   const start=this.now();let released=false;
+  if(['preview-benefit-idle','memory-pressure'].includes(reason))this.builder.notePreviewIdle?.();
   this.active=this.builder.close();try{await this.active;released=true;}catch(e){this.onError(e);}finally{this.active=null;}
   if(released)this.onResult({status:'engine-released',reason,elapsedMs:this.now()-start,...details});
   if(this.pending)this.timer=setTimeout(()=>this.drain(),this.debounceMs);

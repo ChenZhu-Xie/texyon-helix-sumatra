@@ -34,6 +34,11 @@ public static class BoundedRunner {
  // Windows CommandLineToArgvW quoting, including trailing backslashes.
  static string Quote(string s) { var b=new StringBuilder("\"");int slashes=0;foreach(char c in s){if(c=='\\'){slashes++;continue;}if(c=='\"')b.Append('\\',slashes*2+1);else b.Append('\\',slashes);b.Append(c);slashes=0;}b.Append('\\',slashes*2);return b.Append('"').ToString(); }
  public static int Main(string[] args) {
+  if(args.Length==2&&args[0]=="memory") {
+   try {using(var target=Process.GetProcessById(int.Parse(args[1]))) {
+    Console.WriteLine(new JavaScriptSerializer().Serialize(new {pid=target.Id,workingSetMiB=target.WorkingSet64/1048576.0,privateMiB=target.PrivateMemorySize64/1048576.0}));return 0;
+   }}catch(Exception e){Console.Error.WriteLine(e.Message);return 1;}
+  }
   if(args.Length<5){Console.Error.WriteLine("bounded-runner.exe memoryMiB timeoutSeconds outputDir node.exe script.cjs [args...]");return 2;}
   int memory=int.Parse(args[0]),timeout=int.Parse(args[1]);
   if(memory<256||memory>6144||timeout<1)throw new Exception("Memory must be 256..6144 MiB; timeout positive");
