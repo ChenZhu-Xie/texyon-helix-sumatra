@@ -1,0 +1,128 @@
+// Conservative build coordinator for the pinned, unmodified preview protocol.
+// Final bibliography builds use latexmk: protocol 3 cannot export Biber's .bcf.
+const fs=require('node:fs'),path=require('node:path'),crypto=require('node:crypto');
+const {execFileSync}=require('node:child_process');
+const hash=b=>crypto.createHash('sha256').update(b).digest('hex');
+class SmartBuild {
+ constructor(config){
+  this.config=config;this.root=path.resolve(config.root);this.primary=config.primary;
+  if(!this.primary||path.basename(this.primary)!==this.primary||!this.primary.endsWith('.tex'))throw Error('primary must be a .tex filename in the source root');
+  this.output=path.resolve(config.output);this.state=path.join(path.dirname(this.output),'.smart-build-'+path.basename(this.output,'.pdf'));
+  if(!this.output.endsWith('.pdf')||this.output.toLowerCase().startsWith(this.root.toLowerCase()+path.sep))throw Error('PDF output must be outside source root');
+  fs.mkdirSync(this.state,{recursive:true});this.engine=null;this.revision=0;this.last=null;this.previewKey=null;this.queue=Promise.resolve();
+  this.cacheFile=path.join(this.state,'cache.json');
+  try{this.cache=JSON.parse(fs.readFileSync(this.cacheFile));}catch{this.cache={};}
+ }
+ snapshot(){
+  const files={};
+  const visit=(dir,prefix='')=>{for(const entry of fs.readdirSync(dir,{withFileTypes:true}).sort((a,b)=>a.name.localeCompare(b.name))){
+   if(entry.isSymbolicLink())throw Error('Symlinks require an explicit staged copy');
+   if(entry.name.startsWith('.')||['node_modules','tmp','build','LOCAL_APPDATA_FONTCONFIG_CACHE'].includes(entry.name))continue;
+   const rel=prefix+entry.name;
+   if(entry.isDirectory())visit(path.join(dir,entry.name),rel+'/');
+   else if(!/\.(aux|bcf|blg|log|fls|fdb_latexmk|xdv|synctex(?:\.gz)?|toc|out|lof|lot|thm|run\.xml)$/i.test(rel))files[rel]=fs.readFileSync(path.join(dir,entry.name));
+  }};visit(this.root);
+  if(!files[this.primary])throw Error('Primary source missing');
+  const manifest=Object.fromEntries(Object.entries(files).map(([k,v])=>[k,hash(v)]));
+  const external={};for(const dep of [...(this.cache.dependencies||[]),...(this.config.extraDependencies||[])])external[dep]=fs.existsSync(dep)?hash(fs.readFileSync(dep)):null;
+  const contextKey=hash(JSON.stringify({external,config:this.config,adapter:3,environment:{PATH:process.env.PATH,FONTCONFIG_FILE:process.env.FONTCONFIG_FILE,TEXINPUTS:process.env.TEXINPUTS,BIBINPUTS:process.env.BIBINPUTS},day:new Date().toISOString().slice(0,10)}));
+  const key=hash(JSON.stringify({manifest,contextKey}));
+  const bibliography=Object.keys(files).some(n=>/\.bib$/i.test(n))||Object.entries(files).some(([n,b])=>/\.(tex|sty|cls|def)$/i.test(n)&&/biblatex|\\bibliography\b/.test(b.toString()));
+  return {files,manifest,key,contextKey,bibliography};
+ }
+ async request(message){let timer;try{return await Promise.race([this.engine.request(message),new Promise((_,reject)=>{timer=setTimeout(()=>{this.engine.process.kill();reject(Error(`Timeout ${message.op}`));},180000);})]);}finally{clearTimeout(timer);}}
+ async close(){if(this.engine){await this.engine.close();this.engine=null;}}
+ async start(s){
+  await this.close();this.work=path.join(this.state,'session-'+Date.now());fs.mkdirSync(this.work);
+  for(const [name,bytes] of Object.entries(s.files)){const dest=path.join(this.work,name);fs.mkdirSync(path.dirname(dest),{recursive:true});fs.writeFileSync(dest,bytes);}
+  if(s.bibliography){const work=path.join(this.state,'final');for(const n of fs.readdirSync(work).filter(n=>n.endsWith('.bbl')))fs.copyFileSync(path.join(work,n),path.join(this.work,n));}
+  const ext=path.resolve(__dirname,'../.tools/texyon-v0.4.0/extension');
+  const {NativeEngine}=require(path.join(ext,'engine.js'));
+  this.engine=new NativeEngine(path.join(ext,'bin/texyon.exe'),{cwd:this.work,pack:path.join(ext,'pack'),checkpointMib:256,onExit:()=>{},onStderr:t=>fs.appendFileSync(path.join(this.work,'engine.log'),t)});
+  const opened=await this.request({op:'open',format:'latex',primary:this.primary,root:this.work,raster:true,buildDate:Math.floor(Date.now()/1000)});
+  if(opened.status!=='ok')throw Error('Open failed');this.last=null;
+ }
+ publish(bytes,s,kind){
+  if(this.snapshot().key!==s.key)throw Error('Inputs changed while building; stale output not published');
+  if(Buffer.from(bytes).subarray(0,5).toString()!=='%PDF-')throw Error('Invalid PDF');
+  const target=kind==='preview'?this.output.replace(/\.pdf$/i,'.preview.pdf'):this.output;
+  fs.writeFileSync(target+'.staged',bytes);fs.renameSync(target+'.staged',target);return target;
+ }
+ validCache(s){return this.cache.key===s.key&&fs.existsSync(this.output)&&hash(fs.readFileSync(this.output))===this.cache.pdfHash;}
+ build(mode='final'){
+  const task=this.queue.then(async()=>{
+   const lock=path.join(this.state,'build.lock');let fd;
+   try{fd=fs.openSync(lock,'wx');}catch(e){if(e.code==='EEXIST')throw Error('Build locked: '+lock);throw e;}
+   try{fs.writeFileSync(fd,String(process.pid));return await this.run(mode);}
+   finally{fs.closeSync(fd);fs.unlinkSync(lock);}
+  }).catch(async e=>{await this.close();this.last=null;this.previewKey=null;throw e;});this.queue=task.catch(()=>{});return task;
+ }
+ async run(mode){
+  if(!['final','preview'].includes(mode))throw Error('mode must be final or preview');
+  let s=this.snapshot();const start=Date.now();
+  if(mode==='final'&&this.validCache(s))return {status:'skipped',backend:this.cache.backend,warnings:this.cache.warnings||false,output:this.output};
+  if(mode==='preview'&&this.previewKey===s.key&&this.previewOutput&&fs.existsSync(this.previewOutput)&&hash(fs.readFileSync(this.previewOutput))===this.previewHash)return {status:'skipped',output:this.previewOutput};
+  if(mode==='preview'&&s.bibliography&&!this.validCache(s)){await this.run('final');s=this.snapshot();}
+  if(mode==='final'&&s.bibliography){
+   // Persistent isolated workspace lets latexmk skip Biber/TeX when appropriate.
+   // Never claim that these are TeXyoN passes.
+   await this.close();const work=path.join(this.state,'final');fs.mkdirSync(work,{recursive:true});
+   const manifestFile=path.join(work,'.source-manifest.json');let old={};
+   try{old=JSON.parse(fs.readFileSync(manifestFile));}catch{}
+   for(const name of Object.keys(old))if(!s.files[name]){const dest=path.resolve(work,name);if(dest.startsWith(work+path.sep)&&fs.existsSync(dest))fs.unlinkSync(dest);}
+   for(const [name,bytes] of Object.entries(s.files)){
+    // Let Biber own generated bbl after its first run.
+    const dest=path.join(work,name);if(/\.bbl$/i.test(name)&&fs.existsSync(dest))continue;
+    fs.mkdirSync(path.dirname(dest),{recursive:true});if(!fs.existsSync(dest)||hash(fs.readFileSync(dest))!==s.manifest[name])fs.writeFileSync(dest,bytes);
+   }
+   fs.writeFileSync(manifestFile,JSON.stringify(s.manifest));
+   const log=path.join(this.state,'latexmk-'+Date.now()+'.log'),fd=fs.openSync(log,'w');
+   try{execFileSync('latexmk.exe',['-xelatex','-synctex=1','-interaction=nonstopmode','-halt-on-error',this.primary],{cwd:work,windowsHide:true,stdio:['ignore',fd,fd],timeout:600000});}finally{fs.closeSync(fd);}
+   const stem=path.basename(this.primary,'.tex');const texlog=fs.readFileSync(path.join(work,stem+'.log'),'utf8');
+   if(/Please \(re\)run Biber/.test(texlog))throw Error('Final build still requests Biber');
+   const bytes=fs.readFileSync(path.join(work,stem+'.pdf'));
+   const dependencies=new Set();
+   const fls=path.join(work,stem+'.fls');
+   if(fs.existsSync(fls))for(const line of fs.readFileSync(fls,'utf8').split(/\r?\n/))if(line.startsWith('INPUT ')){
+    const dep=path.resolve(work,line.slice(6));if(!dep.toLowerCase().startsWith(work.toLowerCase()+path.sep)&&fs.existsSync(dep)&&fs.statSync(dep).isFile())dependencies.add(dep);
+   }
+   // Biber's data sources are not necessarily present in XeTeX's .fls.
+   const bcf=path.join(work,stem+'.bcf');
+   if(fs.existsSync(bcf))for(const match of fs.readFileSync(bcf,'utf8').matchAll(/<bcf:datasource\b[^>]*>([^<]+)<\/bcf:datasource>/g)){
+    const name=match[1].replace(/&amp;/g,'&').replace(/&quot;/g,'"').replace(/&apos;/g,"'").replace(/&lt;/g,'<').replace(/&gt;/g,'>');
+    const dep=path.resolve(work,name);if(!dep.toLowerCase().startsWith(work.toLowerCase()+path.sep)){if(!fs.existsSync(dep))throw Error('Untracked bibliography data source: '+name);dependencies.add(dep);}
+   }
+   this.publish(bytes,s,'final');
+   this.cache={manifest:s.manifest,dependencies:[...dependencies],pdfHash:hash(bytes),backend:'latexmk-xelatex-biber',warnings:/undefined references|undefined on input|missing or unavailable|Label\(s\) may have changed/i.test(texlog)};
+   this.cache.key=this.snapshot().key;
+   fs.writeFileSync(this.cacheFile,JSON.stringify(this.cache,null,2));this.bblWork=work;this.previewKey=null;
+   const runs=[...fs.readFileSync(log,'utf8').matchAll(/Run number \d+ of rule '([^']+)'/g)].map(m=>m[1]);
+   return {status:'built',backend:this.cache.backend,elapsedMs:Date.now()-start,warnings:this.cache.warnings,runs,log,output:this.output};
+  }
+  const changed=this.last?Object.keys({...this.last.manifest,...s.manifest}).filter(n=>this.last.manifest[n]!==s.manifest[n]):[];
+  if(!this.engine||changed.some(n=>!n.endsWith('.tex')||!s.files[n])||(this.last&&this.last.contextKey!==s.contextKey))await this.start(s);
+  // Bibliography bytes were installed before opening this session.
+  if(s.bibliography){
+   if(!this.validCache(s))throw Error('Bibliography preview requires a successful final build for these inputs; run final first');
+  }
+  const texts={};for(const [n,b]of Object.entries(s.files))if(n.endsWith('.tex')){texts[n]=b.toString();fs.mkdirSync(path.dirname(path.join(this.work,n)),{recursive:true});fs.writeFileSync(path.join(this.work,n),b);}
+  const files=Object.fromEntries(Object.keys(texts).map(n=>[n,++this.revision]));
+  let report=await this.request({op:'compile',files,texts,edits:{},viewport:null});this.check(report);let passes=0;
+  if(mode==='final'){
+   do{report=await this.request({op:'fullPass'});this.check(report);passes++;if(report.status!=='passed'||typeof report.rerun!=='boolean')throw Error('Invalid fullPass response');}while(report.rerun&&passes<5);
+   if(report.rerun)throw Error('Not converged after 5 fullPass requests; PDF not published');
+  }
+  const pdf=await this.request({op:'export',now:Math.floor(Date.now()/1000)});if(pdf.status!=='exported')throw Error('Export failed');
+  const output=this.publish(pdf.data,s,mode);this.last=s;
+  if(mode==='final'){this.cache={key:s.key,manifest:s.manifest,pdfHash:hash(pdf.data),backend:'texyon',passes};fs.writeFileSync(this.cacheFile,JSON.stringify(this.cache,null,2));}
+  else{this.previewKey=s.key;this.previewOutput=output;this.previewHash=hash(pdf.data);}
+  return {status:'built',backend:'texyon',mode,passes,reusedPrefix:report.reusedPrefix,pages:report.pageCount,elapsedMs:Date.now()-start,output};
+ }
+ check(r){if(r.aborted||r.tailPending||r.outcome==='errors'||r.diagnostics?.append?.some(d=>d.severity==='error')||r.published===false)throw Error('TeXyoN compilation failed; PDF not published');}
+}
+module.exports={SmartBuild};
+if(require.main===module){
+ if(process.env.TEXYON_BOUNDED_JOB!=='1')throw Error('Run using bounded-runner.exe');
+ const config=JSON.parse(fs.readFileSync(process.argv[2]));const builder=new SmartBuild(config);
+ (async()=>{try{console.log(JSON.stringify(await builder.build(process.argv[3]||'final')));}finally{await builder.close();}})().catch(e=>{console.error(e);process.exitCode=1;});
+}
