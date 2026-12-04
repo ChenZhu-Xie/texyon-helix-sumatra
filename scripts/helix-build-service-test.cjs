@@ -1,0 +1,14 @@
+const fs=require('node:fs'),path=require('node:path'),net=require('node:net'),assert=require('node:assert/strict');
+const out=path.resolve(__dirname,'../.runtime/service-test-'+Date.now());fs.mkdirSync(out,{recursive:true});
+const root=path.join(out,'src');fs.mkdirSync(root);fs.writeFileSync(path.join(root,'main.tex'),String.raw`\documentclass{article}\begin{document}ServiceTest\end{document}`);
+const modeFile=path.join(out,'mode.json'),pipe='\\\\.\\pipe\\service-test-'+process.pid;
+fs.writeFileSync(modeFile,JSON.stringify({mode:'hybrid'}));const config=path.join(out,'config.json');fs.writeFileSync(config,JSON.stringify({root,primary:'main.tex',output:path.join(out,'out.pdf'),pipe,modeFile}));
+process.argv[2]=config;require('./helix-build-service.cjs');
+const request=data=>new Promise((resolve,reject)=>{let response='';const s=net.connect(pipe,()=>s.write(JSON.stringify(data)+'\n'));s.on('data',b=>response+=b);s.on('error',reject);s.on('end',()=>{try{const r=JSON.parse(response);if(r.error)throw Error(r.error);resolve(r);}catch(e){reject(e);}});});
+(async()=>{try{await new Promise(r=>setTimeout(r,100));
+ const first=await request({});assert.equal(first.backend,'texyon');assert.equal((await request({})).status,'skipped');
+ const jump=await request({jump:true});assert.equal(jump.synctex,true);assert.ok(fs.existsSync(path.join(root,'main.synctex.gz')));
+ fs.writeFileSync(modeFile,JSON.stringify({mode:'latexmk'}));assert.equal((await request({})).synctex,true);
+ fs.writeFileSync(modeFile,JSON.stringify({mode:'texyon'}));const pure=await request({});assert.equal(pure.synctex,false);assert.equal(pure.backend,'texyon');
+ console.log('PASS '+out);
+}finally{await request({stop:true});}})().catch(e=>{console.error(e);process.exitCode=1;});

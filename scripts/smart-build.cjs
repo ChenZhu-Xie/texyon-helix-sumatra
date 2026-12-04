@@ -8,6 +8,7 @@ const hash=b=>crypto.createHash('sha256').update(b).digest('hex');
 const renderAsset=n=>/\.(pdf|png|jpe?g|gif|bmp|tiff?|eps|svg)$/i.test(n);
 class SmartBuild {
  constructor(config){
+  config=require('./build-mode.cjs').resolveMode(config);
   this.config=config;this.root=path.resolve(config.root);this.primary=config.primary;
   this.texEngine=config.engine||'xelatex';
   if(!['xelatex','pdflatex','lualatex'].includes(this.texEngine))throw Error('engine must be xelatex, pdflatex or lualatex');
@@ -46,7 +47,7 @@ class SmartBuild {
  async start(s){
   await this.close();this.work=path.join(this.state,'session-'+Date.now());fs.mkdirSync(this.work);
   for(const [name,bytes] of Object.entries(s.files)){const dest=path.join(this.work,name);fs.mkdirSync(path.dirname(dest),{recursive:true});fs.writeFileSync(dest,bytes);}
-  if(s.bibliography){const work=path.join(this.state,'final');for(const n of fs.readdirSync(work).filter(n=>n.endsWith('.bbl')))fs.copyFileSync(path.join(work,n),path.join(this.work,n));}
+  if(s.bibliography&&!this.config.pureTeXyoN){const work=path.join(this.state,'final');for(const n of fs.readdirSync(work).filter(n=>n.endsWith('.bbl')))fs.copyFileSync(path.join(work,n),path.join(this.work,n));}
   const ext=path.resolve(__dirname,'../.tools/texyon-v0.4.0/extension');
   const {NativeEngine}=require(path.join(ext,'engine.js'));
   this.engine=new NativeEngine(path.join(ext,'bin/texyon.exe'),{cwd:this.work,pack:path.join(ext,'pack'),checkpointMib:256,onExit:()=>{},onStderr:t=>fs.appendFileSync(path.join(this.work,'engine.log'),t)});
@@ -72,11 +73,12 @@ class SmartBuild {
   if(!['final','preview'].includes(mode))throw Error('mode must be final or preview');
   if(mode==='preview'&&(this.config.route==='latexmk'||this.texEngine!=='xelatex'))return {...await this.run('final'),requestedMode:'preview',reason:'strict-'+this.texEngine};
   const start=Date.now(),snapshotStart=performance.now();let s=this.snapshot();const timings={snapshotMs:performance.now()-snapshotStart};
+  if(this.config.pureTeXyoN&&s.bibliography&&mode==='final')throw Error('Pure TeXyoN cannot validate bibliography; use preview with a supplied bbl, or select hybrid/latexmk');
   if(mode==='final'&&this.validCache(s))return {status:'skipped',backend:this.cache.backend,warnings:this.cache.warnings||false,output:this.output};
   if(mode==='preview'&&this.previewKey===s.key&&this.previewOutput&&fs.existsSync(this.previewOutput)&&hash(fs.readFileSync(this.previewOutput))===this.previewHash)return {status:'skipped',backend:'texyon',referenceStatus:'preview-not-validated',requiresFinal:!this.validCache(s),output:this.previewOutput};
   const bblFile=path.join(this.state,'final',path.basename(this.primary,'.tex')+'.bbl');
   const bibliographyReady=()=>this.cache.bibliographyKey===s.bibliographyKey&&this.cache.bibliographyContextKey===s.bibliographyContextKey&&fs.existsSync(bblFile)&&hash(fs.readFileSync(bblFile))===this.cache.bblHash;
-  if(mode==='preview'&&s.bibliography&&!bibliographyReady()){this.cache.key=null;await this.run('final');s=this.snapshot();}
+  if(mode==='preview'&&s.bibliography&&!this.config.pureTeXyoN&&!bibliographyReady()){this.cache.key=null;await this.run('final');s=this.snapshot();}
   if(mode==='final'&&(s.bibliography||this.config.route!=='texyon')){
    // Persistent isolated workspace lets latexmk skip Biber/TeX when appropriate.
    // Never claim that these are TeXyoN passes.
@@ -137,7 +139,8 @@ class SmartBuild {
   if(restartReasons.length){const openedAt=performance.now();await this.start(s);timings.engineStartMs=performance.now()-openedAt;}
   timings.lifecycle=lifecycle;
   // Bibliography bytes were installed before opening this session.
-  if(s.bibliography&&!bibliographyReady())throw Error('Bibliography baseline unavailable');
+  if(s.bibliography&&!this.config.pureTeXyoN&&!bibliographyReady())throw Error('Bibliography baseline unavailable');
+  if(s.bibliography&&this.config.pureTeXyoN&&!s.files[path.basename(this.primary,'.tex')+'.bbl'])throw Error('Pure TeXyoN bibliography preview requires a supplied bbl');
   const syncStart=performance.now(),texts={},files={};let syncedBytes=0;
   for(const [n,b]of Object.entries(s.files))if(n.endsWith('.tex')){
    if(!this.last||this.last.manifest[n]!==s.manifest[n]){

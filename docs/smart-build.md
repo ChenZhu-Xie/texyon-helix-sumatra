@@ -33,6 +33,14 @@ latexmk 成功退出是其依赖收敛判断；论文可能仍有标签变化、
 
 ## 使用
 
+本机 dotfiles 的共享开关：`D:/C2D/dotfiles/helix/latex/mode.json`，默认 `hybrid`，也可设 `latexmk` 或 `texyon`。手动入口是同目录 `build.cjs`，接收项目 JSON 及 preview/final/watch；也可在项目 JSON 增加 `modeFile` 指向该文件。手动 watch 切换后需重启。
+
+Helix 保存入口已切换为 dotfiles 的 `latex/save.cjs`，通过 named pipe 调用本仓库 `helix-build-service.cjs`，每次请求读取 mode.json，模式变化时关闭旧引擎。服务由原生保护器启动，6 GiB 上限，最长一小时。latexmk 模式在原项目目录构建；hybrid/texyon 保存请求使用隔离预览。显式跳转时 hybrid/latexmk 生成原路径 PDF 和 SyncTeX，再调用原 helix-viewer.mjs，保留 typst-zed-sumatra 的 ViewerBridge.exe 和 profile；纯 texyon 只通过 bridge 打开预览，不伪造按行跳转。普通保存不自动打开阅读器。详见 dotfiles 的 latex/README.md。
+
+验证：mode-regression 完整回归通过；save-service-test 验证三模式切换、同服务无变化跳过、hybrid 跳转构建的 SyncTeX 文件，退出码 0。实际 dotfiles 保存客户端已运行并验证默认 hybrid 和缓存跳过；Helix TOML 解析通过，APPDATA 配置链接指向该仓库。未做 Helix/Sumatra GUI 跳转测试。
+
+共享开关的 texyon 是严格纯引擎模式：禁止文献回退；含文献 final 拒绝执行，preview 必须提供主文件同名 bbl 且引用未验证。旧的 route=texyon 保留其原有文献回退行为，避免悄悄改变现有项目；使用 modeFile 才启用上述三选一语义。
+
 先按 README 准备固定版本与原生内存保护器。配置 JSON 示例（所有路径使用绝对路径；输出必须在源目录外）：
 
 ```json

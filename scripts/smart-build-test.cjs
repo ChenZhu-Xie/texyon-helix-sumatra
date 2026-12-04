@@ -17,6 +17,13 @@ const rows=[];const text=()=>execFileSync('pdftotext',[path.join(out,'main.pdf')
 async function build(label){const r=await builder.build();rows.push({label,...r});fs.writeFileSync(path.join(out,'results.json'),JSON.stringify(rows,null,2));console.log(JSON.stringify({label,...r}));return r;}
 (async()=>{try{
  await build('clean-no-bbl');assert.match(text(),/OriginalTitle/);
+ const modeFile=path.join(out,'mode.json');fs.writeFileSync(modeFile,JSON.stringify({mode:'texyon'}));
+ const pure=new SmartBuild({root,primary:'main.tex',output:path.join(out,'pure.pdf'),modeFile});
+ assert.equal(pure.config.pureTeXyoN,true);
+ try{await assert.rejects(pure.build('final'),/Pure TeXyoN cannot validate bibliography/);
+  assert.equal(fs.existsSync(path.join(pure.state,'final')),false);
+ }finally{await pure.close();}
+ for(const [mode,route] of [['hybrid','auto'],['latexmk','latexmk']]){fs.writeFileSync(modeFile,JSON.stringify({mode}));assert.equal(new SmartBuild({root,primary:'main.tex',output:path.join(out,mode+'.pdf'),modeFile}).config.route,route);}
  assert.equal((await build('unchanged')).status,'skipped');
  fs.writeFileSync(path.join(root,'main.tex'),tex.replace('BodyAAAA','BodyBBBB'));
  const body=await build('body-only');assert.match(text(),/BodyBBBB/);
