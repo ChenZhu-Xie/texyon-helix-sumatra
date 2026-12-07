@@ -1,0 +1,1176 @@
+{
+  "date": "2026-12-07",
+  "scope": "Local native protocol experiment; not a new three-mode benchmark; production engines/defaults unchanged",
+  "provenance": {
+    "sourceTag": "vscode-v0.4.0",
+    "sourceZipSha256": "3cfbb8349b9938bf1c5ceb0edbdd66dd1859b73b9570e7519a40b810af2febc1",
+    "vcpkgTarSha256": "01b69c9431ae04cfb165b2e8f4c69a08d676483b8e2914f67f857b0fae12e083",
+    "harfbuzzCommit": "b42511e071162fe76102f613a6ccc009726c99af",
+    "rust": "1.98.1",
+    "build": "release, non-PGO, static MSVC, one build job and one test thread",
+    "initialPatch": {
+      "base": "vscode-v0.4.0",
+      "experimental": true,
+      "files": [
+        {
+          "name": "crates/live_preview/src/session.rs",
+          "sha256": "fd9f9e9521ce62f92fc37e30a29b928f09f24c132f4336be74aef995061571d3"
+        },
+        {
+          "name": "crates/preview_protocol/src/session.rs",
+          "sha256": "2a4c89649de2061e627839a703440de6ffbcd0bd993b4c4bccab607a1bd24ed9"
+        },
+        {
+          "name": "crates/live_preview/src/dispatch.rs",
+          "sha256": "8b87aff040005fcefc968cae026fb2edde5c91af31d0accfaea4e47ce880be5e"
+        },
+        {
+          "name": "crates/live_preview/src/aux_state.rs",
+          "sha256": "403724bec754dd1bc6f02443801e10ddd7fba45760bfe0432eecf30cc050e854"
+        }
+      ]
+    },
+    "finalPatch": {
+      "base": "vscode-v0.4.0",
+      "experimental": true,
+      "files": [
+        {
+          "name": "crates/live_preview/src/session.rs",
+          "sha256": "5b4d1b9cd10074395b40f6d9ff886973d3ec7234b87086a7e6ff5f47f7f5e264"
+        },
+        {
+          "name": "crates/preview_protocol/src/session.rs",
+          "sha256": "9a5e5ae5c935dde9c56bceffe483f96790038a4703e690c0ff5cd2c5432f7938"
+        },
+        {
+          "name": "crates/live_preview/src/dispatch.rs",
+          "sha256": "ec05791f962583cc0c137928d8074a7a29da2b09fc10b7313766710df1df3191"
+        },
+        {
+          "name": "crates/live_preview/src/aux_state.rs",
+          "sha256": "628162c458e432f78c6ce241d402edffef87c423f5f72da29b53b55bb261a69e"
+        },
+        {
+          "name": "crates/xtask/src/test.rs",
+          "sha256": "04b6bce29f7f15e01b0c4a3041f7316f71ebe89c7f07ba62f47ef4fe2b2a4ab1"
+        }
+      ]
+    },
+    "patchDifference": "Formatting, an additional wire round-trip test and a test-only Windows path separator normalization; same auxiliary-state algorithm"
+  },
+  "notes": [
+    "Candidate time includes compile, auxiliary query, required settling and export; excludes opening, copying, extraction, report writes and validation.",
+    "Only fixed fixture inputs and supplied bbl. No Biber regeneration. Text/page equality is not pixel equivalence.",
+    "tail-1 deliberately skips the validation fullPass so tail-2 exercises consecutive incremental edits. All other exported rows have a fullPass/text/page control.",
+    "The first thesis run stopped on an assertion before exporting its ineffective page-break case; the supplemental session starts from a fresh converged baseline.",
+    "Post-run extraction of retained thesis PDFs reports Adobe-GB1 mapping and unknown C0_0 font warnings. Text comparisons cover extractable text only and may omit glyphs. The final harness records stderr to pdf-text-warnings.log; earlier run rows did not record this field."
+  ],
+  "runs": [
+    {
+      "id": "aux-short-1",
+      "sample": "short-xelatex",
+      "selection": "all",
+      "experimental": true,
+      "binarySha256": "2cf91139185866eaa8b68a5a45b93b842303376410218b1f5983e9e2b93944ef",
+      "seedBibliographySha256": "06a35da7cdee84f61477e63ae755c2a7e799000e1ec0d0eb0cbe970d2afb4373",
+      "rows": [
+        {
+          "label": "initial",
+          "startEpochMs": 1796647773673,
+          "endEpochMs": 1796647775356.097,
+          "compileMs": 644.9499,
+          "queryMs": 0.24059999999997217,
+          "settleMs": 856.6625000000001,
+          "exportMs": 181.16370000000006,
+          "totalMs": 1683.0969,
+          "aux": {
+            "status": "auxiliaryState",
+            "stable": false,
+            "baselineEstablished": false,
+            "changedFiles": [
+              "main.aux",
+              "main.bcf",
+              "main.run.xml"
+            ]
+          },
+          "passes": 2,
+          "pages": 4,
+          "textSha256": "ee04c24cdc2a4dc95a4051f155fd40103fcfc0c7b0b0757a4e417145366242c7",
+          "reusedPrefix": false,
+          "shipouts": 4,
+          "validationFullPassMs": 417.86969999999997,
+          "validationRerun": false,
+          "validationTextMatches": true,
+          "validationPages": 4
+        },
+        {
+          "label": "tail-1",
+          "startEpochMs": 1796647776055,
+          "endEpochMs": 1796647776263.0413,
+          "compileMs": 28.371900000000096,
+          "queryMs": 0.12869999999975335,
+          "settleMs": 0.00020000000040454324,
+          "exportMs": 179.5329999999999,
+          "totalMs": 208.04120000000012,
+          "aux": {
+            "status": "auxiliaryState",
+            "stable": true,
+            "baselineEstablished": true,
+            "changedFiles": []
+          },
+          "passes": 0,
+          "pages": 4,
+          "textSha256": "cbe0b125e05a57cc6ab931006410373bc215cefbde25b2abeed0e6b682085ed5",
+          "reusedPrefix": true,
+          "shipouts": 4
+        },
+        {
+          "label": "tail-2",
+          "startEpochMs": 1796647776293,
+          "endEpochMs": 1796647776467.1438,
+          "compileMs": 13.015400000000227,
+          "queryMs": 0.2096999999998843,
+          "settleMs": 0.0005999999998493877,
+          "exportMs": 160.90809999999965,
+          "totalMs": 174.14379999999983,
+          "aux": {
+            "status": "auxiliaryState",
+            "stable": true,
+            "baselineEstablished": true,
+            "changedFiles": []
+          },
+          "passes": 0,
+          "pages": 4,
+          "textSha256": "ee04c24cdc2a4dc95a4051f155fd40103fcfc0c7b0b0757a4e417145366242c7",
+          "reusedPrefix": true,
+          "shipouts": 2,
+          "validationFullPassMs": 407.3657000000003,
+          "validationRerun": false,
+          "validationTextMatches": true,
+          "validationPages": 4
+        },
+        {
+          "label": "middle",
+          "startEpochMs": 1796647777106,
+          "endEpochMs": 1796647777292.7415,
+          "compileMs": 26.903600000000097,
+          "queryMs": 0.11310000000003129,
+          "settleMs": 0.0005000000001018634,
+          "exportMs": 159.7156,
+          "totalMs": 186.74139999999989,
+          "aux": {
+            "status": "auxiliaryState",
+            "stable": true,
+            "baselineEstablished": true,
+            "changedFiles": []
+          },
+          "passes": 0,
+          "pages": 4,
+          "textSha256": "3611f1360d8ec2a9f279517db3e444ec200aec262943d5b56b4eba8d37e3b4f7",
+          "reusedPrefix": true,
+          "shipouts": 4,
+          "validationFullPassMs": 458.3800000000001,
+          "validationRerun": false,
+          "validationTextMatches": true,
+          "validationPages": 4
+        },
+        {
+          "label": "head",
+          "startEpochMs": 1796647778067,
+          "endEpochMs": 1796647778298.7239,
+          "compileMs": 31.719500000000153,
+          "queryMs": 0.20780000000013388,
+          "settleMs": 0.0003999999998995918,
+          "exportMs": 199.77449999999953,
+          "totalMs": 231.72389999999996,
+          "aux": {
+            "status": "auxiliaryState",
+            "stable": true,
+            "baselineEstablished": true,
+            "changedFiles": []
+          },
+          "passes": 0,
+          "pages": 4,
+          "textSha256": "f034111a353f4eb8a2cdcb625d8bab1b7024259f6dfefe217e2b951d221c2112",
+          "reusedPrefix": true,
+          "shipouts": 4,
+          "validationFullPassMs": 552.3629000000001,
+          "validationRerun": false,
+          "validationTextMatches": true,
+          "validationPages": 4
+        },
+        {
+          "label": "new-label",
+          "startEpochMs": 1796647779159,
+          "endEpochMs": 1796647780090.2095,
+          "compileMs": 31.487599999999475,
+          "queryMs": 0.26569999999992433,
+          "settleMs": 626.0162,
+          "exportMs": 273.4187000000002,
+          "totalMs": 931.2094999999999,
+          "aux": {
+            "status": "auxiliaryState",
+            "stable": false,
+            "baselineEstablished": false,
+            "changedFiles": [
+              "main.aux"
+            ]
+          },
+          "passes": 1,
+          "pages": 4,
+          "textSha256": "e4b626028468b8062c8940271934c3b64bbbe4077a7afa3e5c5727776d7f7dc5",
+          "reusedPrefix": true,
+          "shipouts": 4,
+          "validationFullPassMs": 611.9137999999994,
+          "validationRerun": false,
+          "validationTextMatches": true,
+          "validationPages": 4
+        },
+        {
+          "label": "page-insert",
+          "startEpochMs": 1796647781021,
+          "endEpochMs": 1796647781938.5818,
+          "compileMs": 37.900399999999536,
+          "queryMs": 0.3905000000004293,
+          "settleMs": 621.4137999999994,
+          "exportMs": 257.8636999999999,
+          "totalMs": 917.5816999999988,
+          "aux": {
+            "status": "auxiliaryState",
+            "stable": false,
+            "baselineEstablished": false,
+            "changedFiles": [
+              "main.aux"
+            ]
+          },
+          "passes": 1,
+          "pages": 5,
+          "textSha256": "bf11424ff7cc650773356abf94288242946b3a0c2a822ca4998f6144a2432a10",
+          "reusedPrefix": true,
+          "shipouts": 5,
+          "validationFullPassMs": 638.1463999999996,
+          "validationRerun": false,
+          "validationTextMatches": true,
+          "validationPages": 5
+        },
+        {
+          "label": "cross-file-add",
+          "startEpochMs": 1796647782895,
+          "endEpochMs": 1796647783127.4712,
+          "compileMs": 13.013699999999517,
+          "queryMs": 0.1304999999993015,
+          "settleMs": 0.0005000000001018634,
+          "exportMs": 219.3179,
+          "totalMs": 232.47109999999884,
+          "aux": {
+            "status": "auxiliaryState",
+            "stable": true,
+            "baselineEstablished": true,
+            "changedFiles": []
+          },
+          "passes": 0,
+          "pages": 5,
+          "textSha256": "57ce964b9c9cbbd009f882038d2cdc2dca3d7793558c0a37e073c22940457318",
+          "reusedPrefix": true,
+          "shipouts": 2,
+          "validationFullPassMs": 638.5450000000001,
+          "validationRerun": false,
+          "validationTextMatches": true,
+          "validationPages": 5
+        },
+        {
+          "label": "cross-file-edit",
+          "startEpochMs": 1796647784077,
+          "endEpochMs": 1796647784326.7673,
+          "compileMs": 13.559100000000399,
+          "queryMs": 0.12839999999960128,
+          "settleMs": 0.0003999999989900971,
+          "exportMs": 236.07250000000022,
+          "totalMs": 249.76729999999952,
+          "aux": {
+            "status": "auxiliaryState",
+            "stable": true,
+            "baselineEstablished": true,
+            "changedFiles": []
+          },
+          "passes": 0,
+          "pages": 5,
+          "textSha256": "a91cabf310c0d7dfebee320a8e67c634ff9e1a0fb8fa9de144a1d1b8b4e20067",
+          "reusedPrefix": true,
+          "shipouts": 2,
+          "validationFullPassMs": 603.2856000000011,
+          "validationRerun": false,
+          "validationTextMatches": true,
+          "validationPages": 5
+        }
+      ],
+      "completed": true,
+      "resources": {
+        "memoryLimitMiB": 4096,
+        "reserveMiB": 4096,
+        "verifiedLimitFlags": 8704,
+        "exitCode": 0,
+        "elapsedSeconds": 11.8917673,
+        "cpuSeconds": 11.5,
+        "sampledPeakWorkingSetMiB": 236.65234375,
+        "sampledPeakPrivateMiB": 233.08984375,
+        "logicalProcessors": 32,
+        "peakJobMiB": 236.84765625,
+        "reason": "completed"
+      }
+    },
+    {
+      "id": "aux-thesis-1",
+      "sample": "thesis-xelatex",
+      "selection": "all",
+      "experimental": true,
+      "binarySha256": "2cf91139185866eaa8b68a5a45b93b842303376410218b1f5983e9e2b93944ef",
+      "seedBibliographySha256": "8560b605909d0da866d7112ba7f543f64efff37a96ed4c1f9db6775bad921477",
+      "rows": [
+        {
+          "label": "initial",
+          "startEpochMs": 1796647793529,
+          "endEpochMs": 1796647994475.182,
+          "compileMs": 50077.7468,
+          "queryMs": 0.4706000000005588,
+          "settleMs": 145843.4222,
+          "exportMs": 5024.1091000000015,
+          "totalMs": 200946.1819,
+          "aux": {
+            "status": "auxiliaryState",
+            "stable": false,
+            "baselineEstablished": false,
+            "changedFiles": [
+              "chapters/chapter0.aux",
+              "chapters/chapter1.aux",
+              "chapters/chapter2.aux",
+              "chapters/chapter3.aux",
+              "chapters/chapter4.aux",
+              "chapters/chapter5.aux",
+              "njuthesis-sample.aux",
+              "njuthesis-sample.bcf",
+              "njuthesis-sample.out",
+              "njuthesis-sample.run.xml",
+              "njuthesis-sample.thm",
+              "njuthesis-sample.toc"
+            ]
+          },
+          "passes": 3,
+          "pages": 205,
+          "textSha256": "23af83c25e164deed06b2d4fab0bfd9ee5b758605bd4adfab91266e5f0ed2c75",
+          "reusedPrefix": false,
+          "shipouts": 193,
+          "validationFullPassMs": 35691.481299999985,
+          "validationRerun": false,
+          "validationTextMatches": true,
+          "validationPages": 205
+        },
+        {
+          "label": "tail-1",
+          "startEpochMs": 1796648037752,
+          "endEpochMs": 1796648043039.3728,
+          "compileMs": 295.50579999998445,
+          "queryMs": 0.17710000000079162,
+          "settleMs": 0.00029999998514540493,
+          "exportMs": 4991.680900000007,
+          "totalMs": 5287.372800000012,
+          "aux": {
+            "status": "auxiliaryState",
+            "stable": true,
+            "baselineEstablished": true,
+            "changedFiles": []
+          },
+          "passes": 0,
+          "pages": 205,
+          "textSha256": "68d98e6f3001153902b050c4e1f7f81e80fb1d19a288df4d1ddd714a29b47b06",
+          "reusedPrefix": true,
+          "shipouts": 2
+        },
+        {
+          "label": "tail-2",
+          "startEpochMs": 1796648044444,
+          "endEpochMs": 1796648049667.707,
+          "compileMs": 301.03960000001825,
+          "queryMs": 0.21499999999650754,
+          "settleMs": 0.000699999975040555,
+          "exportMs": 4922.443299999984,
+          "totalMs": 5223.707000000024,
+          "aux": {
+            "status": "auxiliaryState",
+            "stable": true,
+            "baselineEstablished": true,
+            "changedFiles": []
+          },
+          "passes": 0,
+          "pages": 205,
+          "textSha256": "23af83c25e164deed06b2d4fab0bfd9ee5b758605bd4adfab91266e5f0ed2c75",
+          "reusedPrefix": true,
+          "shipouts": 2,
+          "validationFullPassMs": 34513.22949999999,
+          "validationRerun": false,
+          "validationTextMatches": true,
+          "validationPages": 205
+        },
+        {
+          "label": "middle",
+          "startEpochMs": 1796648091458,
+          "endEpochMs": 1796648113081.7869,
+          "compileMs": 16978.182299999986,
+          "queryMs": 0.25160000001778826,
+          "settleMs": 0.0006000000284984708,
+          "exportMs": 4645.339799999958,
+          "totalMs": 21623.7868,
+          "aux": {
+            "status": "auxiliaryState",
+            "stable": true,
+            "baselineEstablished": true,
+            "changedFiles": []
+          },
+          "passes": 0,
+          "pages": 205,
+          "textSha256": "bb01a912b6b0a561effd663b5e504344453f22cd92fcc0829894709a3731d547",
+          "reusedPrefix": true,
+          "shipouts": 130,
+          "validationFullPassMs": 33899.45370000001,
+          "validationRerun": false,
+          "validationTextMatches": true,
+          "validationPages": 205
+        },
+        {
+          "label": "head",
+          "startEpochMs": 1796648154286,
+          "endEpochMs": 1796648193452.6863,
+          "compileMs": 34160.65400000004,
+          "queryMs": 0.2233000000123866,
+          "settleMs": 0.000699999975040555,
+          "exportMs": 5005.79800000001,
+          "totalMs": 39166.6863,
+          "aux": {
+            "status": "auxiliaryState",
+            "stable": true,
+            "baselineEstablished": true,
+            "changedFiles": []
+          },
+          "passes": 0,
+          "pages": 205,
+          "textSha256": "d893aab2606fbb24b07071bec8d1ac216263edba731879d4341853cc7f307d43",
+          "reusedPrefix": false,
+          "shipouts": 205,
+          "validationFullPassMs": 35149.3836,
+          "validationRerun": false,
+          "validationTextMatches": true,
+          "validationPages": 205
+        },
+        {
+          "label": "new-label",
+          "startEpochMs": 1796648236302,
+          "endEpochMs": 1796648276013.9238,
+          "compileMs": 310.47690000000875,
+          "queryMs": 0.1513000000268221,
+          "settleMs": 34565.682300000044,
+          "exportMs": 4835.602700000047,
+          "totalMs": 39711.923899999994,
+          "aux": {
+            "status": "auxiliaryState",
+            "stable": false,
+            "baselineEstablished": false,
+            "changedFiles": [
+              "njuthesis-sample.aux"
+            ]
+          },
+          "passes": 1,
+          "pages": 205,
+          "textSha256": "6d3437d225067e564ced535b305813ba28617ba31b820d200691073c77f2ba09",
+          "reusedPrefix": true,
+          "shipouts": 2,
+          "validationFullPassMs": 35473.43089999998,
+          "validationRerun": false,
+          "validationTextMatches": true,
+          "validationPages": 205
+        }
+      ],
+      "completed": false,
+      "failedAssertion": "Original page-insert case required invalidation before validating a possibly ineffective newpage on an empty page. Replaced with explicit fullPass control and a guaranteed two-page insertion in the supplemental run.",
+      "resources": {
+        "memoryLimitMiB": 4096,
+        "reserveMiB": 4096,
+        "verifiedLimitFlags": 8704,
+        "exitCode": 1,
+        "elapsedSeconds": 561.131049,
+        "cpuSeconds": 557.8125,
+        "sampledPeakWorkingSetMiB": 3484.55078125,
+        "sampledPeakPrivateMiB": 3505.96875,
+        "logicalProcessors": 32,
+        "peakJobMiB": 3506.32421875,
+        "reason": "completed"
+      }
+    },
+    {
+      "id": "aux-short-2",
+      "sample": "short-xelatex",
+      "selection": "all",
+      "experimental": true,
+      "binarySha256": "e9f19a07d0cfaca887fde8ffedacaa2df352f0d2356996d79449d1c154ef9fdc",
+      "seedBibliographySha256": "06a35da7cdee84f61477e63ae755c2a7e799000e1ec0d0eb0cbe970d2afb4373",
+      "rows": [
+        {
+          "label": "initial",
+          "startEpochMs": 1796648865303,
+          "endEpochMs": 1796648866869.8076,
+          "compileMs": 594.4874,
+          "queryMs": 0.2137000000000171,
+          "settleMs": 807.5458,
+          "exportMs": 164.5181,
+          "totalMs": 1566.8075000000001,
+          "aux": {
+            "status": "auxiliaryState",
+            "stable": false,
+            "baselineEstablished": false,
+            "changedFiles": [
+              "main.aux",
+              "main.bcf",
+              "main.run.xml"
+            ]
+          },
+          "passes": 2,
+          "pages": 4,
+          "textSha256": "ee04c24cdc2a4dc95a4051f155fd40103fcfc0c7b0b0757a4e417145366242c7",
+          "reusedPrefix": false,
+          "shipouts": 4,
+          "validationFullPassMs": 400.7915999999998,
+          "validationRerun": false,
+          "validationTextMatches": true,
+          "validationPages": 4
+        },
+        {
+          "label": "tail-1",
+          "startEpochMs": 1796648867490,
+          "endEpochMs": 1796648867675.629,
+          "compileMs": 25.25559999999996,
+          "queryMs": 0.14089999999987413,
+          "settleMs": 0.0001999999999497959,
+          "exportMs": 160.22479999999996,
+          "totalMs": 185.6289999999999,
+          "aux": {
+            "status": "auxiliaryState",
+            "stable": true,
+            "baselineEstablished": true,
+            "changedFiles": []
+          },
+          "passes": 0,
+          "pages": 4,
+          "textSha256": "cbe0b125e05a57cc6ab931006410373bc215cefbde25b2abeed0e6b682085ed5",
+          "reusedPrefix": true,
+          "shipouts": 4
+        },
+        {
+          "label": "tail-2",
+          "startEpochMs": 1796648867708,
+          "endEpochMs": 1796648867872.1375,
+          "compileMs": 10.872299999999996,
+          "queryMs": 0.22119999999995343,
+          "settleMs": 0.000600000000304135,
+          "exportMs": 153.03600000000006,
+          "totalMs": 164.13739999999962,
+          "aux": {
+            "status": "auxiliaryState",
+            "stable": true,
+            "baselineEstablished": true,
+            "changedFiles": []
+          },
+          "passes": 0,
+          "pages": 4,
+          "textSha256": "ee04c24cdc2a4dc95a4051f155fd40103fcfc0c7b0b0757a4e417145366242c7",
+          "reusedPrefix": true,
+          "shipouts": 2,
+          "validationFullPassMs": 402.4773,
+          "validationRerun": false,
+          "validationTextMatches": true,
+          "validationPages": 4
+        },
+        {
+          "label": "middle",
+          "startEpochMs": 1796648868492,
+          "endEpochMs": 1796648868676.196,
+          "compileMs": 24.914099999999962,
+          "queryMs": 0.12750000000005457,
+          "settleMs": 0.0007000000000516593,
+          "exportMs": 159.1473000000001,
+          "totalMs": 184.19610000000011,
+          "aux": {
+            "status": "auxiliaryState",
+            "stable": true,
+            "baselineEstablished": true,
+            "changedFiles": []
+          },
+          "passes": 0,
+          "pages": 4,
+          "textSha256": "3611f1360d8ec2a9f279517db3e444ec200aec262943d5b56b4eba8d37e3b4f7",
+          "reusedPrefix": true,
+          "shipouts": 4,
+          "validationFullPassMs": 398.90549999999985,
+          "validationRerun": false,
+          "validationTextMatches": true,
+          "validationPages": 4
+        },
+        {
+          "label": "head",
+          "startEpochMs": 1796648869290,
+          "endEpochMs": 1796648869473.6592,
+          "compileMs": 25.656200000000354,
+          "queryMs": 0.16679999999996653,
+          "settleMs": 0.0003999999998995918,
+          "exportMs": 157.8228999999992,
+          "totalMs": 183.65909999999985,
+          "aux": {
+            "status": "auxiliaryState",
+            "stable": true,
+            "baselineEstablished": true,
+            "changedFiles": []
+          },
+          "passes": 0,
+          "pages": 4,
+          "textSha256": "f034111a353f4eb8a2cdcb625d8bab1b7024259f6dfefe217e2b951d221c2112",
+          "reusedPrefix": true,
+          "shipouts": 4,
+          "validationFullPassMs": 401.35379999999986,
+          "validationRerun": false,
+          "validationTextMatches": true,
+          "validationPages": 4
+        },
+        {
+          "label": "new-label",
+          "startEpochMs": 1796648870088,
+          "endEpochMs": 1796648870676.788,
+          "compileMs": 26.549799999999777,
+          "queryMs": 0.22819999999956053,
+          "settleMs": 406.7595000000001,
+          "exportMs": 155.23319999999967,
+          "totalMs": 588.7879999999996,
+          "aux": {
+            "status": "auxiliaryState",
+            "stable": false,
+            "baselineEstablished": false,
+            "changedFiles": [
+              "main.aux"
+            ]
+          },
+          "passes": 1,
+          "pages": 4,
+          "textSha256": "e4b626028468b8062c8940271934c3b64bbbe4077a7afa3e5c5727776d7f7dc5",
+          "reusedPrefix": true,
+          "shipouts": 4,
+          "validationFullPassMs": 404.15899999999965,
+          "validationRerun": false,
+          "validationTextMatches": true,
+          "validationPages": 4
+        },
+        {
+          "label": "page-insert",
+          "startEpochMs": 1796648871303,
+          "endEpochMs": 1796648871879.3103,
+          "compileMs": 26.22190000000046,
+          "queryMs": 0.17120000000068103,
+          "settleMs": 398.3572000000004,
+          "exportMs": 151.5537000000004,
+          "totalMs": 576.3103000000001,
+          "aux": {
+            "status": "auxiliaryState",
+            "stable": false,
+            "baselineEstablished": false,
+            "changedFiles": [
+              "main.aux"
+            ]
+          },
+          "passes": 1,
+          "pages": 6,
+          "textSha256": "d788c6de5e2314f88ec397f6bca5a736ec457e4b923846ef449d3a3907de2be3",
+          "reusedPrefix": true,
+          "shipouts": 6,
+          "validationFullPassMs": 409.6318000000001,
+          "validationRerun": false,
+          "validationTextMatches": true,
+          "validationPages": 6
+        },
+        {
+          "label": "cross-file-add",
+          "startEpochMs": 1796648872517,
+          "endEpochMs": 1796648872680.1597,
+          "compileMs": 11.111599999999271,
+          "queryMs": 0.14110000000073342,
+          "settleMs": 0.00029999999969732016,
+          "exportMs": 151.89919999999984,
+          "totalMs": 163.15969999999925,
+          "aux": {
+            "status": "auxiliaryState",
+            "stable": true,
+            "baselineEstablished": true,
+            "changedFiles": []
+          },
+          "passes": 0,
+          "pages": 6,
+          "textSha256": "e46636884a9a921414d5cf2d3f67f25fdf96cd51dd228247bdfd489c167a5f46",
+          "reusedPrefix": true,
+          "shipouts": 2,
+          "validationFullPassMs": 409.67019999999957,
+          "validationRerun": false,
+          "validationTextMatches": true,
+          "validationPages": 6
+        },
+        {
+          "label": "cross-file-edit",
+          "startEpochMs": 1796648873311,
+          "endEpochMs": 1796648873475.8845,
+          "compileMs": 11.371800000000803,
+          "queryMs": 0.11159999999927095,
+          "settleMs": 0.00020000000040454324,
+          "exportMs": 153.39549999999963,
+          "totalMs": 164.88450000000103,
+          "aux": {
+            "status": "auxiliaryState",
+            "stable": true,
+            "baselineEstablished": true,
+            "changedFiles": []
+          },
+          "passes": 0,
+          "pages": 6,
+          "textSha256": "e990dc0b3e4b4ea629a9e0afb1e63cb6d8befcbf8e67867adff256c7e1971297",
+          "reusedPrefix": true,
+          "shipouts": 2,
+          "validationFullPassMs": 404.8034000000007,
+          "validationRerun": false,
+          "validationTextMatches": true,
+          "validationPages": 6
+        }
+      ],
+      "completed": true,
+      "errorInvalidatesBaseline": true,
+      "resources": {
+        "memoryLimitMiB": 4096,
+        "reserveMiB": 4096,
+        "verifiedLimitFlags": 8704,
+        "exitCode": 0,
+        "elapsedSeconds": 8.9677172,
+        "cpuSeconds": 8.8125,
+        "sampledPeakWorkingSetMiB": 240.0625,
+        "sampledPeakPrivateMiB": 236.03125,
+        "logicalProcessors": 32,
+        "peakJobMiB": 236.05078125,
+        "reason": "completed"
+      }
+    },
+    {
+      "id": "aux-thesis-tail-1",
+      "sample": "thesis-xelatex",
+      "selection": "page-tail",
+      "experimental": true,
+      "binarySha256": "e9f19a07d0cfaca887fde8ffedacaa2df352f0d2356996d79449d1c154ef9fdc",
+      "seedBibliographySha256": "8560b605909d0da866d7112ba7f543f64efff37a96ed4c1f9db6775bad921477",
+      "rows": [
+        {
+          "label": "focus-initial",
+          "startEpochMs": 1796648892531,
+          "endEpochMs": 1796649045473.7441,
+          "compileMs": 38026.7632,
+          "queryMs": 0.5195000000021537,
+          "settleMs": 110198.27949999999,
+          "exportMs": 4717.004599999986,
+          "totalMs": 152942.7442,
+          "aux": {
+            "status": "auxiliaryState",
+            "stable": false,
+            "baselineEstablished": false,
+            "changedFiles": [
+              "chapters/chapter0.aux",
+              "chapters/chapter1.aux",
+              "chapters/chapter2.aux",
+              "chapters/chapter3.aux",
+              "chapters/chapter4.aux",
+              "chapters/chapter5.aux",
+              "njuthesis-sample.aux",
+              "njuthesis-sample.bcf",
+              "njuthesis-sample.out",
+              "njuthesis-sample.run.xml",
+              "njuthesis-sample.thm",
+              "njuthesis-sample.toc"
+            ]
+          },
+          "passes": 3,
+          "pages": 205,
+          "textSha256": "6d3437d225067e564ced535b305813ba28617ba31b820d200691073c77f2ba09",
+          "reusedPrefix": false,
+          "shipouts": 193,
+          "validationFullPassMs": 36434.1324,
+          "validationRerun": false,
+          "validationTextMatches": true,
+          "validationPages": 205
+        },
+        {
+          "label": "empty-page-break",
+          "startEpochMs": 1796649089024,
+          "endEpochMs": 1796649129997.227,
+          "compileMs": 36348.72529999999,
+          "queryMs": 0.17060000001220033,
+          "settleMs": 0.00039999998989515007,
+          "exportMs": 4624.3193999999785,
+          "totalMs": 40973.22700000001,
+          "aux": {
+            "status": "auxiliaryState",
+            "stable": true,
+            "baselineEstablished": true,
+            "changedFiles": []
+          },
+          "passes": 0,
+          "pages": 205,
+          "textSha256": "fd7fe0c8be985e5b83e454d1a98c3a616489e6d3381469865597463eac54dd7a",
+          "reusedPrefix": false,
+          "shipouts": 205,
+          "validationFullPassMs": 35385.206199999986,
+          "validationRerun": false,
+          "validationTextMatches": true,
+          "validationPages": 205
+        },
+        {
+          "label": "page-insert",
+          "startEpochMs": 1796649172344,
+          "endEpochMs": 1796649282644.6624,
+          "compileMs": 35654.4191,
+          "queryMs": 0.22619999997550622,
+          "settleMs": 70185.5343,
+          "exportMs": 4460.465800000005,
+          "totalMs": 110300.66229999997,
+          "aux": {
+            "status": "auxiliaryState",
+            "stable": false,
+            "baselineEstablished": false,
+            "changedFiles": [
+              "chapters/chapter0.aux",
+              "chapters/chapter1.aux",
+              "chapters/chapter2.aux",
+              "chapters/chapter3.aux",
+              "chapters/chapter4.aux",
+              "chapters/chapter5.aux",
+              "njuthesis-sample.aux",
+              "njuthesis-sample.run.xml",
+              "njuthesis-sample.toc"
+            ]
+          },
+          "passes": 2,
+          "pages": 207,
+          "textSha256": "452a04d91533cbfcbf22fc3046c2e930c94d4e82b0b45f8b194cbf65624b4870",
+          "reusedPrefix": false,
+          "shipouts": 207,
+          "validationFullPassMs": 35183.6127,
+          "validationRerun": false,
+          "validationTextMatches": true,
+          "validationPages": 207
+        },
+        {
+          "label": "cross-file-add",
+          "startEpochMs": 1796649324876,
+          "endEpochMs": 1796649329816.6824,
+          "compileMs": 286.3607999999658,
+          "queryMs": 0.21259999996982515,
+          "settleMs": 0.0005000000237487257,
+          "exportMs": 4654.098499999964,
+          "totalMs": 4940.682399999991,
+          "aux": {
+            "status": "auxiliaryState",
+            "stable": true,
+            "baselineEstablished": true,
+            "changedFiles": []
+          },
+          "passes": 0,
+          "pages": 207,
+          "textSha256": "b61b0f401140cf5727cfbd35aa5cafd7c11305abffa597ed15db02f49f3aca1d",
+          "reusedPrefix": true,
+          "shipouts": 2,
+          "validationFullPassMs": 35228.29940000002,
+          "validationRerun": false,
+          "validationTextMatches": true,
+          "validationPages": 207
+        },
+        {
+          "label": "cross-file-edit",
+          "startEpochMs": 1796649372003,
+          "endEpochMs": 1796649376842.9336,
+          "compileMs": 333.46570000000065,
+          "queryMs": 0.16849999997066334,
+          "settleMs": 0.0033999999868683517,
+          "exportMs": 4506.285999999964,
+          "totalMs": 4839.933699999994,
+          "aux": {
+            "status": "auxiliaryState",
+            "stable": true,
+            "baselineEstablished": true,
+            "changedFiles": []
+          },
+          "passes": 0,
+          "pages": 207,
+          "textSha256": "64c32f0d7c2d1a65fcaf6e2f6471a941dd94488e4d58e79076e633552f805bc7",
+          "reusedPrefix": true,
+          "shipouts": 2,
+          "validationFullPassMs": 35069.87109999999,
+          "validationRerun": false,
+          "validationTextMatches": true,
+          "validationPages": 207
+        }
+      ],
+      "completed": true,
+      "errorInvalidatesBaseline": true,
+      "resources": {
+        "memoryLimitMiB": 4096,
+        "reserveMiB": 4096,
+        "verifiedLimitFlags": 8704,
+        "exitCode": 0,
+        "elapsedSeconds": 527.1449688,
+        "cpuSeconds": 523.953125,
+        "sampledPeakWorkingSetMiB": 3504.64453125,
+        "sampledPeakPrivateMiB": 3522.80859375,
+        "logicalProcessors": 32,
+        "peakJobMiB": 3522.85546875,
+        "reason": "completed"
+      }
+    }
+  ],
+  "checks": {
+    "protocol-release-build": {
+      "memoryLimitMiB": 3072,
+      "reserveMiB": 4096,
+      "verifiedLimitFlags": 8704,
+      "exitCode": 0,
+      "elapsedSeconds": 293.5446821,
+      "cpuSeconds": 330.078125,
+      "sampledPeakWorkingSetMiB": 980.859375,
+      "sampledPeakPrivateMiB": 987.8671875,
+      "logicalProcessors": 32,
+      "peakJobMiB": 991.69140625,
+      "reason": "completed"
+    },
+    "aux-final-build": {
+      "memoryLimitMiB": 3072,
+      "reserveMiB": 4096,
+      "verifiedLimitFlags": 8704,
+      "exitCode": 0,
+      "elapsedSeconds": 29.9851712,
+      "cpuSeconds": 30.1875,
+      "sampledPeakWorkingSetMiB": 784.44921875,
+      "sampledPeakPrivateMiB": 796.16015625,
+      "logicalProcessors": 32,
+      "peakJobMiB": 806.77734375,
+      "reason": "completed"
+    },
+    "aux-source-tests": {
+      "memoryLimitMiB": 3072,
+      "reserveMiB": 4096,
+      "verifiedLimitFlags": 8704,
+      "exitCode": 101,
+      "elapsedSeconds": 132.4838289,
+      "cpuSeconds": 131.890625,
+      "sampledPeakWorkingSetMiB": 907.125,
+      "sampledPeakPrivateMiB": 932.71484375,
+      "logicalProcessors": 32,
+      "peakJobMiB": 938.28515625,
+      "reason": "completed"
+    },
+    "aux-unpatched-source-tests-2": {
+      "memoryLimitMiB": 3072,
+      "reserveMiB": 4096,
+      "verifiedLimitFlags": 8704,
+      "exitCode": 101,
+      "elapsedSeconds": 14.500081799999998,
+      "cpuSeconds": 14.75,
+      "sampledPeakWorkingSetMiB": 641.10546875,
+      "sampledPeakPrivateMiB": 559.69140625,
+      "logicalProcessors": 32,
+      "peakJobMiB": 559.828125,
+      "reason": "completed"
+    },
+    "aux-focused-tests": {
+      "memoryLimitMiB": 3072,
+      "reserveMiB": 4096,
+      "verifiedLimitFlags": 8704,
+      "exitCode": 0,
+      "elapsedSeconds": 26.5535762,
+      "cpuSeconds": 26.9375,
+      "sampledPeakWorkingSetMiB": 672.08984375,
+      "sampledPeakPrivateMiB": 557.3828125,
+      "logicalProcessors": 32,
+      "peakJobMiB": 566.1015625,
+      "reason": "completed"
+    },
+    "aux-clippy": {
+      "memoryLimitMiB": 3072,
+      "reserveMiB": 4096,
+      "verifiedLimitFlags": 8704,
+      "exitCode": 0,
+      "elapsedSeconds": 68.8267512,
+      "cpuSeconds": 100.515625,
+      "sampledPeakWorkingSetMiB": 629.5703125,
+      "sampledPeakPrivateMiB": 629.46484375,
+      "logicalProcessors": 32,
+      "peakJobMiB": 661.3359375,
+      "reason": "completed"
+    },
+    "aux-protocol-tests": {
+      "memoryLimitMiB": 3072,
+      "reserveMiB": 4096,
+      "verifiedLimitFlags": 8704,
+      "exitCode": 0,
+      "elapsedSeconds": 24.6845031,
+      "cpuSeconds": 24.6875,
+      "sampledPeakWorkingSetMiB": 417.484375,
+      "sampledPeakPrivateMiB": 410.03515625,
+      "logicalProcessors": 32,
+      "peakJobMiB": 416.72265625,
+      "reason": "completed"
+    },
+    "aux-format-check": {
+      "memoryLimitMiB": 3072,
+      "reserveMiB": 4096,
+      "verifiedLimitFlags": 8704,
+      "exitCode": 0,
+      "elapsedSeconds": 1.0865961,
+      "cpuSeconds": 1,
+      "sampledPeakWorkingSetMiB": 135.0625,
+      "sampledPeakPrivateMiB": 74.03125,
+      "logicalProcessors": 32,
+      "peakJobMiB": 84.8359375,
+      "reason": "completed"
+    },
+    "aux-native-test": {
+      "memoryLimitMiB": 3072,
+      "reserveMiB": 4096,
+      "verifiedLimitFlags": 8704,
+      "exitCode": 1,
+      "elapsedSeconds": 39.1667486,
+      "cpuSeconds": 37.78125,
+      "sampledPeakWorkingSetMiB": 489.17578125,
+      "sampledPeakPrivateMiB": 563.57421875,
+      "logicalProcessors": 32,
+      "peakJobMiB": 568.11328125,
+      "reason": "completed"
+    },
+    "aux-native-test-official": {
+      "memoryLimitMiB": 3072,
+      "reserveMiB": 4096,
+      "verifiedLimitFlags": 8704,
+      "exitCode": 1,
+      "elapsedSeconds": 0.7433522,
+      "cpuSeconds": 0.828125,
+      "sampledPeakWorkingSetMiB": 245.48046875,
+      "sampledPeakPrivateMiB": 213.296875,
+      "logicalProcessors": 32,
+      "peakJobMiB": 229.76171875,
+      "reason": "completed"
+    },
+    "aux-native-test-portable": {
+      "memoryLimitMiB": 3072,
+      "reserveMiB": 4096,
+      "verifiedLimitFlags": 8704,
+      "exitCode": 0,
+      "elapsedSeconds": 16.956438,
+      "cpuSeconds": 17.265625,
+      "sampledPeakWorkingSetMiB": 483.99609375,
+      "sampledPeakPrivateMiB": 559.91796875,
+      "logicalProcessors": 32,
+      "peakJobMiB": 565.828125,
+      "reason": "completed"
+    },
+    "aux-native-differential": {
+      "memoryLimitMiB": 3072,
+      "reserveMiB": 4096,
+      "verifiedLimitFlags": 8704,
+      "exitCode": 1,
+      "elapsedSeconds": 7.6900607999999995,
+      "cpuSeconds": 4.84375,
+      "sampledPeakWorkingSetMiB": 441.99609375,
+      "sampledPeakPrivateMiB": 411.7890625,
+      "logicalProcessors": 32,
+      "peakJobMiB": 468.9921875,
+      "reason": "completed"
+    },
+    "aux-native-differential-official": {
+      "memoryLimitMiB": 3072,
+      "reserveMiB": 4096,
+      "verifiedLimitFlags": 8704,
+      "exitCode": 1,
+      "elapsedSeconds": 4.1117842,
+      "cpuSeconds": 4.75,
+      "sampledPeakWorkingSetMiB": 417.09375,
+      "sampledPeakPrivateMiB": 394.1640625,
+      "logicalProcessors": 32,
+      "peakJobMiB": 466.83203125,
+      "reason": "completed"
+    },
+    "test-build": {
+      "memoryLimitMiB": 4096,
+      "reserveMiB": 4096,
+      "verifiedLimitFlags": 8704,
+      "exitCode": 0,
+      "elapsedSeconds": 65.1371324,
+      "cpuSeconds": 62.9375,
+      "sampledPeakWorkingSetMiB": 491.0234375,
+      "sampledPeakPrivateMiB": 575.02734375,
+      "logicalProcessors": 32,
+      "peakJobMiB": 575.3984375,
+      "reason": "completed"
+    },
+    "test-service": {
+      "memoryLimitMiB": 4096,
+      "reserveMiB": 4096,
+      "verifiedLimitFlags": 8704,
+      "exitCode": 0,
+      "elapsedSeconds": 5.5410715999999995,
+      "cpuSeconds": 3.796875,
+      "sampledPeakWorkingSetMiB": 227.9296875,
+      "sampledPeakPrivateMiB": 309.6171875,
+      "logicalProcessors": 32,
+      "peakJobMiB": 386.609375,
+      "reason": "completed"
+    },
+    "test-watch": {
+      "memoryLimitMiB": 4096,
+      "reserveMiB": 4096,
+      "verifiedLimitFlags": 8704,
+      "exitCode": 0,
+      "elapsedSeconds": 5.6403333,
+      "cpuSeconds": 3.46875,
+      "sampledPeakWorkingSetMiB": 245.77734375,
+      "sampledPeakPrivateMiB": 239.6796875,
+      "logicalProcessors": 32,
+      "peakJobMiB": 384.2109375,
+      "reason": "completed"
+    },
+    "sourceUnitSummary": {
+      "patched": {
+        "passed": 66,
+        "failed": 4
+      },
+      "unpatchedRecompiledControl": {
+        "passed": 58,
+        "failed": 4
+      },
+      "newFocused": {
+        "passed": 9,
+        "failed": 0
+      },
+      "baselineFailures": [
+        "source::tests::a_detached_root_needs_no_filesystem",
+        "source::tests::a_detached_root_still_confines_its_children",
+        "source::tests::first_valid_replacement_registers_editor_owned_child",
+        "source::tests::implicit_tex_name_replaces_existing_child_authority"
+      ]
+    },
+    "nativeSummary": {
+      "originalSmoke": "Both official and experimental binaries fail the same slash/backslash path assertion",
+      "portableSmoke": "All session checks passed after test-only separator normalization",
+      "differential": {
+        "nested": "10 keystrokes passed for both binaries",
+        "article": "Both binaries fail page 1 comparison after keystroke 1 at main.tex:15; cause not diagnosed"
+      },
+      "policyUnit": "passed"
+    },
+    "insertedTextMarkers": "Post-run extraction confirms INSERTION and, for forced insertion, INSERTIONTWO in retained short/thesis PDFs"
+  }
+}

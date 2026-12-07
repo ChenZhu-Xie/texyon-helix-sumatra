@@ -113,7 +113,7 @@ set FONTCONFIG_FILE=E:\Runtime\texlive\2024\texmf-var\fonts\conf\fonts.conf
 
 当前脚本固定使用 80 页生成样本进行 GUI 测试，不接收任意论文项目，没有文件监听、编辑器 buffer 同步或双向跳转适配。直接导出当前排版不自动稳定交叉引用；不能当作最终出版构建。
 
-后续重点是保存触发／防抖、串行编译与丢弃过期结果、PDF 与定位映射的一致性，再接入 Helix。若性能测试证实必须优化引擎导出，再考虑 fork TeXyoN。
+Helix 已接入串行构建与共享发布状态。2026-12-07 补查了后台准备的路由和内存入口，并在隔离源码副本上验证辅助状态查询协议；见[本地协议实验](docs/aux-state-experiment.md)。实验不替换日常引擎，Helix 默认继续使用 latexmk。
 
 机器配置使用 `*.local.json` 等忽略文件。`.tools/`、`.runtime/`、生成 PDF 和同步文件不提交；源码、依赖锁文件与共享配置可提交。
 

@@ -127,6 +127,10 @@ class SmartBuild {
  async run(mode){
   if(!['final','preview','warmup'].includes(mode))throw Error('mode must be final, preview or warmup');
   if(mode==='preview'&&(this.config.route==='latexmk'||this.texEngine!=='xelatex'))return {...await this.run('final'),requestedMode:'preview',reason:'strict-'+this.texEngine};
+  if(mode==='warmup'){
+   if(!this.adaptive)return {status:'warmup-deferred'};
+   if(require('node:os').freemem()/1048576<4096+this.performancePolicy.options.maxResidentMiB)return {status:'warmup-deferred',reason:'system-memory-reserve'};
+  }
   const start=Date.now(),snapshotStart=performance.now();let s=this.snapshot();const timings={snapshotMs:performance.now()-snapshotStart};
   if(this.config.pureTeXyoN&&s.bibliography&&mode==='final')throw Error('Pure TeXyoN cannot validate bibliography; use preview with a supplied bbl, or select hybrid/latexmk');
   if(mode==='final'&&this.validCache(s)){const output=this.cache.backend==='texyon'?this.output:this.publishNative(s);return {status:'skipped',backend:this.cache.backend,warnings:this.cache.warnings||false,synctex:this.cache.backend!=='texyon',referenceStatus:this.cache.backend==='texyon'?'converged':'native',output,publication:this.cache.backend==='texyon'?undefined:this.lastPublication};}
@@ -134,7 +138,7 @@ class SmartBuild {
   const bblFile=path.join(this.state,'final',path.basename(this.primary,'.tex')+'.bbl');
   const bibliographyReady=()=>this.cache.bibliographyKey===s.bibliographyKey&&this.cache.bibliographyContextKey===s.bibliographyContextKey&&fs.existsSync(bblFile)&&hash(fs.readFileSync(bblFile))===this.cache.bblHash;
   if(mode==='warmup'){
-   if(this.config.pureTeXyoN||this.texEngine!=='xelatex'||!this.validCache(s))return {status:'warmup-deferred'};
+   if(!this.validCache(s))return {status:'warmup-deferred'};
    if(this.cache.previewPolicy?.key===this.policyKey(s))return {status:'warmup-disabled',reason:this.cache.previewPolicy.reason};
    if(this.adaptive){const decision=this.performancePolicy.decision(this.policyKey(s));if(!decision.allowed)return {status:'warmup-disabled',reason:decision.reason};}
    if(this.engine&&this.previewReady&&this.last?.key===s.key)return {status:'warmup-ready'};

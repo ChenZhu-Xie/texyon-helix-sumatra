@@ -37,6 +37,8 @@ async function build(label,mode='preview'){const r=await b.build(mode);rows.push
  previous=0;for(const m of unicodeText.matchAll(/^!(\d+)$/gm)){const offset=Buffer.byteLength(unicodeText.slice(0,m.index));assert.equal(+m[1],offset-previous);previous=offset;}
  const forward=execFileSync('synctex.exe',['view','-i','5:0:'+main,'-o',first.output],{encoding:'utf8',windowsHide:true});assert.match(forward,/Page:1/);
  const back=execFileSync('synctex.exe',['edit','-o','1:150:140:'+first.output],{encoding:'utf8',windowsHide:true});assert.ok(back.replaceAll('\\','/').includes(root.replaceAll('\\','/')));
+ const os=require('node:os'),free=os.freemem,snapshot=b.snapshot;os.freemem=()=>4400*1048576;b.snapshot=()=>{throw Error('Low-memory warmup must not read sources');};
+ try{const deferred=await b.warmup();assert.equal(deferred.reason,'system-memory-reserve');assert.equal(b.engine,null);assert.equal(logs(),count);assert.deepEqual(fs.readFileSync(first.output),unchangedBytes);}finally{os.freemem=free;b.snapshot=snapshot;}
  const warm=await b.warmup();assert.equal(warm.status,'warmup-ready');assert.ok(warm.passes>=1);const engine=b.engine;assert.equal(logs(),count);
  fs.writeFileSync(main,source.replace('BodyAAAA','BodyBBBB'));const preview=await build('converged-preview');assert.equal(preview.backend,'texyon');assert.equal(preview.referenceStatus,'converged');assert.ok(preview.passes>=1);assert.equal(preview.output,first.output);assert.equal(preview.synctex,false);assert.equal(b.engine,engine);assert.equal(fs.existsSync(syncfile),false);assert.match(text(preview.output),/BodyBBBB/);assert.equal(logs(),count);
  const validation=await b.request({op:'fullPass'});assert.equal(validation.rerun,false);
@@ -77,6 +79,8 @@ async function build(label,mode='preview'){const r=await b.build(mode);rows.push
   assert.equal(routed.config.route,route);if(mode==='texyon'){assert.equal(routed.config.pureTeXyoN,true);await assert.rejects(routed.build('final'),/Pure TeXyoN cannot validate bibliography/);await assert.rejects(routed.build('preview'),/requires a supplied bbl/);}await routed.close();
  }
  assert.throws(()=>new SmartBuild({...config,engine:'pdflatex',route:'texyon'}),/requires engine=xelatex/);
- for(const engine of ['pdflatex','lualatex']){const other=new SmartBuild({root:pureRoot,primary:'main.tex',output:path.join(out,engine+'.pdf'),engine});try{const r=await other.build('preview');assert.equal(r.reason,'strict-'+engine);assert.ok(r.runs.includes(engine));assert.equal(other.engine,null);}finally{await other.close();}}
+ const strict=new SmartBuild({...config,route:'latexmk',output:path.join(out,'strict.pdf')});
+ try{await strict.build();const existing=fs.readdirSync(strict.state);strict.snapshot=()=>{throw Error('Strict warmup must not read sources');};assert.equal((await strict.warmup()).status,'warmup-deferred');assert.equal(strict.engine,null);assert.deepEqual(fs.readdirSync(strict.state),existing);}finally{await strict.close();}
+ for(const engine of ['pdflatex','lualatex']){const other=new SmartBuild({root:pureRoot,primary:'main.tex',output:path.join(out,engine+'.pdf'),engine});try{const r=await other.build('preview');assert.equal(r.reason,'strict-'+engine);assert.ok(r.runs.includes(engine));assert.equal((await other.warmup()).status,'warmup-deferred');assert.equal(other.engine,null);}finally{await other.close();}}
  console.log('PASS '+out);
 }finally{await b.close();fs.writeFileSync(path.join(out,'results.json'),JSON.stringify(rows,null,2));}})().catch(e=>{console.error(e);process.exitCode=1;});

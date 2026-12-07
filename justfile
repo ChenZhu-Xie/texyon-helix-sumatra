@@ -36,3 +36,22 @@ test-service:
 
 test-watch:
     .runtime/bounded-runner.exe 4096 120 .runtime/test-watch node.exe scripts/smart-watch-test.cjs
+
+# Opt-in local protocol experiment; pinned source/dependencies must be staged.
+aux-prepare:
+    node scripts/prepare-aux-experiment.cjs
+
+aux-build:
+    .runtime/bounded-runner.exe 3072 1800 .runtime/protocol-release-build node.exe scripts/aux-experiment-build.cjs build --release --locked --features preview-mupdf -j 1
+
+aux-test:
+    .runtime/bounded-runner.exe 3072 600 .runtime/aux-source-tests node.exe scripts/aux-experiment-build.cjs test --release --locked -p texyon_preview_protocol -p texyon_live_preview -j 1 -- --test-threads=1
+
+aux-test-focused:
+    .runtime/bounded-runner.exe 3072 300 .runtime/aux-focused-tests node.exe scripts/aux-experiment-build.cjs test --release --locked -p texyon_preview_protocol -p texyon_live_preview -j 1 aux -- --test-threads=1
+
+aux-clippy:
+    .runtime/bounded-runner.exe 3072 600 .runtime/aux-clippy node.exe scripts/aux-experiment-build.cjs clippy --release --locked -p texyon_preview_protocol -p texyon_live_preview --all-targets --no-deps -j 1 -- -D warnings
+
+aux-probe fixture bibliography output selection="all":
+    .runtime/bounded-runner.exe 4096 1200 '{{output}}-job' node.exe scripts/aux-state-probe.cjs '{{fixture}}' .runtime/protocol-target/release/texyon.exe '{{bibliography}}' '{{output}}' '{{selection}}'
