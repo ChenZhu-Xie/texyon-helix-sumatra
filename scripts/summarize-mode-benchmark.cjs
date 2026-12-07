@@ -10,7 +10,7 @@ function resources(dir){
  return {monitor,interval(a,b){const s=samples.filter(s=>s.epoch>=a&&s.epoch<=b);return {cpuSeconds:cpuAt(b)-cpuAt(a),peakWorkingSetMiB:s.length?Math.max(...s.map(x=>x.rss)):null,peakPrivateMiB:s.length?Math.max(...s.map(x=>x.privateMiB)):null,samples:s.length,cpuApproximate:true};}};
 }
 function cleanError(s){return s?.split(/; see |: [A-Z]:\\/)[0];}
-function cleanTrace(t){return Object.fromEntries(['kind','requested','op','ms','status','backend','elapsedMs','timings','runs','rerun','reusedPrefix','shipouts','pageCount','published','referenceStatus','warnings'].filter(k=>t[k]!==undefined).map(k=>[k,t[k]]));}
+function cleanTrace(t){return Object.fromEntries(['kind','requested','op','ms','status','backend','elapsedMs','timings','runs','rerun','reusedPrefix','shipouts','pageCount','published','referenceStatus','warnings','reason','passes','publication','benefit'].filter(k=>t[k]!==undefined).map(k=>[k,t[k]]));}
 // Supplying an existing .bbl excludes native bibliography preparation from the
 // pure-engine initial row. A pure preview also supplies no SyncTeX for a jump.
 function comparable(mode,row){return mode!=='texyon'||(row.label!=='initial'&&!row.label.startsWith('jump-')&&!/^(bib-title|citation-|unchanged-after-bib|save-after-jump|unchanged-final)/.test(row.label));}
@@ -20,10 +20,10 @@ for(const sample of ['short-pdflatex','short-xelatex','thesis-xelatex'])for(cons
  const dir=candidates.find(p=>fs.existsSync(path.join(p,'measurements.json'))&&fs.existsSync(path.join(p+'-monitor','result.json')));if(!dir)continue;
  const measurements=path.join(dir,'measurements.json');
  const raw=JSON.parse(fs.readFileSync(measurements)),r=resources(dir+'-monitor');
- runs.push({sample,mode,engine:raw.engine,sourceSha256:raw.sourceSha256,bibliographyRounds:raw.bibliographyRounds||2,completed:raw.completed||false,error:cleanError(raw.error),monitor:r.monitor,
+ runs.push({sample,mode,engine:raw.engine,sourceSha256:raw.sourceSha256,bibliographyRounds:raw.bibliographyRounds||2,idleMs:raw.idleMs||3000,warmups:raw.warmups,completed:raw.completed||false,error:cleanError(raw.error),monitor:r.monitor,
   idle:raw.idle.map(i=>({...i,resources:r.interval(i.startEpochMs,i.endEpochMs)})),
   fullPassCheck:raw.fullPassCheck?{...raw.fullPassCheck,resources:r.interval(raw.fullPassCheck.startEpochMs,raw.fullPassCheck.endEpochMs)}:undefined,
-  rows:raw.rows.map((row,index)=>({label:row.label,totalMs:row.totalMs,status:row.status,backend:row.backend,error:cleanError(row.error),verificationError:cleanError(row.verificationError),referenceStatus:row.referenceStatus,requiresFinal:row.requiresFinal,synctex:row.synctex,warnings:row.warnings,timings:row.timings,latexmkRuns:row.latexmkRuns,biberRan:mode==='latexmk'||row.label.startsWith('jump-')?!!row.directBiberLogMtimeMs&&row.directBiberLogMtimeMs!==raw.rows[index-1]?.directBiberLogMtimeMs:row.latexmkRuns.some(n=>n.startsWith('biber ')),trace:row.trace.map(cleanTrace),verification:row.verification,resources:r.interval(row.startEpochMs,row.endEpochMs)}))});
+  rows:raw.rows.map((row,index)=>({label:row.label,totalMs:row.totalMs,status:row.status,backend:row.backend,error:cleanError(row.error),verificationError:cleanError(row.verificationError),referenceStatus:row.referenceStatus,requiresFinal:row.requiresFinal,synctex:row.synctex,warnings:row.warnings,reason:row.reason,passes:row.passes,publication:row.publication,timings:row.timings,latexmkRuns:row.latexmkRuns,biberRan:mode==='latexmk'?!!row.directBiberLogMtimeMs&&row.directBiberLogMtimeMs!==raw.rows[index-1]?.directBiberLogMtimeMs:row.latexmkRuns.some(n=>n.startsWith('biber ')),trace:row.trace.map(cleanTrace),verification:row.verification,resources:r.interval(row.startEpochMs,row.endEpochMs)}))});
 }
 const valid=r=>!r.error&&r.verification?.bodyCurrent&&r.verification?.referencesCurrent;
 const comparisons=[];

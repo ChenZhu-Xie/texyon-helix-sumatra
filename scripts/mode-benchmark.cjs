@@ -62,10 +62,13 @@ async function benchmark(fixtureFile,mode,out){
  fs.writeFileSync(modeFile,JSON.stringify({mode}));
  const configFile=path.join(out,'config.json');fs.writeFileSync(configFile,JSON.stringify({root,primary:fixture.primary,engine:fixture.engine,output:path.join(out,'result.pdf'),modeFile,pipe}));
  const bibliographyRounds=fixture.sample.startsWith('thesis')?1:2;
- const result={sample:fixture.sample,mode,engine:fixture.engine,sourceSha256,rows:[],idle:[],rounds:2,bibliographyRounds};
+ const idleMs=Number(process.env.TEXYON_BENCH_IDLE_MS||3000);if(!Number.isFinite(idleMs)||idleMs<3000||idleMs>30000)throw Error('Invalid benchmark idle period');
+ const result={sample:fixture.sample,mode,engine:fixture.engine,sourceSha256,rows:[],idle:[],warmups:[],idleMs,rounds:2,bibliographyRounds};
  const save=()=>fs.writeFileSync(path.join(out,'measurements.json'),JSON.stringify(result,null,2));
  const {SmartBuild}=require('./smart-build.cjs');let builder,trace=[];
  const originalBuild=SmartBuild.prototype.build,originalRequest=SmartBuild.prototype.request,originalRun=SmartBuild.prototype.run;
+ const originalWarmup=SmartBuild.prototype.warmup;
+ SmartBuild.prototype.warmup=async function(){const startEpochMs=Date.now();try{const r=await originalWarmup.call(this);result.warmups.push({startEpochMs,endEpochMs:Date.now(),...r});save();return r;}catch(e){result.warmups.push({startEpochMs,endEpochMs:Date.now(),error:e.message});save();throw e;}};
  SmartBuild.prototype.build=function(...args){builder=this;return originalBuild.apply(this,args);};
  SmartBuild.prototype.run=async function(...args){const r=await originalRun.apply(this,args);trace.push({kind:'build',requested:args[0],...r});return r;};
  SmartBuild.prototype.request=async function(m){const t=performance.now(),r=await originalRequest.call(this,m);trace.push({kind:'request',op:m.op,ms:performance.now()-t,status:r.status,rerun:r.rerun,reusedPrefix:r.reusedPrefix,shipouts:r.shipouts,pageCount:r.pageCount,published:r.published});return r;};
@@ -118,7 +121,7 @@ async function benchmark(fixtureFile,mode,out){
   return row;
  }
  function edit(from,to){const s=fs.readFileSync(main,'utf8');if(!s.includes(from))throw Error('Missing edit target '+from);fs.writeFileSync(main,s.replace(from,to));}
- async function idle(label){const a=Date.now();await new Promise(r=>setTimeout(r,3000));result.idle.push({label,startEpochMs:a,endEpochMs:Date.now()});save();}
+ async function idle(label){const a=Date.now();await new Promise(r=>setTimeout(r,idleMs));result.idle.push({label,startEpochMs:a,endEpochMs:Date.now()});save();}
  try{
   await new Promise(r=>setTimeout(r,100));
   if(mode==='texyon'){
@@ -133,8 +136,8 @@ async function benchmark(fixtureFile,mode,out){
   await run('initial');
   if(mode==='hybrid')fs.copyFileSync(path.join(out,'.smart-build-result','final',path.basename(fixture.primary,'.tex')+'.bbl'),path.join(out,'initial-bibliography.bbl'));
   await run('unchanged-initial');
-  // Actual service previews do not promise convergence; prime a second content
-  // revision, record the cost and do not include it in steady-state comparisons.
+  // Prime a second revision and let background preparation settle before the
+  // body-edit series. Preparation cost remains recorded outside request timing.
   fs.appendFileSync(main,'\n% benchmark warm-up revision\n');await run('warm-edit');
   await idle('resident');
   for(let round=1;round<=2;round++){

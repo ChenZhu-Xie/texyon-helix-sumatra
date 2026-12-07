@@ -21,6 +21,10 @@ live sample sumatra:
 benchmark-modes thesis_stage:
     pwsh -NoProfile -File scripts/run-mode-benchmark.ps1 -ThesisStage '{{thesis_stage}}'
 
+# Existing, hash-checked fixtures; serial production modes, 4 GiB process tree.
+benchmark-current output:
+    pwsh -NoProfile -File scripts/run-current-mode-benchmark.ps1 -OutputDirectory '{{output}}'
+
 # Run each recipe serially; binaries and logs stay local.
 build-runner:
     & "$env:WINDIR\Microsoft.NET\Framework64\v4.0.30319\csc.exe" /nologo /target:exe /platform:x64 /r:System.Web.Extensions.dll '/out:{{justfile_directory()}}\.runtime\bounded-runner.exe' '{{justfile_directory()}}\scripts\bounded-runner.cs'

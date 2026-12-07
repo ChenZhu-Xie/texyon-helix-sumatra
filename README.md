@@ -78,7 +78,7 @@ GUI 测试 profile 显式设置 `ReuseInstance = false`，并检查新窗口属�
 
 实测结论与资源表见 [对照报告](docs/comparison-report.md)。本论文中后段编辑有增量收益，文首及从零编译没有普遍优势；必须同时考虑常驻内存代价。
 
-三种保存模式修复前的短篇 pdfLaTeX、短篇 XeLaTeX、整篇博论对照见[模式测评](docs/mode-benchmark-report.md)，包含文献修改、各位置编辑、失去常驻状态、无变化请求和显式跳转。当前行为见[智能构建](docs/smart-build.md)，结果见[共享状态与收敛修复报告](docs/hybrid-fix-report.md)。`just benchmark-modes '<staged thesis directory>'` 可测当前实现，结果不会与旧版预览收敛程度相同；论文与原始结果只写 `.runtime`。
+当前生产版的短篇 pdfLaTeX、短篇 XeLaTeX、整篇博论三模式对照见[完整逐场景矩阵](docs/current-mode-benchmark-report.md)，包含两轮正文、各位置长段增删、文献更新、失去常驻状态、原样保存与显式跳转。固定官方引擎，未启用实验协议。已有样本可用 `just benchmark-current '.runtime/new-benchmark'` 串行复测，进程树内存上限 4 GiB；论文与原始结果只写 `.runtime`。修复前的[历史测评](docs/mode-benchmark-report.md)与当前预览收敛口径不同；行为说明见[智能构建](docs/smart-build.md)。
 
 `scripts/compare-probe.cjs` 对同一 staged 副本预置文首、中间、末尾三个等长标记。支持 `xelatex`（直接运行 xelatex.exe -no-pdf，再直接运行 xdvipdfmx.exe）、`texyon`（一次常驻进程）、`latexmk`（日常自动多轮构建）。每个模式在自己的目录中生成辅助文件，修改原论文前必须先制作副本。
 
