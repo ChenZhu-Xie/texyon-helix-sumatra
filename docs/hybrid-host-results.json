@@ -1,0 +1,615 @@
+{
+  "date": "2026-12-08",
+  "baseline": "d033a6c",
+  "officialEngineUnmodified": true,
+  "helixDefault": "latexmk",
+  "source": [
+    {
+      "name": "scripts/smart-build.cjs",
+      "sha256": "9915b70d0e170fb2109a7d4f2489c57e09be4db0f846e1fe5ff096a7045eea76"
+    },
+    {
+      "name": "scripts/content-reads.cjs",
+      "sha256": "0ce3fa122b0cb46f2046fef15e18ebdf0abb1b184c3bcc883ef6912bc2fbc02b"
+    },
+    {
+      "name": "scripts/preview-policy.cjs",
+      "sha256": "abc6504cdffcea8e3fbe42e75b53d818bb75ed32c8b19cb8a36e513817e0185e"
+    },
+    {
+      "name": "scripts/helix-build-service.cjs",
+      "sha256": "c2cdcafa9b28295b4b700695abb95362919d6dd29917fc081543085f107bf2bf"
+    },
+    {
+      "name": "scripts/save-queue.cjs",
+      "sha256": "fa45c8ab8098fbe982f745c374cddf6a9a6c23aa631372949ba04f4c817137a4"
+    },
+    {
+      "name": "scripts/smart-watch.cjs",
+      "sha256": "6a75ac88429c45dc8ff16dd02f9eac2d7b702880cb90fa4f6511ba9e69f19c56"
+    }
+  ],
+  "baselineModuleSha256": "a4168598e9fe1f3e0d05c979cc244eadd3d26a5eeca0577bc2b02c4541a93342",
+  "notes": [
+    "Same-workspace ABBA real native edits, two samples per host version; all four pairs have equal text, pages and latexmk rules.",
+    "Host time = wall time minus internal latexmk time. Differences in TeX time are not attributed to this patch.",
+    "Cache A/B alternates five samples per host; explicit environment refresh outside timing had no TeX rules. Read/hash instrumentation is active for both versions.",
+    "Retry test injects a first cold compile stall to trigger the real five-second timer; cooldown shortened to 50 ms; actual retry and fullPass use the official engine.",
+    "No 249-request three-mode benchmark rerun. Whole-job memory peaks include both versions, preparation and checks, not per-version resident memory."
+  ],
+  "cacheAB": {
+    "mode": "preview",
+    "rows": [
+      {
+        "round": 1,
+        "implementation": "before",
+        "elapsedMs": 306.54960000000005,
+        "cpuMs": 297,
+        "io": {
+          "reads": 856,
+          "bytes": 284551288,
+          "hashes": 870,
+          "sourceReads": 111
+        },
+        "publication": {
+          "mapping": "reused",
+          "pdf": "reused",
+          "synctex": "reused",
+          "mtimeRefreshed": false
+        }
+      },
+      {
+        "round": 1,
+        "implementation": "after",
+        "elapsedMs": 163.5550999999998,
+        "cpuMs": 218,
+        "io": {
+          "reads": 570,
+          "bytes": 169735894,
+          "hashes": 580,
+          "sourceReads": 74
+        },
+        "publication": {
+          "mapping": "reused",
+          "pdf": "reused",
+          "synctex": "reused",
+          "mtimeRefreshed": false
+        }
+      },
+      {
+        "round": 2,
+        "implementation": "after",
+        "elapsedMs": 152.7701999999997,
+        "cpuMs": 157,
+        "io": {
+          "reads": 570,
+          "bytes": 169735894,
+          "hashes": 580,
+          "sourceReads": 74
+        },
+        "publication": {
+          "mapping": "reused",
+          "pdf": "reused",
+          "synctex": "reused",
+          "mtimeRefreshed": false
+        }
+      },
+      {
+        "round": 2,
+        "implementation": "before",
+        "elapsedMs": 267.5875000000001,
+        "cpuMs": 234,
+        "io": {
+          "reads": 856,
+          "bytes": 284551288,
+          "hashes": 870,
+          "sourceReads": 111
+        },
+        "publication": {
+          "mapping": "reused",
+          "pdf": "reused",
+          "synctex": "reused",
+          "mtimeRefreshed": false
+        }
+      },
+      {
+        "round": 3,
+        "implementation": "before",
+        "elapsedMs": 276.82199999999966,
+        "cpuMs": 281,
+        "io": {
+          "reads": 856,
+          "bytes": 284551288,
+          "hashes": 870,
+          "sourceReads": 111
+        },
+        "publication": {
+          "mapping": "reused",
+          "pdf": "reused",
+          "synctex": "reused",
+          "mtimeRefreshed": false
+        }
+      },
+      {
+        "round": 3,
+        "implementation": "after",
+        "elapsedMs": 158.6947,
+        "cpuMs": 157,
+        "io": {
+          "reads": 570,
+          "bytes": 169735894,
+          "hashes": 580,
+          "sourceReads": 74
+        },
+        "publication": {
+          "mapping": "reused",
+          "pdf": "reused",
+          "synctex": "reused",
+          "mtimeRefreshed": false
+        }
+      },
+      {
+        "round": 4,
+        "implementation": "after",
+        "elapsedMs": 167.67830000000004,
+        "cpuMs": 155,
+        "io": {
+          "reads": 570,
+          "bytes": 169735894,
+          "hashes": 580,
+          "sourceReads": 74
+        },
+        "publication": {
+          "mapping": "reused",
+          "pdf": "reused",
+          "synctex": "reused",
+          "mtimeRefreshed": false
+        }
+      },
+      {
+        "round": 4,
+        "implementation": "before",
+        "elapsedMs": 265.65409999999974,
+        "cpuMs": 267,
+        "io": {
+          "reads": 856,
+          "bytes": 284551288,
+          "hashes": 870,
+          "sourceReads": 111
+        },
+        "publication": {
+          "mapping": "reused",
+          "pdf": "reused",
+          "synctex": "reused",
+          "mtimeRefreshed": false
+        }
+      },
+      {
+        "round": 5,
+        "implementation": "before",
+        "elapsedMs": 261.0527000000002,
+        "cpuMs": 296,
+        "io": {
+          "reads": 856,
+          "bytes": 284551288,
+          "hashes": 870,
+          "sourceReads": 111
+        },
+        "publication": {
+          "mapping": "reused",
+          "pdf": "reused",
+          "synctex": "reused",
+          "mtimeRefreshed": false
+        }
+      },
+      {
+        "round": 5,
+        "implementation": "after",
+        "elapsedMs": 154.73219999999992,
+        "cpuMs": 172,
+        "io": {
+          "reads": 570,
+          "bytes": 169735894,
+          "hashes": 580,
+          "sourceReads": 74
+        },
+        "publication": {
+          "mapping": "reused",
+          "pdf": "reused",
+          "synctex": "reused",
+          "mtimeRefreshed": false
+        }
+      }
+    ],
+    "preparation": {
+      "status": "built",
+      "runs": [],
+      "elapsedMs": 890
+    },
+    "completed": true,
+    "resources": {
+      "memoryLimitMiB": 3072,
+      "reserveMiB": 4096,
+      "verifiedLimitFlags": 8704,
+      "exitCode": 0,
+      "elapsedSeconds": 3.7695914999999998,
+      "cpuSeconds": 3.828125,
+      "sampledPeakWorkingSetMiB": 261.65234375,
+      "sampledPeakPrivateMiB": 253.12890625,
+      "logicalProcessors": 32,
+      "peakJobMiB": 313.43359375,
+      "reason": "completed"
+    }
+  },
+  "nativeAB": {
+    "short": {
+      "rows": [
+        {
+          "round": 1,
+          "version": "before",
+          "totalMs": 2190.8168,
+          "latexmkMs": 2121.1971,
+          "hostMs": 69.6197000000002,
+          "nodeCpuMs": 63,
+          "io": {
+            "reads": 157,
+            "bytes": 55537674,
+            "hashes": 175
+          },
+          "runs": [
+            "xelatex",
+            "xdvipdfmx"
+          ],
+          "textSha256": "31ec97697cc4766537dff8bcb4cbf9bc7da4d1f3b84a4b4a987a828ca5e1d5fd",
+          "pages": 4
+        },
+        {
+          "round": 1,
+          "version": "after",
+          "totalMs": 2161.4355000000005,
+          "latexmkMs": 2122.7272000000003,
+          "hostMs": 38.708300000000236,
+          "nodeCpuMs": 78,
+          "io": {
+            "reads": 88,
+            "bytes": 27869934,
+            "hashes": 97
+          },
+          "runs": [
+            "xelatex",
+            "xdvipdfmx"
+          ],
+          "textSha256": "31ec97697cc4766537dff8bcb4cbf9bc7da4d1f3b84a4b4a987a828ca5e1d5fd",
+          "pages": 4
+        },
+        {
+          "round": 2,
+          "version": "after",
+          "totalMs": 2210.3270999999995,
+          "latexmkMs": 2176.4881000000005,
+          "hostMs": 33.83899999999903,
+          "nodeCpuMs": 48,
+          "io": {
+            "reads": 87,
+            "bytes": 27868782,
+            "hashes": 97
+          },
+          "runs": [
+            "xelatex",
+            "xdvipdfmx"
+          ],
+          "textSha256": "5e18fe564a7303af2f559b9662b2ed443e2402e1968d48c75bfd8ac3c6e2fe68",
+          "pages": 4
+        },
+        {
+          "round": 2,
+          "version": "before",
+          "totalMs": 2160.5108,
+          "latexmkMs": 2103.4377999999997,
+          "hostMs": 57.07300000000032,
+          "nodeCpuMs": 62,
+          "io": {
+            "reads": 157,
+            "bytes": 55537654,
+            "hashes": 175
+          },
+          "runs": [
+            "xelatex",
+            "xdvipdfmx"
+          ],
+          "textSha256": "5e18fe564a7303af2f559b9662b2ed443e2402e1968d48c75bfd8ac3c6e2fe68",
+          "pages": 4
+        }
+      ],
+      "rounds": 2,
+      "source": "d033a6c",
+      "note": "Same workspace and original bbl; real one-marker edits; host versions alternate ABBA. Timings instrument readFileSync/createHash for both versions; extraction and output checks excluded. Not a complete three-mode rerun.",
+      "completed": true,
+      "resources": {
+        "memoryLimitMiB": 3072,
+        "reserveMiB": 4096,
+        "verifiedLimitFlags": 8704,
+        "exitCode": 0,
+        "elapsedSeconds": 13.769505899999999,
+        "cpuSeconds": 13.4375,
+        "sampledPeakWorkingSetMiB": 357.27734375,
+        "sampledPeakPrivateMiB": 427.328125,
+        "logicalProcessors": 32,
+        "peakJobMiB": 427.87890625,
+        "reason": "completed"
+      }
+    },
+    "thesis": {
+      "rows": [
+        {
+          "round": 1,
+          "version": "before",
+          "totalMs": 40242.5678,
+          "latexmkMs": 39527.7253,
+          "hostMs": 714.8424999999988,
+          "nodeCpuMs": 1000,
+          "io": {
+            "reads": 1145,
+            "bytes": 337906508,
+            "hashes": 1198
+          },
+          "runs": [
+            "xelatex",
+            "xdvipdfmx"
+          ],
+          "textSha256": "511f1055de749eebb05828082799449242e4aef04aac05d6d0f155256737285a",
+          "pages": 205
+        },
+        {
+          "round": 1,
+          "version": "after",
+          "totalMs": 40528.47899999999,
+          "latexmkMs": 39960.5494,
+          "hostMs": 567.9295999999886,
+          "nodeCpuMs": 640,
+          "io": {
+            "reads": 617,
+            "bytes": 234054000,
+            "hashes": 626
+          },
+          "runs": [
+            "xelatex",
+            "xdvipdfmx"
+          ],
+          "textSha256": "511f1055de749eebb05828082799449242e4aef04aac05d6d0f155256737285a",
+          "pages": 205
+        },
+        {
+          "round": 2,
+          "version": "after",
+          "totalMs": 40934.98330000001,
+          "latexmkMs": 40391.141,
+          "hostMs": 543.8423000000039,
+          "nodeCpuMs": 594,
+          "io": {
+            "reads": 616,
+            "bytes": 234052831,
+            "hashes": 626
+          },
+          "runs": [
+            "xelatex",
+            "xdvipdfmx"
+          ],
+          "textSha256": "84a34c04bed8fa79e54b4bd007c5c1da6d2717e0e8d5dab9f36063b5b6513c5c",
+          "pages": 205
+        },
+        {
+          "round": 2,
+          "version": "before",
+          "totalMs": 52587.6066,
+          "latexmkMs": 51765.234200000006,
+          "hostMs": 822.3723999999929,
+          "nodeCpuMs": 953,
+          "io": {
+            "reads": 1145,
+            "bytes": 337906518,
+            "hashes": 1198
+          },
+          "runs": [
+            "xelatex",
+            "xdvipdfmx"
+          ],
+          "textSha256": "84a34c04bed8fa79e54b4bd007c5c1da6d2717e0e8d5dab9f36063b5b6513c5c",
+          "pages": 205
+        }
+      ],
+      "rounds": 2,
+      "source": "d033a6c",
+      "note": "Same workspace and original bbl; real one-marker edits; host versions alternate ABBA. Timings instrument readFileSync/createHash for both versions; extraction and output checks excluded. Not a complete three-mode rerun.",
+      "completed": true,
+      "resources": {
+        "memoryLimitMiB": 3072,
+        "reserveMiB": 4096,
+        "verifiedLimitFlags": 8704,
+        "exitCode": 0,
+        "elapsedSeconds": 259.8532149,
+        "cpuSeconds": 256.015625,
+        "sampledPeakWorkingSetMiB": 606,
+        "sampledPeakPrivateMiB": 660.84765625,
+        "logicalProcessors": 32,
+        "peakJobMiB": 660.8671875,
+        "reason": "completed"
+      }
+    }
+  },
+  "retry": {
+    "events": [
+      {
+        "status": "warmup-disabled",
+        "reason": "preview-timeout-cooldown",
+        "retryAfterMs": 50,
+        "start": 1796667976532,
+        "end": 1796667981564
+      },
+      {
+        "status": "warmup-ready",
+        "backend": "texyon",
+        "passes": 1,
+        "pages": 1,
+        "timings": {
+          "snapshotMs": 9.543999999999869,
+          "engineStartMs": 17.238899999999376,
+          "lifecycle": {
+            "action": "started",
+            "reasons": [
+              "no-resident-engine"
+            ],
+            "changedFiles": []
+          },
+          "syncMs": 0.023499999999330612,
+          "compileMs": 185.84329999999954,
+          "settleMs": 14.392399999999725
+        },
+        "benefit": {
+          "allowed": true,
+          "trial": true
+        },
+        "start": 1796667982567,
+        "end": 1796667982932
+      },
+      {
+        "status": "warmup-deferred",
+        "start": 1796667984441,
+        "end": 1796667984452
+      }
+    ],
+    "preview": {
+      "status": "built",
+      "backend": "texyon",
+      "referenceStatus": "converged",
+      "passes": 1,
+      "elapsedMs": 232,
+      "timings": {
+        "snapshotMs": 9.307699999999386,
+        "lifecycle": {
+          "action": "reused",
+          "reasons": [],
+          "changedFiles": [
+            "main.tex"
+          ]
+        },
+        "syncMs": 0.5221999999994296,
+        "compileMs": 12.852499999999054,
+        "settleMs": 17.583699999999226,
+        "exportMs": 159.6765000000014
+      }
+    },
+    "policy": {
+      "version": 1,
+      "key": "e352261969be3eccbeae6a8b994af9feb36e75adf4933a195dbe012503a3a363",
+      "nativeMs": 1552,
+      "nativeSamples": 1,
+      "retryPending": false,
+      "timeouts": 1,
+      "failedPreparationMs": 5029,
+      "pendingCancelledMs": 0,
+      "cooldownUntil": 1796667981612,
+      "warmupMs": 363,
+      "debtMs": 4070,
+      "cancelled": 0,
+      "previews": 1,
+      "poor": 0,
+      "nativeRefreshes": 0,
+      "totalSavingMs": 1322,
+      "residentMiB": 198.76171875,
+      "previewMs": 230
+    }
+  },
+  "burst": {
+    "clients": 23,
+    "builderCalls": 2,
+    "allLatest": true,
+    "synctex": true,
+    "stopDrained": true
+  },
+  "unitChecks": {
+    "policy": "passed: persistence, timeout/count/cost/cancellation limits, memory rejection, gains and payback",
+    "reads": "passed: synchronous-phase reuse, released hash-only buffers, missing files and same-mtime changes",
+    "queue": "passed: latest output/error, jump promotion, close rejection and drained stop"
+  },
+  "checks": {
+    "four-inputs-job": {
+      "memoryLimitMiB": 3072,
+      "reserveMiB": 4096,
+      "verifiedLimitFlags": 8704,
+      "exitCode": 0,
+      "elapsedSeconds": 8.7555389,
+      "cpuSeconds": 8.234375,
+      "sampledPeakWorkingSetMiB": 233.45703125,
+      "sampledPeakPrivateMiB": 322.765625,
+      "logicalProcessors": 32,
+      "peakJobMiB": 395.796875,
+      "reason": "completed"
+    },
+    "four-burst-job": {
+      "memoryLimitMiB": 3072,
+      "reserveMiB": 4096,
+      "verifiedLimitFlags": 8704,
+      "exitCode": 0,
+      "elapsedSeconds": 5.376330299999999,
+      "cpuSeconds": 4.734375,
+      "sampledPeakWorkingSetMiB": 357.96875,
+      "sampledPeakPrivateMiB": 427.50390625,
+      "logicalProcessors": 32,
+      "peakJobMiB": 427.7109375,
+      "reason": "completed"
+    },
+    "four-retry-job": {
+      "memoryLimitMiB": 3072,
+      "reserveMiB": 4096,
+      "verifiedLimitFlags": 8704,
+      "exitCode": 0,
+      "elapsedSeconds": 9.730098,
+      "cpuSeconds": 2.453125,
+      "sampledPeakWorkingSetMiB": 215.20703125,
+      "sampledPeakPrivateMiB": 309.84375,
+      "logicalProcessors": 32,
+      "peakJobMiB": 382.46875,
+      "reason": "completed"
+    },
+    "test-build": {
+      "memoryLimitMiB": 4096,
+      "reserveMiB": 4096,
+      "verifiedLimitFlags": 8704,
+      "exitCode": 0,
+      "elapsedSeconds": 66.5192411,
+      "cpuSeconds": 65.421875,
+      "sampledPeakWorkingSetMiB": 493.65625,
+      "sampledPeakPrivateMiB": 578.91796875,
+      "logicalProcessors": 32,
+      "peakJobMiB": 579.5078125,
+      "reason": "completed"
+    },
+    "test-service": {
+      "memoryLimitMiB": 4096,
+      "reserveMiB": 4096,
+      "verifiedLimitFlags": 8704,
+      "exitCode": 0,
+      "elapsedSeconds": 6.0183963,
+      "cpuSeconds": 4.34375,
+      "sampledPeakWorkingSetMiB": 309.03125,
+      "sampledPeakPrivateMiB": 378.55859375,
+      "logicalProcessors": 32,
+      "peakJobMiB": 416.16796875,
+      "reason": "completed"
+    },
+    "test-watch": {
+      "memoryLimitMiB": 4096,
+      "reserveMiB": 4096,
+      "verifiedLimitFlags": 8704,
+      "exitCode": 0,
+      "elapsedSeconds": 7.165421899999999,
+      "cpuSeconds": 3.9375,
+      "sampledPeakWorkingSetMiB": 272.43359375,
+      "sampledPeakPrivateMiB": 310.63671875,
+      "logicalProcessors": 32,
+      "peakJobMiB": 383.4609375,
+      "reason": "completed"
+    }
+  }
+}

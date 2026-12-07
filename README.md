@@ -102,6 +102,8 @@ set FONTCONFIG_FILE=E:\Runtime\texlive\2024\texmf-var\fonts\conf\fonts.conf
 
 本机 Helix 默认已切为 `latexmk`。可选 hybrid 现会复用映射后的 SyncTeX，未变化时避免重写文件，并依据实际准备/预览耗时、额外原生更新及驻留内存判断是否保留引擎。数据与策略边界见[发布缓存和收益策略](docs/hybrid-policy-report.md)。升级时先执行 `just build-runner` 更新本机资源查询入口。
 
+2026-12-08 新增有成本上限的预热超时冷却/空闲重试、同步阶段内容读取复用、Helix 连续保存合并和原生回退减负，TeXyoN 引擎不变。实现、真实管道验证和 A/B 边界见[四项宿主优化](docs/hybrid-host-improvements.md)；`just test-host` 串行运行相关回归。预览仍需 fullPass 收敛，内存门槛不放宽。
+
 配置 `engine` 可选 `xelatex`（默认）、`pdflatex`、`lualatex`。后两者走对应的 latexmk 模式，共享调度优化，不使用 TeXyoN。资产和文献变化保守使用原生构建，由 latexmk 判断需要重新运行的规则。
 
 - `scripts/setup.ps1`：固定版本下载和校验。

@@ -41,6 +41,24 @@ test-service:
 test-watch:
     .runtime/bounded-runner.exe 4096 120 .runtime/test-watch node.exe scripts/smart-watch-test.cjs
 
+test-save-queue:
+    node scripts/save-queue-test.cjs
+
+test-reads:
+    node scripts/content-reads-test.cjs
+
+test-inputs:
+    .runtime/bounded-runner.exe 3072 180 .runtime/four-inputs-job node.exe scripts/smart-build-inputs-test.cjs
+
+test-burst:
+    .runtime/bounded-runner.exe 3072 120 .runtime/four-burst-job node.exe scripts/helix-build-burst-test.cjs
+
+test-retry:
+    .runtime/bounded-runner.exe 3072 120 .runtime/four-retry-job node.exe scripts/helix-build-retry-test.cjs
+
+# No parallel prerequisites: native engines stay serial and memory bounded.
+test-host: test-policy test-save-queue test-reads test-inputs test-burst test-retry test-build test-service test-watch
+
 # Opt-in local protocol experiment; pinned source/dependencies must be staged.
 aux-prepare:
     node scripts/prepare-aux-experiment.cjs

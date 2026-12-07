@@ -21,15 +21,23 @@ class BuildScheduler {
   this.active=(async()=>{
    try{const result=await this.builder.build(mode);this.onResult(result);
     if(result.status==='superseded')this.request(mode);
-    else if(result.synctex&&this.builder.texEngine==='xelatex'&&(this.builder.config.route||'auto')==='auto')this.prepareTimer=setTimeout(()=>{
-     if(this.active||this.pending||this.stopped)return;
-     this.active=this.builder.warmup().then(this.onResult).catch(this.onError).finally(()=>{this.active=null;this.idleSince=this.now();if(this.pending)void this.drain();});
-    },1000);
+    else if(result.synctex&&this.builder.texEngine==='xelatex'&&(this.builder.config.route||'auto')==='auto')this.prepare(1000);
    }catch(e){this.onError(e);}
   })();
   await this.active;this.active=null;
   if(this.pending&&!this.stopped){clearTimeout(this.timer);this.timer=setTimeout(()=>this.drain(),this.debounceMs);}
   else if(!this.stopped){this.idleSince=this.now();if(this.idleMs>0)this.idleTimer=setTimeout(()=>this.checkIdle(),this.idleMs);}
+ }
+ prepare(delay){
+  clearTimeout(this.prepareTimer);
+  this.prepareTimer=setTimeout(()=>{
+   if(this.active||this.pending||this.stopped)return;
+   let result;this.active=this.builder.warmup().then(r=>{result=r;this.onResult(r);}).catch(this.onError).finally(()=>{
+    this.active=null;this.idleSince=this.now();
+    if(this.pending)void this.drain();
+    else {const retry=this.builder.warmupRetryDelayMs?.(result);if(retry!==null&&retry!==undefined&&!this.stopped)this.prepare(Math.max(1000,retry));}
+   });
+  },delay);
  }
  async checkIdle(){
   if(this.active||this.pending||this.stopped||!this.builder.engine)return;

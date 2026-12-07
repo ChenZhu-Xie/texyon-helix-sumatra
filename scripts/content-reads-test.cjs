@@ -1,0 +1,12 @@
+const fs=require('node:fs'),path=require('node:path'),assert=require('node:assert/strict');
+const {ContentReads}=require('./content-reads.cjs');
+const out=path.resolve(__dirname,'../.runtime/read-test-'+Date.now());fs.mkdirSync(out,{recursive:true});
+const file=path.join(out,'input'),missing=path.join(out,'missing');fs.writeFileSync(file,'AAAA');
+const first=new ContentReads(),digest=first.digest(file);assert.equal(first.stats.reads,1);assert.equal(first.stats.hashes,1);
+assert.equal(first.entry(file).bytes,undefined,'Hash-only dependencies must release buffers');
+assert.equal(first.digest(file),digest);assert.equal(first.stats.reads,1);assert.equal(first.stats.hashes,1);
+const retained=new ContentReads();assert.equal(retained.matches(file,digest,true),true);assert.equal(retained.read(file).toString(),'AAAA');assert.equal(retained.stats.reads,1);
+assert.equal(retained.digest(missing),null);assert.equal(retained.matches(missing,digest),false);
+const time=fs.statSync(file);fs.writeFileSync(file,'BBBB');fs.utimesSync(file,time.atime,time.mtime);
+assert.notEqual(new ContentReads().digest(file),digest,'Next phase must validate contents despite equal metadata');
+console.log('PASS content reuse, released dependency buffers, missing files and same-mtime changes');

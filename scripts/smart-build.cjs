@@ -3,6 +3,7 @@
 const fs=require('node:fs'),path=require('node:path'),crypto=require('node:crypto');
 const {spawn,execFile}=require('node:child_process');
 const {performance}=require('node:perf_hooks');
+const {ContentReads}=require('./content-reads.cjs');
 const hash=b=>crypto.createHash('sha256').update(b).digest('hex');
 // Rendering assets cannot supply bibliography configuration in the supported workflow.
 const renderAsset=n=>/\.(pdf|png|jpe?g|gif|bmp|tiff?|eps|svg)$/i.test(n);
@@ -27,26 +28,30 @@ class SmartBuild {
   this.profileFile=path.join(this.state,'preview-profile.json');let profile={};try{profile=JSON.parse(fs.readFileSync(this.profileFile));}catch{}
   this.performancePolicy=new (require('./preview-policy.cjs').PreviewPolicy)(config.previewPolicy,profile);
  }
- snapshot(knownFiles){
-  const files=knownFiles||{};
+ snapshot(knownFiles,reads=new ContentReads()){
+  const files=knownFiles||{},manifest={};
   const visit=(dir,prefix='')=>{for(const entry of fs.readdirSync(dir,{withFileTypes:true}).sort((a,b)=>a.name.localeCompare(b.name))){
    if(entry.isSymbolicLink())throw Error('Symlinks require an explicit staged copy');
    if(entry.name.startsWith('.')||['node_modules','tmp','build','LOCAL_APPDATA_FONTCONFIG_CACHE'].includes(entry.name))continue;
    const rel=prefix+entry.name;
    if(entry.isDirectory())visit(path.join(dir,entry.name),rel+'/');
-   else if(rel!==this.primary.replace(/\.tex$/,'.pdf')&&!/\.(aux|bcf|blg|log|fls|fdb_latexmk|xdv|synctex(?:\.gz)?|toc|out|lof|lot|thm|run\.xml)$/i.test(rel))files[rel]=fs.readFileSync(path.join(dir,entry.name));
+   else if(rel!==this.primary.replace(/\.tex$/,'.pdf')&&!/\.(aux|bcf|blg|log|fls|fdb_latexmk|xdv|synctex(?:\.gz)?|toc|out|lof|lot|thm|run\.xml)$/i.test(rel)){
+    const file=path.join(dir,entry.name);files[rel]=reads.read(file);if(!files[rel])throw Error('Input disappeared: '+file);manifest[rel]=reads.digest(file);
+   }
   }};if(!knownFiles)visit(this.root);
   if(!files[this.primary])throw Error('Primary source missing');
-  const manifest=Object.fromEntries(Object.entries(files).map(([k,v])=>[k,hash(v)]));
-  const external={};for(const dep of [...(this.cache.dependencies||[]),...(this.config.extraDependencies||[])])external[dep]=fs.existsSync(dep)?hash(fs.readFileSync(dep)):null;
-  const context={config:this.config,adapter:6,environment:{PATH:process.env.PATH,FONTCONFIG_FILE:process.env.FONTCONFIG_FILE,TEXINPUTS:process.env.TEXINPUTS,BIBINPUTS:process.env.BIBINPUTS},day:new Date().toISOString().slice(0,10)};
-  const contextKey=hash(JSON.stringify({...context,external}));
-  const bibliographyContextKey=hash(JSON.stringify({...context,external:Object.fromEntries(Object.entries(external).filter(([n])=>!renderAsset(n)))}));
-  const key=hash(JSON.stringify({manifest,contextKey}));
+  if(knownFiles)for(const [name,bytes] of Object.entries(files))manifest[name]=hash(bytes);
   const bibliography=Object.keys(files).some(n=>/\.bib$/i.test(n))||Object.entries(files).some(([n,b])=>/\.(tex|sty|cls|def)$/i.test(n)&&/biblatex|\\bibliography\b/.test(b.toString()));
   // A routing hint, not a TeX parser. Custom citation macros still require final.
   const bibliographyKey=hash(JSON.stringify(Object.entries(files).filter(([n])=>!renderAsset(n)).map(([n,b])=>[n,n.endsWith('.tex')?[...b.toString().matchAll(/\\[a-zA-Z@]*(?:cite|bibliography|bibresource)[a-zA-Z@]*\*?(?:\s*\[[^\]]*\])*(?:\s*\{[^}]*\})?/gi)].map(m=>m[0]):manifest[n]])));
-  return {files,manifest,key,contextKey,bibliographyContextKey,bibliography,bibliographyKey};
+  return this.contextualize({files,manifest,bibliography,bibliographyKey},reads);
+ }
+ contextualize(source,reads,dependencies=this.cache.dependencies||[]){
+  const external={};for(const dep of new Set([...dependencies,...(this.config.extraDependencies||[])]))external[dep]=reads.digest(dep);
+  const context={config:this.config,adapter:6,environment:{PATH:process.env.PATH,FONTCONFIG_FILE:process.env.FONTCONFIG_FILE,TEXINPUTS:process.env.TEXINPUTS,BIBINPUTS:process.env.BIBINPUTS},day:new Date().toISOString().slice(0,10)};
+  const contextKey=hash(JSON.stringify({...context,external}));
+  const bibliographyContextKey=hash(JSON.stringify({...context,external:Object.fromEntries(Object.entries(external).filter(([n])=>!renderAsset(n)))}));
+  return {...source,key:hash(JSON.stringify({manifest:source.manifest,contextKey})),contextKey,bibliographyContextKey};
  }
  async request(message){let timer;try{return await Promise.race([this.engine.request(message),new Promise((_,reject)=>{timer=setTimeout(()=>{this.engine.process.kill();reject(Error(`Timeout ${message.op}`));},180000);})]);}finally{clearTimeout(timer);}}
  async close(){if(this.engine){const e=this.engine;this.engine=null;await e.close();}this.last=null;this.revisions={};this.previewReady=false;this.memorySample=null;}
@@ -54,6 +59,13 @@ class SmartBuild {
  policyKey(s){return hash(JSON.stringify({version:2,options:this.performancePolicy.options,context:s.contextKey,preamble:hash(s.files[this.primary].toString().split('\\begin{document}')[0]),nonTex:Object.entries(s.manifest).filter(([n])=>!n.endsWith('.tex'))}));}
  saveProfile(){fs.writeFileSync(this.profileFile+'.staged',JSON.stringify(this.performancePolicy.state,null,2));fs.renameSync(this.profileFile+'.staged',this.profileFile);}
  previewIdleLimitMs(){return this.adaptive?this.performancePolicy.idleLimit():Infinity;}
+ warmupRetryDelayMs(result){
+  if(!this.adaptive)return null;
+  const retry=this.performancePolicy.retryDelay();
+  if(retry===null)return null;
+  if(result?.status==='warmup-deferred')return result.reason==='system-memory-reserve'?Math.max(1000,this.performancePolicy.options.cooldownMs):null;
+  return retry;
+ }
  notePreviewIdle(){if(this.adaptive){this.performancePolicy.idle();this.saveProfile();}}
  async memoryUsage(){
   const pid=this.engine?.process.pid;if(!pid)return null;
@@ -88,21 +100,22 @@ class SmartBuild {
   if(kind==='preview')fs.rmSync(target.replace(/\.pdf$/i,'.synctex.gz'),{force:true});
   fs.writeFileSync(target+'.staged',bytes);fs.renameSync(target+'.staged',target);return target;
  }
- validCache(s){const file=this.cache.backend==='texyon'?this.output:this.nativePdf;return this.cache.key===s.key&&fs.existsSync(file)&&hash(fs.readFileSync(file))===this.cache.pdfHash&&(this.cache.backend==='texyon'||(fs.existsSync(this.nativeSync)&&hash(fs.readFileSync(this.nativeSync))===this.cache.syncHash));}
- publishNative(s){
+ validCache(s,reads=new ContentReads()){const file=this.cache.backend==='texyon'?this.output:this.nativePdf;return this.cache.key===s.key&&reads.matches(file,this.cache.pdfHash,true)&&(this.cache.backend==='texyon'||reads.matches(this.nativeSync,this.cache.syncHash,true));}
+ publishNative(s,{reads=new ContentReads(),checkedSnapshot}={}){
   const {mapSyncTeX}=require('./synctex-map.cjs');
-  const raw=fs.readFileSync(this.nativeSync),pdf=fs.readFileSync(this.nativePdf),pdfHash=hash(pdf);
-  const key=hash(JSON.stringify({version:1,root:this.root,work:this.nativeWork,syncHash:hash(raw),inputs:Object.keys(s.files).sort()}));
+  const raw=reads.read(this.nativeSync),pdf=reads.read(this.nativePdf),pdfHash=reads.digest(this.nativePdf);
+  if(!raw||!pdf)throw Error('Native PDF/SyncTeX missing');
+  const key=hash(JSON.stringify({version:1,root:this.root,work:this.nativeWork,syncHash:reads.digest(this.nativeSync),inputs:Object.keys(s.files).sort()}));
   const mappedFile=path.join(this.state,'mapped.synctex.gz'),metadataFile=path.join(this.state,'mapped-synctex.json');
   let sync,metadata,mapping='reused';
-  try{metadata=JSON.parse(fs.readFileSync(metadataFile));if(metadata.key===key){const bytes=fs.readFileSync(mappedFile);if(hash(bytes)===metadata.hash)sync=bytes;}}catch{}
+  try{metadata=JSON.parse(fs.readFileSync(metadataFile));if(metadata.key===key&&reads.matches(mappedFile,metadata.hash,true))sync=reads.read(mappedFile);}catch{}
   if(!sync){
    sync=mapSyncTeX(raw,this.nativeWork,this.root,s.files);metadata={key,hash:hash(sync)};mapping='mapped';
    fs.writeFileSync(mappedFile+'.staged',sync);fs.renameSync(mappedFile+'.staged',mappedFile);
    fs.writeFileSync(metadataFile+'.staged',JSON.stringify(metadata));fs.renameSync(metadataFile+'.staged',metadataFile);
   }
-  const checked=this.snapshot();if(checked.key!==s.key)throw Error('Inputs changed while building; stale output not published');
-  const matches=(file,digest)=>fs.existsSync(file)&&hash(fs.readFileSync(file))===digest;
+  const checked=checkedSnapshot||this.snapshot();if(checked.key!==s.key)throw Error('Inputs changed while building; stale output not published');
+  const matches=(file,digest)=>reads.matches(file,digest);
   const publication={mapping,pdf:'reused',synctex:'reused',mtimeRefreshed:false};
   const output=this.output,syncOutput=output.replace(/\.pdf$/i,'.synctex.gz');
   if(!matches(output,pdfHash)){this.publish(pdf,s,'final',checked);publication.pdf='written';}
@@ -124,55 +137,60 @@ class SmartBuild {
    finally{fs.closeSync(fd);fs.unlinkSync(lock);}
   }).catch(async e=>{await this.close();this.last=null;this.previewKey=null;throw e;});this.queue=task.catch(()=>{});return task;
  }
- async run(mode){
+ async run(mode,prepared){
   if(!['final','preview','warmup'].includes(mode))throw Error('mode must be final, preview or warmup');
   if(mode==='preview'&&(this.config.route==='latexmk'||this.texEngine!=='xelatex'))return {...await this.run('final'),requestedMode:'preview',reason:'strict-'+this.texEngine};
   if(mode==='warmup'){
    if(!this.adaptive)return {status:'warmup-deferred'};
    if(require('node:os').freemem()/1048576<4096+this.performancePolicy.options.maxResidentMiB)return {status:'warmup-deferred',reason:'system-memory-reserve'};
   }
-  const start=Date.now(),snapshotStart=performance.now();let s=this.snapshot();const timings={snapshotMs:performance.now()-snapshotStart};
+  const start=prepared?.start??Date.now(),snapshotStart=performance.now(),reads=prepared?.reads||new ContentReads();
+  let s=prepared?.snapshot||this.snapshot(undefined,reads);const timings=prepared?.timings||{snapshotMs:performance.now()-snapshotStart};
+  const redirect=()=>this.run('final',{snapshot:s,reads,start,timings});
   if(this.config.pureTeXyoN&&s.bibliography&&mode==='final')throw Error('Pure TeXyoN cannot validate bibliography; use preview with a supplied bbl, or select hybrid/latexmk');
-  if(mode==='final'&&this.validCache(s)){const output=this.cache.backend==='texyon'?this.output:this.publishNative(s);return {status:'skipped',backend:this.cache.backend,warnings:this.cache.warnings||false,synctex:this.cache.backend!=='texyon',referenceStatus:this.cache.backend==='texyon'?'converged':'native',output,publication:this.cache.backend==='texyon'?undefined:this.lastPublication};}
+  if(mode==='final'&&this.validCache(s,reads)){const output=this.cache.backend==='texyon'?this.output:this.publishNative(s,{reads});return {status:'skipped',backend:this.cache.backend,warnings:this.cache.warnings||false,synctex:this.cache.backend!=='texyon',referenceStatus:this.cache.backend==='texyon'?'converged':'native',output,publication:this.cache.backend==='texyon'?undefined:this.lastPublication};}
   if(mode==='preview'&&this.previewKey===s.key&&this.previewOutput&&fs.existsSync(this.previewOutput)&&hash(fs.readFileSync(this.previewOutput))===this.previewHash)return {status:'skipped',backend:'texyon',referenceStatus:this.config.pureTeXyoN&&s.bibliography?'supplied-bibliography-not-validated':'converged',requiresFinal:!this.validCache(s),synctex:false,output:this.previewOutput};
   const bblFile=path.join(this.state,'final',path.basename(this.primary,'.tex')+'.bbl');
-  const bibliographyReady=()=>this.cache.bibliographyKey===s.bibliographyKey&&this.cache.bibliographyContextKey===s.bibliographyContextKey&&fs.existsSync(bblFile)&&hash(fs.readFileSync(bblFile))===this.cache.bblHash;
+  const bibliographyReady=()=>this.cache.bibliographyKey===s.bibliographyKey&&this.cache.bibliographyContextKey===s.bibliographyContextKey&&reads.matches(bblFile,this.cache.bblHash);
   if(mode==='warmup'){
-   if(!this.validCache(s))return {status:'warmup-deferred'};
+   if(!this.validCache(s,reads))return {status:'warmup-deferred'};
    if(this.cache.previewPolicy?.key===this.policyKey(s))return {status:'warmup-disabled',reason:this.cache.previewPolicy.reason};
-   if(this.adaptive){const decision=this.performancePolicy.decision(this.policyKey(s));if(!decision.allowed)return {status:'warmup-disabled',reason:decision.reason};}
    if(this.engine&&this.previewReady&&this.last?.key===s.key)return {status:'warmup-ready'};
+   const decision=this.performancePolicy.preparation(this.policyKey(s),this.previewBudgetMs);this.saveProfile();
+   if(!decision.allowed)return {status:'warmup-disabled',reason:decision.reason};
   }
   if(mode==='preview'&&!this.config.pureTeXyoN&&(this.config.route||'auto')==='auto'){
    const changed=this.last?Object.keys({...this.last.manifest,...s.manifest}).filter(n=>this.last.manifest[n]!==s.manifest[n]):[];
    const decision=this.performancePolicy.decision(this.policyKey(s));
-   if(!decision.allowed&&this.engine)await this.close();
-   const reason=this.validCache(s)?'native-cache':s.bibliography&&!bibliographyReady()?'bibliography-changed':!decision.allowed?decision.reason:!this.engine||!this.previewReady?'preview-not-ready':changed.some(n=>!s.files[n]||!n.endsWith('.tex'))||this.last.contextKey!==s.contextKey?'preview-inputs-changed':null;
-   if(reason)return {...await this.run('final'),requestedMode:'preview',reason};
+   if(!decision.allowed&&this.engine){await this.close();return {...await this.run('final'),requestedMode:'preview',reason:decision.reason};}
+   const reason=this.validCache(s,reads)?'native-cache':s.bibliography&&!bibliographyReady()?'bibliography-changed':!decision.allowed?decision.reason:!this.engine||!this.previewReady?'preview-not-ready':changed.some(n=>!s.files[n]||!n.endsWith('.tex'))||this.last.contextKey!==s.contextKey?'preview-inputs-changed':null;
+   if(reason)return {...await redirect(),requestedMode:'preview',reason};
   }
-  if(mode==='preview'&&s.bibliography&&!this.config.pureTeXyoN&&!bibliographyReady())return {...await this.run('final'),requestedMode:'preview',reason:'bibliography-changed'};
+  if(mode==='preview'&&s.bibliography&&!this.config.pureTeXyoN&&!bibliographyReady())return {...await redirect(),requestedMode:'preview',reason:'bibliography-changed'};
   if(mode==='final'&&(s.bibliography||this.config.route!=='texyon')){
    const replacesPreview=this.previewKey===s.key;
    // Persistent isolated workspace lets latexmk skip Biber/TeX when appropriate.
    // Never claim that these are TeXyoN passes.
-   if(this.engine&&(!bibliographyReady()||this.last?.contextKey!==s.contextKey))await this.close();
+   if(this.engine&&(!bibliographyReady()||this.last?.contextKey!==s.contextKey)){await this.close();return this.run('final');}
    const work=this.nativeWork;fs.mkdirSync(work,{recursive:true});
    const manifestFile=path.join(work,'.source-manifest.json');let old={};
    try{old=JSON.parse(fs.readFileSync(manifestFile));}catch{}
    for(const name of Object.keys(old))if(!s.files[name]){const dest=path.resolve(work,name);if(dest.startsWith(work+path.sep)&&fs.existsSync(dest))fs.unlinkSync(dest);}
-   for(const [name,bytes] of Object.entries(s.files)){
+   const directories=new Set();for(const [name,bytes] of Object.entries(s.files)){
     // Let Biber own generated bbl after its first run.
     const dest=path.join(work,name);if(/\.bbl$/i.test(name)&&fs.existsSync(dest))continue;
-    fs.mkdirSync(path.dirname(dest),{recursive:true});if(!fs.existsSync(dest)||hash(fs.readFileSync(dest))!==s.manifest[name])fs.writeFileSync(dest,bytes);
+    const directory=path.dirname(dest);if(!directories.has(directory)){fs.mkdirSync(directory,{recursive:true});directories.add(directory);}
+    if(!reads.matches(dest,s.manifest[name]))fs.writeFileSync(dest,bytes);
    }
-   fs.writeFileSync(manifestFile,JSON.stringify(s.manifest));
+   const encodedManifest=JSON.stringify(s.manifest);if(!fs.existsSync(manifestFile)||fs.readFileSync(manifestFile,'utf8')!==encodedManifest)fs.writeFileSync(manifestFile,encodedManifest);
    const log=path.join(this.state,'latexmk-'+Date.now()+'.log'),fd=fs.openSync(log,'w');
    const buildStart=performance.now();
    try{await new Promise((resolve,reject)=>{
     const option={xelatex:'-xelatex',pdflatex:'-pdf',lualatex:'-lualatex'}[this.texEngine];
-    const damaged=!this.cache.pdfHash||!fs.existsSync(this.nativePdf)||hash(fs.readFileSync(this.nativePdf))!==this.cache.pdfHash||!this.cache.syncHash||!fs.existsSync(this.nativeSync)||hash(fs.readFileSync(this.nativeSync))!==this.cache.syncHash;
+    const damaged=!reads.matches(this.nativePdf,this.cache.pdfHash)||!reads.matches(this.nativeSync,this.cache.syncHash);
     const force=fs.existsSync(path.join(work,path.basename(this.primary,'.tex')+'.fdb_latexmk'))&&damaged?['-g']:[];
     const child=spawn('latexmk.exe',[option,...force,'-synctex=1','-interaction=nonstopmode','-halt-on-error',this.primary],{cwd:work,windowsHide:true,stdio:['ignore',fd,fd]});
+    reads.entries.clear();
     const timer=setTimeout(()=>{
      if(!child.pid)return;
      const killer=spawn('taskkill.exe',['/PID',String(child.pid),'/T','/F'],{windowsHide:true,stdio:'ignore'});
@@ -183,26 +201,28 @@ class SmartBuild {
    });}finally{fs.closeSync(fd);}timings.latexmkMs=performance.now()-buildStart;
    const stem=path.basename(this.primary,'.tex');const texlog=fs.readFileSync(path.join(work,stem+'.log'),'utf8');
    if(/Please \(re\)run Biber/.test(texlog))throw Error('Final build still requests Biber');
-   const bytes=fs.readFileSync(path.join(work,stem+'.pdf'));
+   const publicationReads=new ContentReads();
    const dependencies=new Set();
    const fls=path.join(work,stem+'.fls');
-   if(fs.existsSync(fls))for(const line of fs.readFileSync(fls,'utf8').split(/\r?\n/))if(line.startsWith('INPUT ')){
-    const dep=path.resolve(work,line.slice(6));if(!dep.toLowerCase().startsWith(work.toLowerCase()+path.sep)&&fs.existsSync(dep)&&fs.statSync(dep).isFile())dependencies.add(dep);
+   const candidates=new Set();if(fs.existsSync(fls))for(const line of fs.readFileSync(fls,'utf8').split(/\r?\n/))if(line.startsWith('INPUT ')){
+    const dep=path.resolve(work,line.slice(6));if(!dep.toLowerCase().startsWith(work.toLowerCase()+path.sep))candidates.add(dep);
    }
+   for(const dep of candidates)if(fs.existsSync(dep)&&fs.statSync(dep).isFile())dependencies.add(dep);
    // Biber's data sources are not necessarily present in XeTeX's .fls.
    const bcf=path.join(work,stem+'.bcf');
    if(fs.existsSync(bcf))for(const match of fs.readFileSync(bcf,'utf8').matchAll(/<bcf:datasource\b[^>]*>([^<]+)<\/bcf:datasource>/g)){
     const name=match[1].replace(/&amp;/g,'&').replace(/&quot;/g,'"').replace(/&apos;/g,"'").replace(/&lt;/g,'<').replace(/&gt;/g,'>');
     const dep=path.resolve(work,name);if(!dep.toLowerCase().startsWith(work.toLowerCase()+path.sep)){if(!fs.existsSync(dep))throw Error('Untracked bibliography data source: '+name);dependencies.add(dep);}
    }
-   const newBblHash=fs.existsSync(bblFile)?hash(fs.readFileSync(bblFile)):null;
-   if(this.engine&&this.cache.bblHash!==newBblHash)await this.close();
-   this.publishNative(s);
-   this.cache={previewPolicy:this.cache.previewPolicy,manifest:s.manifest,dependencies:[...dependencies],pdfHash:hash(bytes),syncHash:hash(fs.readFileSync(this.nativeSync)),backend:this.texEngine==='xelatex'?'latexmk-xelatex-biber':'latexmk-'+this.texEngine,warnings:/undefined references|undefined on input|missing or unavailable|Label\(s\) may have changed/i.test(texlog)};
-   const settled=this.snapshot(s.files);
+   let newBblHash=publicationReads.digest(bblFile);
+   if(this.engine&&this.cache.bblHash!==newBblHash){await this.close();publicationReads.entries.clear();newBblHash=publicationReads.digest(bblFile);}
+   const checked=this.snapshot(undefined,publicationReads);if(checked.key!==s.key)throw Error('Inputs changed while building; stale output not published');
+   const settled=this.contextualize(checked,publicationReads,[...dependencies]);
+   this.publishNative(s,{reads:publicationReads,checkedSnapshot:checked});
+   this.cache={previewPolicy:this.cache.previewPolicy,manifest:s.manifest,dependencies:[...dependencies],pdfHash:publicationReads.digest(this.nativePdf),syncHash:publicationReads.digest(this.nativeSync),backend:this.texEngine==='xelatex'?'latexmk-xelatex-biber':'latexmk-'+this.texEngine,warnings:/undefined references|undefined on input|missing or unavailable|Label\(s\) may have changed/i.test(texlog)};
    this.cache.key=settled.key;
    this.cache.bibliographyKey=s.bibliographyKey;this.cache.contextKey=settled.contextKey;this.cache.bibliographyContextKey=settled.bibliographyContextKey;
-   this.cache.bblHash=fs.existsSync(bblFile)?hash(fs.readFileSync(bblFile)):null;
+   this.cache.bblHash=newBblHash;
    fs.writeFileSync(this.cacheFile,JSON.stringify(this.cache,null,2));this.bblWork=work;this.previewKey=null;
    const runs=[...fs.readFileSync(log,'utf8').matchAll(/Run number \d+ of rule '([^']+)'/g)].map(m=>m[1]);
    if(this.adaptive){
@@ -213,6 +233,7 @@ class SmartBuild {
    return {status:'built',backend:this.cache.backend,elapsedMs:Date.now()-start,timings,warnings:this.cache.warnings,runs,log,synctex:true,referenceStatus:'native',output:this.output,publication:this.lastPublication};
   }
   let budgetExpired=false;
+  reads.entries.clear();
   const warming=mode==='warmup';this.warming=warming;
   const budgetTimer=!this.config.pureTeXyoN&&(warming||(this.config.route||'auto')==='auto')?setTimeout(()=>{budgetExpired=true;this.engine?.process.kill();},this.previewBudgetMs):null;
   try{
@@ -279,9 +300,13 @@ class SmartBuild {
    await this.close();this.previewKey=null;
    if(warming&&this.warmupCancelled){if(this.adaptive){this.performancePolicy.cancelled(this.policyKey(s),Date.now()-start);this.saveProfile();}return {status:'warmup-cancelled'};}
    if(!this.config.pureTeXyoN&&(this.config.route||'auto')==='auto'){
-    this.disablePreview(s,budgetExpired?'preview-budget-exceeded':e.message);
-    if(warming)return {status:'warmup-disabled',reason:this.cache.previewPolicy.reason};
-    return {...await this.run('final'),requestedMode:'preview',reason:this.cache.previewPolicy.reason};
+    let reason=e.message,recovery;
+    if(budgetExpired){
+     recovery=this.performancePolicy.timedOut(this.policyKey(s),Date.now()-start);reason=recovery.reason;this.saveProfile();
+     if(!recovery.temporary)this.disablePreview(s,reason);
+    }else this.disablePreview(s,reason);
+    if(warming)return {status:'warmup-disabled',reason,...(recovery?.temporary?{retryAfterMs:recovery.retryAfterMs}:{} )};
+    return {...await this.run('final'),requestedMode:'preview',reason};
    }
    throw e;
   }finally{clearTimeout(budgetTimer);this.warming=false;}

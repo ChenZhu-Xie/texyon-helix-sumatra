@@ -19,6 +19,9 @@ async function until(test){const start=Date.now();while(!test()){if(Date.now()-s
  for(let i=0;i<30;i++)scheduler.request();await until(()=>finish);
  for(let i=0;i<30;i++)scheduler.request();scheduler.request('final');scheduler.request();finish();
  await until(()=>results.length===2);assert.deepEqual(calls,['preview','final']);await scheduler.stop();
+ let attempts=0;const retries=[],retryBuilder={warmup:async()=>({status:++attempts===1?'warmup-disabled':'warmup-ready'}),warmupRetryDelayMs:result=>result.status==='warmup-disabled'?0:null,close:async()=>{}};
+ const retryScheduler=new BuildScheduler(retryBuilder,{onResult:r=>retries.push(r),onError:e=>{throw e;}});
+ retryScheduler.prepare(0);await until(()=>retries.length===2);await delay(50);assert.equal(attempts,2);await retryScheduler.stop();
  const out=path.resolve(__dirname,'../.runtime/watch-test-'+Date.now()),root=path.join(out,'src');fs.mkdirSync(root,{recursive:true});
  const main=path.join(root,'main.tex');const source=t=>String.raw`\documentclass{article}\begin{document}${t}\end{document}`;
  fs.writeFileSync(main,source('WatchAAAA'));
