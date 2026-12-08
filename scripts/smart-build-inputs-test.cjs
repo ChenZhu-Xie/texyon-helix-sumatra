@@ -9,10 +9,11 @@ const b=new SmartBuild({root,primary:'main.tex',output:path.join(out,'result.pdf
 const text=()=>execFileSync('pdftotext',[b.output,'-'],{encoding:'utf8',windowsHide:true});
 function rewrite(file,bytes){const times=fs.statSync(file);fs.writeFileSync(file,bytes);fs.utimesSync(file,times.atime,times.mtime);}
 (async()=>{try{
- await b.build('preview');const originalRead=fs.readFileSync;let sources=0,externals=0;
- fs.readFileSync=function(file,...args){if(file===main)sources++;if(file===extra)externals++;return originalRead.call(this,file,...args);};
- let cached;try{cached=await b.build('preview');}finally{fs.readFileSync=originalRead;}
- assert.equal(cached.status,'skipped');assert.equal(sources,2,'Entry and fresh publication checks only');assert.equal(externals,2,'Deduplicate external reads within each phase');
+ await b.build('preview');const originalSnapshot=b.snapshotAsync;const phases=[];
+ b.snapshotAsync=async function(...args){const result=await originalSnapshot.apply(this,args);phases.push(result);return result;};
+ let cached;try{cached=await b.build('preview');}finally{b.snapshotAsync=originalSnapshot;}
+ assert.equal(cached.status,'skipped');assert.equal(phases.length,2,'Entry and fresh publication checks only');
+ for(const phase of phases)assert.equal(phase.io.reads,3+b.cache.dependencies.length,'Two sources and one external dependency, deduplicated');
  const baseline=b.snapshot();rewrite(main,source('BodyBBBB'));assert.notEqual(b.snapshot().key,baseline.key);assert.equal((await b.build('preview')).status,'built');assert.match(text(),/BodyBBBB/);
  // Failed preparation retry advice must not keep re-reading a dirty project
  // every second. Memory deferral uses a whole cooldown before another check.

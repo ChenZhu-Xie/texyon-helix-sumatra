@@ -31,6 +31,8 @@ class BuildScheduler {
  }
  prepare(delay){
   clearTimeout(this.prepareTimer);
+  if(this.builder.warmupScheduleDelayMs)delay=this.builder.warmupScheduleDelayMs(delay);
+  if(delay===null)return;
   this.prepareTimer=setTimeout(()=>{
    if(this.active||this.pending||this.stopped)return;
    let result;this.active=this.builder.warmup().then(r=>{result=r;this.onResult(r);}).catch(this.onError).finally(()=>{

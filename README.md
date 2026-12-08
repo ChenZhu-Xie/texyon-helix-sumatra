@@ -106,6 +106,8 @@ set FONTCONFIG_FILE=E:\Runtime\texlive\2024\texmf-var\fonts\conf\fonts.conf
 
 2026-12-09 增加[过时预览提前退出与项目准备预算](docs/hybrid-stale-and-project-budget.md)：在每次引擎操作之间跳过旧请求的后续工作，最新普通预览可复用健康会话；跨配置保留的准备账本默认限制为每个 30 分钟窗口六次、30 秒，窗口结束后重新评估，不强行终止原生构建。
 
+同日继续完成无效预热的扫描前判断、快照/哈希及 SyncTeX 转换的单任务后台线程处理，目的为减少新保存和取消被同步工作阻塞。冷启动及额外内存也计入验证，详见[宿主优化记录](docs/hybrid-host-improvements.md)。内容校验和最终发布仍受原有正确性保护。
+
 配置 `engine` 可选 `xelatex`（默认）、`pdflatex`、`lualatex`。后两者走对应的 latexmk 模式，共享调度优化，不使用 TeXyoN。资产和文献变化保守使用原生构建，由 latexmk 判断需要重新运行的规则。
 
 - `scripts/setup.ps1`：固定版本下载和校验。

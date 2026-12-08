@@ -62,8 +62,17 @@ test-stale:
 test-project-budget:
     .runtime/bounded-runner.exe 3072 180 .runtime/project-preparation-job node.exe scripts/project-preparation-test.cjs
 
+test-io-worker:
+    .runtime/bounded-runner.exe 3072 120 .runtime/io-worker-job node.exe scripts/io-worker-test.cjs
+
+test-warmup-preflight:
+    .runtime/bounded-runner.exe 3072 120 .runtime/warmup-preflight-job node.exe scripts/warmup-preflight-test.cjs
+
+test-io-pipe:
+    .runtime/bounded-runner.exe 3072 120 .runtime/io-pipe-job node.exe scripts/io-pipe-test.cjs
+
 # No parallel prerequisites: native engines stay serial and memory bounded.
-test-host: test-policy test-save-queue test-reads test-inputs test-burst test-retry test-stale test-project-budget test-build test-service test-watch
+test-host: test-policy test-save-queue test-reads test-inputs test-burst test-retry test-stale test-project-budget test-io-worker test-warmup-preflight test-io-pipe test-build test-service test-watch
 
 # Opt-in local protocol experiment; pinned source/dependencies must be staged.
 aux-prepare:

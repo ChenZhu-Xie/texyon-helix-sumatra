@@ -9,6 +9,7 @@ function exclusive(fn){const task=queue.then(fn);queue=task.catch(()=>{});return
 function prepare(delay=config.previewWarmupDelayMs??1000){
  clearTimeout(warmupTimer);
  if(stopping||saves.busy||busy||previousMode!=='hybrid'||(config.engine||'xelatex')!=='xelatex')return;
+ delay=builder.warmupScheduleDelayMs(delay);if(delay===null)return;
  warmupTimer=setTimeout(()=>{
   if(stopping||saves.busy||busy)return;
   const current=builder;busy++;let result;

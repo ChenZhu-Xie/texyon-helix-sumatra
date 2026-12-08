@@ -1,0 +1,592 @@
+{
+  "date": "2026-12-09",
+  "baseline": "728a6b9",
+  "officialEngineUnmodified": true,
+  "helixDefault": "latexmk",
+  "source": [
+    {
+      "name": "scripts/smart-build.cjs",
+      "sha256": "15c810674f7f1bd2b2d58768a5a1b9d45648989e2279d56532cd816a95f6da01"
+    },
+    {
+      "name": "scripts/io-worker.cjs",
+      "sha256": "0942b76767695cd1b3d98e89fdabbe5dc3f3ba29b7f9977c10a1ca097bb8dc23"
+    },
+    {
+      "name": "scripts/io-task.cjs",
+      "sha256": "d8f2a4a619c605b5b3fa413711979398916d7eff242001a55b403ec497ab1f12"
+    },
+    {
+      "name": "scripts/helix-build-service.cjs",
+      "sha256": "f5fb085587ff958564fe8265fa2db9a073d7399b25e219ff2905fd1a3c1e8b54"
+    },
+    {
+      "name": "scripts/smart-watch.cjs",
+      "sha256": "638d394e9be5d73c864b9d42ca40be494f355851ce919c0a6dc25b43edc055f5"
+    }
+  ],
+  "bounds": {
+    "activeIOTasksPerBuilder": 1,
+    "workerOldGenerationMiB": 128,
+    "workerIdleMs": 2000,
+    "probeJobMiB": 3072,
+    "reserveMiB": 4096
+  },
+  "summary": [
+    {
+      "kind": "cold-snapshot",
+      "version": "after",
+      "count": 1,
+      "meanMs": 125.96770000000004,
+      "meanCpuMs": 125,
+      "maxTimerDelayMs": 13.29419999999999,
+      "meanMaxTimerDelayMs": 13.29419999999999
+    },
+    {
+      "kind": "snapshot",
+      "version": "before",
+      "count": 5,
+      "meanMs": 66.65071999999998,
+      "meanCpuMs": 69,
+      "maxTimerDelayMs": 89.06420000000003,
+      "meanMaxTimerDelayMs": 64.84255999999996
+    },
+    {
+      "kind": "snapshot",
+      "version": "after",
+      "count": 5,
+      "meanMs": 66.77779999999996,
+      "meanCpuMs": 90.4,
+      "maxTimerDelayMs": 14.325599999999895,
+      "meanMaxTimerDelayMs": 13.85727999999997
+    },
+    {
+      "kind": "synctex",
+      "version": "before",
+      "count": 5,
+      "meanMs": 312.13205999999997,
+      "meanCpuMs": 340.8,
+      "maxTimerDelayMs": 343.3309999999997,
+      "meanMaxTimerDelayMs": 310.6498
+    },
+    {
+      "kind": "synctex",
+      "version": "after",
+      "count": 5,
+      "meanMs": 336.53822,
+      "meanCpuMs": 387.4,
+      "maxTimerDelayMs": 22.53749999999991,
+      "meanMaxTimerDelayMs": 15.926999999999953
+    },
+    {
+      "kind": "warmup-rejected",
+      "version": "before",
+      "count": 5,
+      "meanMs": 95.87261999999991,
+      "meanCpuMs": 90.2,
+      "maxTimerDelayMs": 95.60110000000077,
+      "meanMaxTimerDelayMs": 94.05184000000008
+    },
+    {
+      "kind": "warmup-rejected",
+      "version": "after",
+      "count": 5,
+      "meanMs": 1.2173399999999674,
+      "meanCpuMs": 0,
+      "maxTimerDelayMs": 13.97479999999996,
+      "meanMaxTimerDelayMs": 13.45622000000003
+    }
+  ],
+  "probe": {
+    "baseline": "728a6b9",
+    "rows": [
+      {
+        "version": "after",
+        "kind": "cold-snapshot",
+        "elapsedMs": 125.96770000000004,
+        "cpuMs": 125,
+        "maxLagMs": 13.29419999999999,
+        "ticks": 15,
+        "rssMiB": 230.87890625
+      },
+      {
+        "version": "before",
+        "kind": "snapshot",
+        "elapsedMs": 90.81380000000001,
+        "cpuMs": 79,
+        "maxLagMs": 89.06420000000003,
+        "ticks": 3,
+        "rssMiB": 212.4453125
+      },
+      {
+        "version": "after",
+        "kind": "snapshot",
+        "elapsedMs": 66.27689999999996,
+        "cpuMs": 93,
+        "maxLagMs": 14.325599999999895,
+        "ticks": 7,
+        "rssMiB": 266.8203125
+      },
+      {
+        "version": "after",
+        "kind": "snapshot",
+        "elapsedMs": 78.2201,
+        "cpuMs": 110,
+        "maxLagMs": 13.56389999999999,
+        "ticks": 8,
+        "rssMiB": 223.8515625
+      },
+      {
+        "version": "before",
+        "kind": "snapshot",
+        "elapsedMs": 59.13609999999994,
+        "cpuMs": 62,
+        "maxLagMs": 57.322900000000004,
+        "ticks": 4,
+        "rssMiB": 276.36328125
+      },
+      {
+        "version": "before",
+        "kind": "snapshot",
+        "elapsedMs": 65.68610000000012,
+        "cpuMs": 78,
+        "maxLagMs": 63.872799999999984,
+        "ticks": 3,
+        "rssMiB": 273.26171875
+      },
+      {
+        "version": "after",
+        "kind": "snapshot",
+        "elapsedMs": 64.57619999999997,
+        "cpuMs": 63,
+        "maxLagMs": 13.661799999999857,
+        "ticks": 7,
+        "rssMiB": 270.36328125
+      },
+      {
+        "version": "after",
+        "kind": "snapshot",
+        "elapsedMs": 60.64929999999981,
+        "cpuMs": 124,
+        "maxLagMs": 14.245400000000018,
+        "ticks": 6,
+        "rssMiB": 269.3125
+      },
+      {
+        "version": "before",
+        "kind": "snapshot",
+        "elapsedMs": 60.863200000000006,
+        "cpuMs": 63,
+        "maxLagMs": 59.05839999999989,
+        "ticks": 3,
+        "rssMiB": 235.54296875
+      },
+      {
+        "version": "before",
+        "kind": "snapshot",
+        "elapsedMs": 56.754399999999805,
+        "cpuMs": 63,
+        "maxLagMs": 54.89449999999988,
+        "ticks": 4,
+        "rssMiB": 286.91796875
+      },
+      {
+        "version": "after",
+        "kind": "snapshot",
+        "elapsedMs": 64.16650000000004,
+        "cpuMs": 62,
+        "maxLagMs": 13.489700000000084,
+        "ticks": 7,
+        "rssMiB": 339.4453125
+      },
+      {
+        "version": "before",
+        "kind": "synctex",
+        "elapsedMs": 298.1326999999999,
+        "cpuMs": 359,
+        "maxLagMs": 296.3408000000002,
+        "ticks": 3,
+        "rssMiB": 336.9765625
+      },
+      {
+        "version": "after",
+        "kind": "synctex",
+        "elapsedMs": 310.15599999999995,
+        "cpuMs": 407,
+        "maxLagMs": 14.22440000000006,
+        "ticks": 22,
+        "rssMiB": 269.41015625
+      },
+      {
+        "version": "after",
+        "kind": "synctex",
+        "elapsedMs": 281.33510000000024,
+        "cpuMs": 327,
+        "maxLagMs": 14.314300000000003,
+        "ticks": 20,
+        "rssMiB": 295.26953125
+      },
+      {
+        "version": "before",
+        "kind": "synctex",
+        "elapsedMs": 282.5155,
+        "cpuMs": 297,
+        "maxLagMs": 281.2352000000001,
+        "ticks": 4,
+        "rssMiB": 254.9140625
+      },
+      {
+        "version": "before",
+        "kind": "synctex",
+        "elapsedMs": 298.5164,
+        "cpuMs": 313,
+        "maxLagMs": 297.0308,
+        "ticks": 4,
+        "rssMiB": 286.65625
+      },
+      {
+        "version": "after",
+        "kind": "synctex",
+        "elapsedMs": 386.68229999999994,
+        "cpuMs": 406,
+        "maxLagMs": 22.53749999999991,
+        "ticks": 28,
+        "rssMiB": 302.1875
+      },
+      {
+        "version": "after",
+        "kind": "synctex",
+        "elapsedMs": 348.4708999999998,
+        "cpuMs": 422,
+        "maxLagMs": 14.355999999999767,
+        "ticks": 25,
+        "rssMiB": 332.42578125
+      },
+      {
+        "version": "before",
+        "kind": "synctex",
+        "elapsedMs": 344.81330000000025,
+        "cpuMs": 376,
+        "maxLagMs": 343.3309999999997,
+        "ticks": 4,
+        "rssMiB": 327.9296875
+      },
+      {
+        "version": "before",
+        "kind": "synctex",
+        "elapsedMs": 336.6823999999997,
+        "cpuMs": 359,
+        "maxLagMs": 335.3112000000001,
+        "ticks": 4,
+        "rssMiB": 328.0859375
+      },
+      {
+        "version": "after",
+        "kind": "synctex",
+        "elapsedMs": 356.0468000000001,
+        "cpuMs": 375,
+        "maxLagMs": 14.202800000000025,
+        "ticks": 25,
+        "rssMiB": 330.2734375
+      },
+      {
+        "version": "before",
+        "kind": "warmup-rejected",
+        "elapsedMs": 97.22049999999945,
+        "cpuMs": 93,
+        "maxLagMs": 95.39859999999953,
+        "ticks": 4,
+        "rssMiB": 356.59765625
+      },
+      {
+        "version": "after",
+        "kind": "warmup-rejected",
+        "elapsedMs": 2.1840000000001965,
+        "cpuMs": 0,
+        "maxLagMs": 13.452800000000025,
+        "ticks": 3,
+        "rssMiB": 356.90625
+      },
+      {
+        "version": "after",
+        "kind": "warmup-rejected",
+        "elapsedMs": 0.9885000000003856,
+        "cpuMs": 0,
+        "maxLagMs": 13.97479999999996,
+        "ticks": 2,
+        "rssMiB": 356.9296875
+      },
+      {
+        "version": "before",
+        "kind": "warmup-rejected",
+        "elapsedMs": 96.27419999999984,
+        "cpuMs": 94,
+        "maxLagMs": 94.41990000000078,
+        "ticks": 4,
+        "rssMiB": 357.34765625
+      },
+      {
+        "version": "before",
+        "kind": "warmup-rejected",
+        "elapsedMs": 91.94509999999991,
+        "cpuMs": 77,
+        "maxLagMs": 90.14409999999953,
+        "ticks": 3,
+        "rssMiB": 357.43359375
+      },
+      {
+        "version": "after",
+        "kind": "warmup-rejected",
+        "elapsedMs": 0.7986999999993714,
+        "cpuMs": 0,
+        "maxLagMs": 13.309500000000298,
+        "ticks": 2,
+        "rssMiB": 357.515625
+      },
+      {
+        "version": "after",
+        "kind": "warmup-rejected",
+        "elapsedMs": 1.12079999999969,
+        "cpuMs": 0,
+        "maxLagMs": 13.350099999999657,
+        "ticks": 2,
+        "rssMiB": 357.5234375
+      },
+      {
+        "version": "before",
+        "kind": "warmup-rejected",
+        "elapsedMs": 97.39940000000024,
+        "cpuMs": 94,
+        "maxLagMs": 95.60110000000077,
+        "ticks": 4,
+        "rssMiB": 357.3984375
+      },
+      {
+        "version": "before",
+        "kind": "warmup-rejected",
+        "elapsedMs": 96.52390000000014,
+        "cpuMs": 93,
+        "maxLagMs": 94.69549999999981,
+        "ticks": 4,
+        "rssMiB": 357.40625
+      },
+      {
+        "version": "after",
+        "kind": "warmup-rejected",
+        "elapsedMs": 0.9947000000001935,
+        "cpuMs": 0,
+        "maxLagMs": 13.193900000000212,
+        "ticks": 2,
+        "rssMiB": 357.40625
+      }
+    ],
+    "note": "Single-builder snapshots and SyncTeX conversion on an existing disposable thesis. Alternating order, five samples each. 2 ms main-loop timer delay includes actual filesystem/CPU scheduling; wall time and lag measured separately. Cache/environment refresh and idle-worker wait outside timing; no viewer timings. Rejected warmup may write its profile but must not start an engine.",
+    "preparation": {
+      "status": "built",
+      "runs": []
+    },
+    "completed": true
+  },
+  "gates": {
+    "rows": [
+      {
+        "case": "cooldown",
+        "scans": 0
+      },
+      {
+        "case": "project-budget",
+        "scans": 0
+      },
+      {
+        "case": "known-disabled",
+        "scans": 0
+      },
+      {
+        "case": "expired-hint-rescans",
+        "scans": 1
+      },
+      {
+        "case": "changed-preamble-recovers",
+        "status": "warmup-ready"
+      },
+      {
+        "case": "cancel-during-snapshot",
+        "enginePreserved": true
+      }
+    ]
+  },
+  "pipe": {
+    "assetMiB": 32,
+    "snapshotMs": 40,
+    "receiveDelayMs": 1,
+    "acceptedWhileSnapshot": true,
+    "obsoleteStage": "after-snapshot",
+    "coalesced": 2
+  },
+  "checks": {
+    "four-inputs-job": {
+      "memoryLimitMiB": 3072,
+      "reserveMiB": 4096,
+      "verifiedLimitFlags": 8704,
+      "exitCode": 0,
+      "elapsedSeconds": 9.2648792,
+      "cpuSeconds": 9.203125,
+      "sampledPeakWorkingSetMiB": 366.26953125,
+      "sampledPeakPrivateMiB": 439.7734375,
+      "logicalProcessors": 32,
+      "peakJobMiB": 444.25,
+      "reason": "completed"
+    },
+    "four-burst-job": {
+      "memoryLimitMiB": 3072,
+      "reserveMiB": 4096,
+      "verifiedLimitFlags": 8704,
+      "exitCode": 0,
+      "elapsedSeconds": 5.4167724,
+      "cpuSeconds": 4.765625,
+      "sampledPeakWorkingSetMiB": 355.99609375,
+      "sampledPeakPrivateMiB": 440.51171875,
+      "logicalProcessors": 32,
+      "peakJobMiB": 445.453125,
+      "reason": "completed"
+    },
+    "four-retry-job": {
+      "memoryLimitMiB": 3072,
+      "reserveMiB": 4096,
+      "verifiedLimitFlags": 8704,
+      "exitCode": 0,
+      "elapsedSeconds": 9.9695054,
+      "cpuSeconds": 2.8125,
+      "sampledPeakWorkingSetMiB": 214.56640625,
+      "sampledPeakPrivateMiB": 212.45703125,
+      "logicalProcessors": 32,
+      "peakJobMiB": 400.6171875,
+      "reason": "completed"
+    },
+    "stale-preview-job": {
+      "memoryLimitMiB": 3072,
+      "reserveMiB": 4096,
+      "verifiedLimitFlags": 8704,
+      "exitCode": 0,
+      "elapsedSeconds": 13.5913133,
+      "cpuSeconds": 13.03125,
+      "sampledPeakWorkingSetMiB": 338.98046875,
+      "sampledPeakPrivateMiB": 411.73828125,
+      "logicalProcessors": 32,
+      "peakJobMiB": 426.5546875,
+      "reason": "completed"
+    },
+    "project-preparation-job": {
+      "memoryLimitMiB": 3072,
+      "reserveMiB": 4096,
+      "verifiedLimitFlags": 8704,
+      "exitCode": 0,
+      "elapsedSeconds": 15.069896499999999,
+      "cpuSeconds": 14.609375,
+      "sampledPeakWorkingSetMiB": 330.75390625,
+      "sampledPeakPrivateMiB": 401.6328125,
+      "logicalProcessors": 32,
+      "peakJobMiB": 404.390625,
+      "reason": "completed"
+    },
+    "io-worker-job": {
+      "memoryLimitMiB": 3072,
+      "reserveMiB": 4096,
+      "verifiedLimitFlags": 8704,
+      "exitCode": 0,
+      "elapsedSeconds": 2.4120713,
+      "cpuSeconds": 0.15625,
+      "sampledPeakWorkingSetMiB": 90.55078125,
+      "sampledPeakPrivateMiB": 75.3203125,
+      "logicalProcessors": 32,
+      "peakJobMiB": 75.34375,
+      "reason": "completed"
+    },
+    "warmup-preflight-job": {
+      "memoryLimitMiB": 3072,
+      "reserveMiB": 4096,
+      "verifiedLimitFlags": 8704,
+      "exitCode": 0,
+      "elapsedSeconds": 3.7968048999999997,
+      "cpuSeconds": 3.640625,
+      "sampledPeakWorkingSetMiB": 259.43359375,
+      "sampledPeakPrivateMiB": 327.0625,
+      "logicalProcessors": 32,
+      "peakJobMiB": 401.16796875,
+      "reason": "completed"
+    },
+    "io-pipe-job": {
+      "memoryLimitMiB": 3072,
+      "reserveMiB": 4096,
+      "verifiedLimitFlags": 8704,
+      "exitCode": 0,
+      "elapsedSeconds": 2.1663768,
+      "cpuSeconds": 1.890625,
+      "sampledPeakWorkingSetMiB": 199.99609375,
+      "sampledPeakPrivateMiB": 170.1328125,
+      "logicalProcessors": 32,
+      "peakJobMiB": 464.2734375,
+      "reason": "completed"
+    },
+    "test-build": {
+      "memoryLimitMiB": 4096,
+      "reserveMiB": 4096,
+      "verifiedLimitFlags": 8704,
+      "exitCode": 0,
+      "elapsedSeconds": 70.45373,
+      "cpuSeconds": 69.125,
+      "sampledPeakWorkingSetMiB": 520.9765625,
+      "sampledPeakPrivateMiB": 608.98046875,
+      "logicalProcessors": 32,
+      "peakJobMiB": 609.57421875,
+      "reason": "completed"
+    },
+    "test-service": {
+      "memoryLimitMiB": 4096,
+      "reserveMiB": 4096,
+      "verifiedLimitFlags": 8704,
+      "exitCode": 0,
+      "elapsedSeconds": 6.518869,
+      "cpuSeconds": 4.9375,
+      "sampledPeakWorkingSetMiB": 324.19921875,
+      "sampledPeakPrivateMiB": 389.34375,
+      "logicalProcessors": 32,
+      "peakJobMiB": 400.58984375,
+      "reason": "completed"
+    },
+    "test-watch": {
+      "memoryLimitMiB": 4096,
+      "reserveMiB": 4096,
+      "verifiedLimitFlags": 8704,
+      "exitCode": 0,
+      "elapsedSeconds": 8.0990691,
+      "cpuSeconds": 4.90625,
+      "sampledPeakWorkingSetMiB": 330.578125,
+      "sampledPeakPrivateMiB": 409.10546875,
+      "logicalProcessors": 32,
+      "peakJobMiB": 413.7578125,
+      "reason": "completed"
+    },
+    "io-responsive-job": {
+      "memoryLimitMiB": 3072,
+      "reserveMiB": 4096,
+      "verifiedLimitFlags": 8704,
+      "exitCode": 0,
+      "elapsedSeconds": 8.9564757,
+      "cpuSeconds": 6.6875,
+      "sampledPeakWorkingSetMiB": 509.33984375,
+      "sampledPeakPrivateMiB": 537.9375,
+      "logicalProcessors": 32,
+      "peakJobMiB": 564.91796875,
+      "reason": "completed"
+    }
+  },
+  "notes": [
+    "Snapshot manifests/keys and mapped gzip bytes match the sync reference; no mtime-only content cache.",
+    "Main-loop delay uses a 2 ms timer and includes Windows scheduling granularity. This is not a service SLA or TeX/reader acceleration measurement.",
+    "Cold thread startup and warmed work are separate. Whole-job RSS/commit covers both versions and verification, not isolated per-version memory.",
+    "Input bytes transfer only when needed; validation returns hashes. Hashing and mapping work still consume CPU; staging and final publication retain synchronous portions.",
+    "Cheap configuration hints expire in 30 seconds; new foreground configuration invalidates them. Real preparation always validates content.",
+    "No full three-mode benchmark rerun."
+  ]
+}
