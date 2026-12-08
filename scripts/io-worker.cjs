@@ -1,4 +1,4 @@
-const {parentPort}=require('node:worker_threads');
+const {parentPort,isMarkedAsUntransferable}=require('node:worker_threads');
 const {SmartBuild}=require('./smart-build.cjs');
 const {ContentReads}=require('./content-reads.cjs');
 const {mapSyncTeX}=require('./synctex-map.cjs');
@@ -34,9 +34,17 @@ parentPort.on('message',({id,op,args,cancelBuffer})=>{
    if(args.settleDependencies)result.settled=host.contextualize({...result},reads,args.settleDependencies);
    if(result.settled)delete result.settled.files;
    reads.stats.contentBytes=0;
+   reads.stats.copiedTransferBytes=0;
    if(result.files){
-    // Exact-sized transfer buffers avoid cloning a pooled Buffer's whole slab.
-    for(const [name,bytes] of Object.entries(result.files)){check();reads.stats.contentBytes+=bytes.length;const data=Uint8Array.from(bytes);result.files[name]=data;transfer.push(data.buffer);}
+    // readBytes uses independent ArrayBuffers. Transfer only an exact, unique,
+    // transferable allocation; pooled or partial views retain the copy fallback.
+    const seen=new Set();
+    for(const [name,bytes] of Object.entries(result.files)){
+     check();reads.stats.contentBytes+=bytes.length;
+     const owned=bytes.buffer instanceof ArrayBuffer&&bytes.byteOffset===0&&bytes.byteLength===bytes.buffer.byteLength&&!seen.has(bytes.buffer)&&typeof isMarkedAsUntransferable==='function'&&!isMarkedAsUntransferable(bytes.buffer);
+     const data=owned?bytes:Uint8Array.from(bytes);if(!owned)reads.stats.copiedTransferBytes+=bytes.length;
+     seen.add(data.buffer);result.files[name]=data;transfer.push(data.buffer);
+    }
    }else delete result.files;
    result.io=reads.stats;
   }else if(op==='synctex'){

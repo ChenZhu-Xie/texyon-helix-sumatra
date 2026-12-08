@@ -1,0 +1,2218 @@
+{
+  "date": "2026-12-09",
+  "baseline": "0694991",
+  "officialEngineUnmodified": true,
+  "helixDefault": "latexmk",
+  "source": [
+    {
+      "name": "scripts/smart-build.cjs",
+      "sha256": "9f183107b889015479d48670e9fdbb99c4a01455c2044042de3370fda4d147b9"
+    },
+    {
+      "name": "scripts/io-worker.cjs",
+      "sha256": "74c62a13e5da9250a9b7d6359942f5c71b2b8186db524f3ed198f79b5be835e7"
+    },
+    {
+      "name": "scripts/file-digests.cjs",
+      "sha256": "e9994a867af95a4a08a7ee2d35f28753fb608413b211e7c5a56ad9ebe08172d8"
+    }
+  ],
+  "bounds": {
+    "ioTasksPerBuilder": 1,
+    "fileOperationsPerBuilder": 1,
+    "hashChunkKiB": 256,
+    "workerOldGenerationMiB": 128,
+    "workerIdleMs": 2000,
+    "probeJobMiB": 3072,
+    "reserveMiB": 4096
+  },
+  "summary": [
+    {
+      "name": "snapshot-assets",
+      "version": "before",
+      "count": 5,
+      "firstMs": 102.99539999999999,
+      "meanMs": 58.00562,
+      "meanCpuMs": 65.8,
+      "maxTimerDelayMs": 14.743299999999977,
+      "peakJobMiB": 362.25,
+      "sampledPeakRSSMiB": 312.65625
+    },
+    {
+      "name": "snapshot-assets",
+      "version": "after",
+      "count": 5,
+      "firstMs": 83.06310000000002,
+      "meanMs": 47.72935999999998,
+      "meanCpuMs": 49.8,
+      "maxTimerDelayMs": 14.440699999999993,
+      "peakJobMiB": 235.87890625,
+      "sampledPeakRSSMiB": 185.9140625
+    },
+    {
+      "name": "stage-assets",
+      "version": "before",
+      "count": 5,
+      "firstMs": 65.05789999999999,
+      "meanMs": 58.61073999999998,
+      "meanCpuMs": 34.8,
+      "maxTimerDelayMs": 62.335199999999986,
+      "peakJobMiB": 170.31640625,
+      "sampledPeakRSSMiB": 185.359375
+    },
+    {
+      "name": "stage-assets",
+      "version": "after",
+      "count": 5,
+      "firstMs": 31.577399999999983,
+      "meanMs": 24.401999999999987,
+      "meanCpuMs": 25.4,
+      "maxTimerDelayMs": 14.166999999999973,
+      "peakJobMiB": 140.125,
+      "sampledPeakRSSMiB": 123.35546875
+    },
+    {
+      "name": "thesis-reused",
+      "version": "before",
+      "count": 5,
+      "firstMs": 113.9556,
+      "meanMs": 109.99528000000001,
+      "meanCpuMs": 109.6,
+      "maxTimerDelayMs": 52.1248999999998,
+      "peakJobMiB": 222.25,
+      "sampledPeakRSSMiB": 229.953125
+    },
+    {
+      "name": "thesis-reused",
+      "version": "after",
+      "count": 5,
+      "firstMs": 115.78559999999999,
+      "meanMs": 108.09116000000003,
+      "meanCpuMs": 109.6,
+      "maxTimerDelayMs": 50.82310000000007,
+      "peakJobMiB": 105.1328125,
+      "sampledPeakRSSMiB": 76.98828125
+    },
+    {
+      "name": "thesis-written",
+      "version": "before",
+      "count": 5,
+      "firstMs": 117.41500000000002,
+      "meanMs": 113.14081999999999,
+      "meanCpuMs": 103.2,
+      "maxTimerDelayMs": 52.324100000000044,
+      "peakJobMiB": 211.88671875,
+      "sampledPeakRSSMiB": 195.95703125
+    },
+    {
+      "name": "thesis-written",
+      "version": "after",
+      "count": 5,
+      "firstMs": 117.4991,
+      "meanMs": 115.30907999999991,
+      "meanCpuMs": 109.2,
+      "maxTimerDelayMs": 48.516200000000026,
+      "peakJobMiB": 104.50390625,
+      "sampledPeakRSSMiB": 80.87890625
+    },
+    {
+      "name": "large-reused",
+      "version": "before",
+      "count": 5,
+      "firstMs": 172.8073,
+      "meanMs": 174.30194000000003,
+      "meanCpuMs": 197,
+      "maxTimerDelayMs": 98.55829999999992,
+      "peakJobMiB": 240.5,
+      "sampledPeakRSSMiB": 254.1875
+    },
+    {
+      "name": "large-reused",
+      "version": "after",
+      "count": 5,
+      "firstMs": 169.29440000000005,
+      "meanMs": 163.19138000000004,
+      "meanCpuMs": 168.6,
+      "maxTimerDelayMs": 87.36979999999994,
+      "peakJobMiB": 83.61328125,
+      "sampledPeakRSSMiB": 65.4375
+    },
+    {
+      "name": "large-written",
+      "version": "before",
+      "count": 5,
+      "firstMs": 188.4081,
+      "meanMs": 185.62830000000005,
+      "meanCpuMs": 196.8,
+      "maxTimerDelayMs": 115.41809999999998,
+      "peakJobMiB": 239.40234375,
+      "sampledPeakRSSMiB": 254.06640625
+    },
+    {
+      "name": "large-written",
+      "version": "after",
+      "count": 5,
+      "firstMs": 204.46619999999996,
+      "meanMs": 197.68424000000005,
+      "meanCpuMs": 194,
+      "maxTimerDelayMs": 94.15210000000002,
+      "peakJobMiB": 83.0078125,
+      "sampledPeakRSSMiB": 66.421875
+    },
+    {
+      "name": "cache-thesis",
+      "version": "before",
+      "count": 5,
+      "firstMs": 154.8171000000001,
+      "meanMs": 162.14311999999995,
+      "meanCpuMs": 181.4,
+      "maxTimerDelayMs": 54.42820000000006,
+      "peakJobMiB": 229.33984375,
+      "sampledPeakRSSMiB": 204.7734375
+    },
+    {
+      "name": "cache-thesis",
+      "version": "after",
+      "count": 5,
+      "firstMs": 195.7063,
+      "meanMs": 179.53021999999996,
+      "meanCpuMs": 184.8,
+      "maxTimerDelayMs": 51.85100000000011,
+      "peakJobMiB": 105.11328125,
+      "sampledPeakRSSMiB": 81.41015625
+    }
+  ],
+  "probes": {
+    "snapshot-assets-before": {
+      "action": "snapshot",
+      "module": ".runtime/publish-before/smart-build.cjs",
+      "environmentKey": "28f6d64681ff617926ab9b0a41b1b9af0525332c2ec30be000a67bf21f7968c2",
+      "reference": {
+        "key": "78a234b365fed53425ea4749b85e2adf508b3440e15b48f6208101fa0c584c37",
+        "manifest": {
+          "asset.dat": "dbfaca2662cb70b69dfefd5ac95d1f54a73663092d46cefdc9609dc695a12c98",
+          "main.tex": "4b19718d588b455b73ef61a177f2d7f2d0d81cc10343f31a61aaf65d0ba181ef"
+        }
+      },
+      "rows": [
+        {
+          "label": "first",
+          "wallMs": 102.99539999999999,
+          "cpuMs": 94,
+          "maxDelayMs": 13.928299999999993,
+          "io": {
+            "reads": 2,
+            "bytes": 67108926,
+            "hashes": 2,
+            "maxReadBufferBytes": 67108864,
+            "streamedFiles": 0,
+            "contentBytes": 67108926
+          }
+        },
+        {
+          "label": "warm",
+          "wallMs": 59.57589999999999,
+          "cpuMs": 47,
+          "maxDelayMs": 14.743299999999977,
+          "io": {
+            "reads": 2,
+            "bytes": 67108926,
+            "hashes": 2,
+            "maxReadBufferBytes": 67108864,
+            "streamedFiles": 0,
+            "contentBytes": 67108926
+          }
+        },
+        {
+          "label": "warm",
+          "wallMs": 56.45580000000001,
+          "cpuMs": 47,
+          "maxDelayMs": 14.444700000000012,
+          "io": {
+            "reads": 2,
+            "bytes": 67108926,
+            "hashes": 2,
+            "maxReadBufferBytes": 67108864,
+            "streamedFiles": 0,
+            "contentBytes": 67108926
+          }
+        },
+        {
+          "label": "warm",
+          "wallMs": 57.11059999999998,
+          "cpuMs": 47,
+          "maxDelayMs": 14.025599999999997,
+          "io": {
+            "reads": 2,
+            "bytes": 67108926,
+            "hashes": 2,
+            "maxReadBufferBytes": 67108864,
+            "streamedFiles": 0,
+            "contentBytes": 67108926
+          }
+        },
+        {
+          "label": "warm",
+          "wallMs": 55.02500000000009,
+          "cpuMs": 125,
+          "maxDelayMs": 13.812999999999988,
+          "io": {
+            "reads": 2,
+            "bytes": 67108926,
+            "hashes": 2,
+            "maxReadBufferBytes": 67108864,
+            "streamedFiles": 0,
+            "contentBytes": 67108926
+          }
+        },
+        {
+          "label": "warm",
+          "wallMs": 61.86079999999993,
+          "cpuMs": 63,
+          "maxDelayMs": 14.239300000000071,
+          "io": {
+            "reads": 2,
+            "bytes": 67108926,
+            "hashes": 2,
+            "maxReadBufferBytes": 67108864,
+            "streamedFiles": 0,
+            "contentBytes": 67108926
+          }
+        }
+      ],
+      "completed": true,
+      "resource": {
+        "memoryLimitMiB": 3072,
+        "reserveMiB": 4096,
+        "verifiedLimitFlags": 8704,
+        "exitCode": 0,
+        "elapsedSeconds": 0.9772423,
+        "cpuSeconds": 0.703125,
+        "sampledPeakWorkingSetMiB": 312.65625,
+        "sampledPeakPrivateMiB": 296.828125,
+        "logicalProcessors": 32,
+        "peakJobMiB": 362.25,
+        "reason": "completed"
+      }
+    },
+    "snapshot-assets-after": {
+      "action": "snapshot",
+      "module": "scripts/smart-build.cjs",
+      "environmentKey": "28f6d64681ff617926ab9b0a41b1b9af0525332c2ec30be000a67bf21f7968c2",
+      "reference": {
+        "key": "78a234b365fed53425ea4749b85e2adf508b3440e15b48f6208101fa0c584c37",
+        "manifest": {
+          "asset.dat": "dbfaca2662cb70b69dfefd5ac95d1f54a73663092d46cefdc9609dc695a12c98",
+          "main.tex": "4b19718d588b455b73ef61a177f2d7f2d0d81cc10343f31a61aaf65d0ba181ef"
+        }
+      },
+      "rows": [
+        {
+          "label": "first",
+          "wallMs": 83.06310000000002,
+          "cpuMs": 94,
+          "maxDelayMs": 13.5532,
+          "io": {
+            "reads": 2,
+            "bytes": 67108926,
+            "hashes": 2,
+            "maxReadBufferBytes": 67108864,
+            "streamedFiles": 0,
+            "contentBytes": 67108926,
+            "copiedTransferBytes": 0
+          }
+        },
+        {
+          "label": "warm",
+          "wallMs": 54.3185,
+          "cpuMs": 63,
+          "maxDelayMs": 13.575999999999993,
+          "io": {
+            "reads": 2,
+            "bytes": 67108926,
+            "hashes": 2,
+            "maxReadBufferBytes": 67108864,
+            "streamedFiles": 0,
+            "contentBytes": 67108926,
+            "copiedTransferBytes": 0
+          }
+        },
+        {
+          "label": "warm",
+          "wallMs": 46.19169999999997,
+          "cpuMs": 47,
+          "maxDelayMs": 14.220000000000027,
+          "io": {
+            "reads": 2,
+            "bytes": 67108926,
+            "hashes": 2,
+            "maxReadBufferBytes": 67108864,
+            "streamedFiles": 0,
+            "contentBytes": 67108926,
+            "copiedTransferBytes": 0
+          }
+        },
+        {
+          "label": "warm",
+          "wallMs": 44.57719999999995,
+          "cpuMs": 46,
+          "maxDelayMs": 14.440699999999993,
+          "io": {
+            "reads": 2,
+            "bytes": 67108926,
+            "hashes": 2,
+            "maxReadBufferBytes": 67108864,
+            "streamedFiles": 0,
+            "contentBytes": 67108926,
+            "copiedTransferBytes": 0
+          }
+        },
+        {
+          "label": "warm",
+          "wallMs": 45.61680000000001,
+          "cpuMs": 47,
+          "maxDelayMs": 13.826900000000023,
+          "io": {
+            "reads": 2,
+            "bytes": 67108926,
+            "hashes": 2,
+            "maxReadBufferBytes": 67108864,
+            "streamedFiles": 0,
+            "contentBytes": 67108926,
+            "copiedTransferBytes": 0
+          }
+        },
+        {
+          "label": "warm",
+          "wallMs": 47.94259999999997,
+          "cpuMs": 46,
+          "maxDelayMs": 13.596900000000005,
+          "io": {
+            "reads": 2,
+            "bytes": 67108926,
+            "hashes": 2,
+            "maxReadBufferBytes": 67108864,
+            "streamedFiles": 0,
+            "contentBytes": 67108926,
+            "copiedTransferBytes": 0
+          }
+        }
+      ],
+      "completed": true,
+      "resource": {
+        "memoryLimitMiB": 3072,
+        "reserveMiB": 4096,
+        "verifiedLimitFlags": 8704,
+        "exitCode": 0,
+        "elapsedSeconds": 0.9080593,
+        "cpuSeconds": 0.5625,
+        "sampledPeakWorkingSetMiB": 185.9140625,
+        "sampledPeakPrivateMiB": 170.45703125,
+        "logicalProcessors": 32,
+        "peakJobMiB": 235.87890625,
+        "reason": "completed"
+      }
+    },
+    "stage-assets-before": {
+      "action": "preview-stage",
+      "module": ".runtime/publish-before/smart-build.cjs",
+      "environmentKey": "28f6d64681ff617926ab9b0a41b1b9af0525332c2ec30be000a67bf21f7968c2",
+      "reference": {
+        "key": "78a234b365fed53425ea4749b85e2adf508b3440e15b48f6208101fa0c584c37",
+        "manifest": {
+          "asset.dat": "dbfaca2662cb70b69dfefd5ac95d1f54a73663092d46cefdc9609dc695a12c98",
+          "main.tex": "4b19718d588b455b73ef61a177f2d7f2d0d81cc10343f31a61aaf65d0ba181ef"
+        }
+      },
+      "rows": [
+        {
+          "label": "first",
+          "wallMs": 65.05789999999999,
+          "cpuMs": 15,
+          "maxDelayMs": 78.3003
+        },
+        {
+          "label": "warm",
+          "wallMs": 56.20010000000002,
+          "cpuMs": 16,
+          "maxDelayMs": 54.45609999999999
+        },
+        {
+          "label": "warm",
+          "wallMs": 64.12859999999995,
+          "cpuMs": 47,
+          "maxDelayMs": 62.335199999999986
+        },
+        {
+          "label": "warm",
+          "wallMs": 58.344799999999964,
+          "cpuMs": 47,
+          "maxDelayMs": 56.51249999999993
+        },
+        {
+          "label": "warm",
+          "wallMs": 60.45089999999993,
+          "cpuMs": 48,
+          "maxDelayMs": 58.67189999999994
+        },
+        {
+          "label": "warm",
+          "wallMs": 53.92930000000001,
+          "cpuMs": 16,
+          "maxDelayMs": 52.10390000000007
+        }
+      ],
+      "completed": true,
+      "resource": {
+        "memoryLimitMiB": 3072,
+        "reserveMiB": 4096,
+        "verifiedLimitFlags": 8704,
+        "exitCode": 0,
+        "elapsedSeconds": 1.0662551,
+        "cpuSeconds": 0.65625,
+        "sampledPeakWorkingSetMiB": 185.359375,
+        "sampledPeakPrivateMiB": 168.9609375,
+        "logicalProcessors": 32,
+        "peakJobMiB": 170.31640625,
+        "reason": "completed"
+      }
+    },
+    "stage-assets-after": {
+      "action": "preview-stage",
+      "module": "scripts/smart-build.cjs",
+      "environmentKey": "28f6d64681ff617926ab9b0a41b1b9af0525332c2ec30be000a67bf21f7968c2",
+      "reference": {
+        "key": "78a234b365fed53425ea4749b85e2adf508b3440e15b48f6208101fa0c584c37",
+        "manifest": {
+          "asset.dat": "dbfaca2662cb70b69dfefd5ac95d1f54a73663092d46cefdc9609dc695a12c98",
+          "main.tex": "4b19718d588b455b73ef61a177f2d7f2d0d81cc10343f31a61aaf65d0ba181ef"
+        }
+      },
+      "rows": [
+        {
+          "label": "first",
+          "wallMs": 31.577399999999983,
+          "cpuMs": 32,
+          "maxDelayMs": 13.570099999999996
+        },
+        {
+          "label": "warm",
+          "wallMs": 22.957499999999982,
+          "cpuMs": 16,
+          "maxDelayMs": 13.440200000000033
+        },
+        {
+          "label": "warm",
+          "wallMs": 24.133199999999988,
+          "cpuMs": 32,
+          "maxDelayMs": 13.277600000000007
+        },
+        {
+          "label": "warm",
+          "wallMs": 24.400500000000022,
+          "cpuMs": 32,
+          "maxDelayMs": 14.166999999999973
+        },
+        {
+          "label": "warm",
+          "wallMs": 26.08699999999999,
+          "cpuMs": 16,
+          "maxDelayMs": 13.46169999999995
+        },
+        {
+          "label": "warm",
+          "wallMs": 24.431799999999953,
+          "cpuMs": 31,
+          "maxDelayMs": 13.343700000000013
+        }
+      ],
+      "completed": true,
+      "resource": {
+        "memoryLimitMiB": 3072,
+        "reserveMiB": 4096,
+        "verifiedLimitFlags": 8704,
+        "exitCode": 0,
+        "elapsedSeconds": 0.8008077,
+        "cpuSeconds": 0.5625,
+        "sampledPeakWorkingSetMiB": 123.35546875,
+        "sampledPeakPrivateMiB": 137.625,
+        "logicalProcessors": 32,
+        "peakJobMiB": 140.125,
+        "reason": "completed"
+      }
+    },
+    "thesis-reused-before": {
+      "action": "publication-reused",
+      "module": ".runtime/publish-before/smart-build.cjs",
+      "environmentKey": "28f6d64681ff617926ab9b0a41b1b9af0525332c2ec30be000a67bf21f7968c2",
+      "reference": {
+        "key": "1eace3bc0856be2145ea8e4c667c4d6f36a462a8cf31d2515bc8d1a765459607",
+        "pdfHash": "9f7ca8a73bbd7f031251964ad16dc0968115ac50dfb58f5190298c812e41dc50",
+        "syncHash": "7fa567bfbaf4e169f4bd2cff290738c6abfdc895fe1072365f9bd1ec64476742",
+        "pdfBytes": 28718420
+      },
+      "rows": [
+        {
+          "label": "first",
+          "wallMs": 113.9556,
+          "cpuMs": 124,
+          "maxDelayMs": 50.14530000000002,
+          "publication": {
+            "mapping": "reused",
+            "pdf": "reused",
+            "synctex": "reused",
+            "mtimeRefreshed": false
+          }
+        },
+        {
+          "label": "warm",
+          "wallMs": 110.41900000000004,
+          "cpuMs": 110,
+          "maxDelayMs": 46.766599999999926,
+          "publication": {
+            "mapping": "reused",
+            "pdf": "reused",
+            "synctex": "reused",
+            "mtimeRefreshed": false
+          }
+        },
+        {
+          "label": "warm",
+          "wallMs": 106.67729999999995,
+          "cpuMs": 109,
+          "maxDelayMs": 42.606899999999996,
+          "publication": {
+            "mapping": "reused",
+            "pdf": "reused",
+            "synctex": "reused",
+            "mtimeRefreshed": false
+          }
+        },
+        {
+          "label": "warm",
+          "wallMs": 109.18259999999998,
+          "cpuMs": 110,
+          "maxDelayMs": 44.58179999999993,
+          "publication": {
+            "mapping": "reused",
+            "pdf": "reused",
+            "synctex": "reused",
+            "mtimeRefreshed": false
+          }
+        },
+        {
+          "label": "warm",
+          "wallMs": 115.96939999999995,
+          "cpuMs": 109,
+          "maxDelayMs": 52.1248999999998,
+          "publication": {
+            "mapping": "reused",
+            "pdf": "reused",
+            "synctex": "reused",
+            "mtimeRefreshed": false
+          }
+        },
+        {
+          "label": "warm",
+          "wallMs": 107.72810000000004,
+          "cpuMs": 110,
+          "maxDelayMs": 43.93830000000003,
+          "publication": {
+            "mapping": "reused",
+            "pdf": "reused",
+            "synctex": "reused",
+            "mtimeRefreshed": false
+          }
+        }
+      ],
+      "completed": true,
+      "resource": {
+        "memoryLimitMiB": 3072,
+        "reserveMiB": 4096,
+        "verifiedLimitFlags": 8704,
+        "exitCode": 0,
+        "elapsedSeconds": 1.4004397,
+        "cpuSeconds": 1.15625,
+        "sampledPeakWorkingSetMiB": 229.953125,
+        "sampledPeakPrivateMiB": 220.0234375,
+        "logicalProcessors": 32,
+        "peakJobMiB": 222.25,
+        "reason": "completed"
+      }
+    },
+    "thesis-reused-after": {
+      "action": "publication-reused",
+      "module": "scripts/smart-build.cjs",
+      "environmentKey": "28f6d64681ff617926ab9b0a41b1b9af0525332c2ec30be000a67bf21f7968c2",
+      "reference": {
+        "key": "1eace3bc0856be2145ea8e4c667c4d6f36a462a8cf31d2515bc8d1a765459607",
+        "pdfHash": "9f7ca8a73bbd7f031251964ad16dc0968115ac50dfb58f5190298c812e41dc50",
+        "syncHash": "7fa567bfbaf4e169f4bd2cff290738c6abfdc895fe1072365f9bd1ec64476742",
+        "pdfBytes": 28718420
+      },
+      "rows": [
+        {
+          "label": "first",
+          "wallMs": 115.78559999999999,
+          "cpuMs": 110,
+          "maxDelayMs": 52.44760000000002,
+          "publication": {
+            "mapping": "reused",
+            "pdf": "reused",
+            "synctex": "reused",
+            "mtimeRefreshed": false
+          },
+          "io": {
+            "asynchronous": {
+              "files": 3,
+              "bytes": 33375859,
+              "chunkBytes": 262144
+            },
+            "final": {
+              "reads": 5,
+              "bytes": 64397102,
+              "hashes": 5,
+              "maxReadBufferBytes": 262144,
+              "streamedFiles": 5
+            }
+          }
+        },
+        {
+          "label": "warm",
+          "wallMs": 105.76429999999999,
+          "cpuMs": 109,
+          "maxDelayMs": 42.64319999999998,
+          "publication": {
+            "mapping": "reused",
+            "pdf": "reused",
+            "synctex": "reused",
+            "mtimeRefreshed": false
+          },
+          "io": {
+            "asynchronous": {
+              "files": 3,
+              "bytes": 33375859,
+              "chunkBytes": 262144
+            },
+            "final": {
+              "reads": 5,
+              "bytes": 64397102,
+              "hashes": 5,
+              "maxReadBufferBytes": 262144,
+              "streamedFiles": 5
+            }
+          }
+        },
+        {
+          "label": "warm",
+          "wallMs": 103.58079999999995,
+          "cpuMs": 110,
+          "maxDelayMs": 41.27049999999997,
+          "publication": {
+            "mapping": "reused",
+            "pdf": "reused",
+            "synctex": "reused",
+            "mtimeRefreshed": false
+          },
+          "io": {
+            "asynchronous": {
+              "files": 3,
+              "bytes": 33375859,
+              "chunkBytes": 262144
+            },
+            "final": {
+              "reads": 5,
+              "bytes": 64397102,
+              "hashes": 5,
+              "maxReadBufferBytes": 262144,
+              "streamedFiles": 5
+            }
+          }
+        },
+        {
+          "label": "warm",
+          "wallMs": 108.5018,
+          "cpuMs": 110,
+          "maxDelayMs": 45.1164,
+          "publication": {
+            "mapping": "reused",
+            "pdf": "reused",
+            "synctex": "reused",
+            "mtimeRefreshed": false
+          },
+          "io": {
+            "asynchronous": {
+              "files": 3,
+              "bytes": 33375859,
+              "chunkBytes": 262144
+            },
+            "final": {
+              "reads": 5,
+              "bytes": 64397102,
+              "hashes": 5,
+              "maxReadBufferBytes": 262144,
+              "streamedFiles": 5
+            }
+          }
+        },
+        {
+          "label": "warm",
+          "wallMs": 115.47870000000012,
+          "cpuMs": 110,
+          "maxDelayMs": 50.82310000000007,
+          "publication": {
+            "mapping": "reused",
+            "pdf": "reused",
+            "synctex": "reused",
+            "mtimeRefreshed": false
+          },
+          "io": {
+            "asynchronous": {
+              "files": 3,
+              "bytes": 33375859,
+              "chunkBytes": 262144
+            },
+            "final": {
+              "reads": 5,
+              "bytes": 64397102,
+              "hashes": 5,
+              "maxReadBufferBytes": 262144,
+              "streamedFiles": 5
+            }
+          }
+        },
+        {
+          "label": "warm",
+          "wallMs": 107.13020000000006,
+          "cpuMs": 109,
+          "maxDelayMs": 43.468799999999874,
+          "publication": {
+            "mapping": "reused",
+            "pdf": "reused",
+            "synctex": "reused",
+            "mtimeRefreshed": false
+          },
+          "io": {
+            "asynchronous": {
+              "files": 3,
+              "bytes": 33375859,
+              "chunkBytes": 262144
+            },
+            "final": {
+              "reads": 5,
+              "bytes": 64397102,
+              "hashes": 5,
+              "maxReadBufferBytes": 262144,
+              "streamedFiles": 5
+            }
+          }
+        }
+      ],
+      "completed": true,
+      "resource": {
+        "memoryLimitMiB": 3072,
+        "reserveMiB": 4096,
+        "verifiedLimitFlags": 8704,
+        "exitCode": 0,
+        "elapsedSeconds": 1.4136237,
+        "cpuSeconds": 1.078125,
+        "sampledPeakWorkingSetMiB": 76.98828125,
+        "sampledPeakPrivateMiB": 98.8203125,
+        "logicalProcessors": 32,
+        "peakJobMiB": 105.1328125,
+        "reason": "completed"
+      }
+    },
+    "thesis-written-before": {
+      "action": "publication-written",
+      "module": ".runtime/publish-before/smart-build.cjs",
+      "environmentKey": "28f6d64681ff617926ab9b0a41b1b9af0525332c2ec30be000a67bf21f7968c2",
+      "reference": {
+        "key": "1eace3bc0856be2145ea8e4c667c4d6f36a462a8cf31d2515bc8d1a765459607",
+        "pdfHash": "9f7ca8a73bbd7f031251964ad16dc0968115ac50dfb58f5190298c812e41dc50",
+        "syncHash": "7fa567bfbaf4e169f4bd2cff290738c6abfdc895fe1072365f9bd1ec64476742",
+        "pdfBytes": 28718420
+      },
+      "rows": [
+        {
+          "label": "first",
+          "wallMs": 117.41500000000002,
+          "cpuMs": 108,
+          "maxDelayMs": 54.26909999999998,
+          "publication": {
+            "mapping": "reused",
+            "pdf": "written",
+            "synctex": "reused",
+            "mtimeRefreshed": false
+          }
+        },
+        {
+          "label": "warm",
+          "wallMs": 109.12610000000001,
+          "cpuMs": 94,
+          "maxDelayMs": 45.247799999999984,
+          "publication": {
+            "mapping": "reused",
+            "pdf": "written",
+            "synctex": "reused",
+            "mtimeRefreshed": false
+          }
+        },
+        {
+          "label": "warm",
+          "wallMs": 113.16750000000002,
+          "cpuMs": 93,
+          "maxDelayMs": 49.492599999999925,
+          "publication": {
+            "mapping": "reused",
+            "pdf": "written",
+            "synctex": "reused",
+            "mtimeRefreshed": false
+          }
+        },
+        {
+          "label": "warm",
+          "wallMs": 112.86119999999994,
+          "cpuMs": 110,
+          "maxDelayMs": 48.807199999999966,
+          "publication": {
+            "mapping": "reused",
+            "pdf": "written",
+            "synctex": "reused",
+            "mtimeRefreshed": false
+          }
+        },
+        {
+          "label": "warm",
+          "wallMs": 116.42570000000012,
+          "cpuMs": 109,
+          "maxDelayMs": 52.324100000000044,
+          "publication": {
+            "mapping": "reused",
+            "pdf": "written",
+            "synctex": "reused",
+            "mtimeRefreshed": false
+          }
+        },
+        {
+          "label": "warm",
+          "wallMs": 114.1235999999999,
+          "cpuMs": 110,
+          "maxDelayMs": 50.87560000000008,
+          "publication": {
+            "mapping": "reused",
+            "pdf": "written",
+            "synctex": "reused",
+            "mtimeRefreshed": false
+          }
+        }
+      ],
+      "completed": true,
+      "resource": {
+        "memoryLimitMiB": 3072,
+        "reserveMiB": 4096,
+        "verifiedLimitFlags": 8704,
+        "exitCode": 0,
+        "elapsedSeconds": 1.3923961,
+        "cpuSeconds": 1.0625,
+        "sampledPeakWorkingSetMiB": 195.95703125,
+        "sampledPeakPrivateMiB": 180.6796875,
+        "logicalProcessors": 32,
+        "peakJobMiB": 211.88671875,
+        "reason": "completed"
+      }
+    },
+    "thesis-written-after": {
+      "action": "publication-written",
+      "module": "scripts/smart-build.cjs",
+      "environmentKey": "28f6d64681ff617926ab9b0a41b1b9af0525332c2ec30be000a67bf21f7968c2",
+      "reference": {
+        "key": "1eace3bc0856be2145ea8e4c667c4d6f36a462a8cf31d2515bc8d1a765459607",
+        "pdfHash": "9f7ca8a73bbd7f031251964ad16dc0968115ac50dfb58f5190298c812e41dc50",
+        "syncHash": "7fa567bfbaf4e169f4bd2cff290738c6abfdc895fe1072365f9bd1ec64476742",
+        "pdfBytes": 28718420
+      },
+      "rows": [
+        {
+          "label": "first",
+          "wallMs": 117.4991,
+          "cpuMs": 125,
+          "maxDelayMs": 37.2876,
+          "publication": {
+            "mapping": "reused",
+            "pdf": "written",
+            "synctex": "reused",
+            "mtimeRefreshed": true
+          },
+          "io": {
+            "asynchronous": {
+              "files": 3,
+              "bytes": 33375859,
+              "chunkBytes": 262144
+            },
+            "final": {
+              "reads": 5,
+              "bytes": 64397102,
+              "hashes": 5,
+              "maxReadBufferBytes": 262144,
+              "streamedFiles": 5
+            }
+          }
+        },
+        {
+          "label": "warm",
+          "wallMs": 112.61809999999997,
+          "cpuMs": 109,
+          "maxDelayMs": 48.516200000000026,
+          "publication": {
+            "mapping": "reused",
+            "pdf": "written",
+            "synctex": "reused",
+            "mtimeRefreshed": true
+          },
+          "io": {
+            "asynchronous": {
+              "files": 3,
+              "bytes": 33375859,
+              "chunkBytes": 262144
+            },
+            "final": {
+              "reads": 5,
+              "bytes": 64397102,
+              "hashes": 5,
+              "maxReadBufferBytes": 262144,
+              "streamedFiles": 5
+            }
+          }
+        },
+        {
+          "label": "warm",
+          "wallMs": 112.95510000000002,
+          "cpuMs": 94,
+          "maxDelayMs": 48.099199999999996,
+          "publication": {
+            "mapping": "reused",
+            "pdf": "written",
+            "synctex": "reused",
+            "mtimeRefreshed": true
+          },
+          "io": {
+            "asynchronous": {
+              "files": 3,
+              "bytes": 33375859,
+              "chunkBytes": 262144
+            },
+            "final": {
+              "reads": 5,
+              "bytes": 64397102,
+              "hashes": 5,
+              "maxReadBufferBytes": 262144,
+              "streamedFiles": 5
+            }
+          }
+        },
+        {
+          "label": "warm",
+          "wallMs": 116.94269999999995,
+          "cpuMs": 125,
+          "maxDelayMs": 36.618400000000065,
+          "publication": {
+            "mapping": "reused",
+            "pdf": "written",
+            "synctex": "reused",
+            "mtimeRefreshed": true
+          },
+          "io": {
+            "asynchronous": {
+              "files": 3,
+              "bytes": 33375859,
+              "chunkBytes": 262144
+            },
+            "final": {
+              "reads": 5,
+              "bytes": 64397102,
+              "hashes": 5,
+              "maxReadBufferBytes": 262144,
+              "streamedFiles": 5
+            }
+          }
+        },
+        {
+          "label": "warm",
+          "wallMs": 111.67449999999985,
+          "cpuMs": 94,
+          "maxDelayMs": 32.955700000000206,
+          "publication": {
+            "mapping": "reused",
+            "pdf": "written",
+            "synctex": "reused",
+            "mtimeRefreshed": true
+          },
+          "io": {
+            "asynchronous": {
+              "files": 3,
+              "bytes": 33375859,
+              "chunkBytes": 262144
+            },
+            "final": {
+              "reads": 5,
+              "bytes": 64397102,
+              "hashes": 5,
+              "maxReadBufferBytes": 262144,
+              "streamedFiles": 5
+            }
+          }
+        },
+        {
+          "label": "warm",
+          "wallMs": 122.35499999999979,
+          "cpuMs": 124,
+          "maxDelayMs": 43.727800000000116,
+          "publication": {
+            "mapping": "reused",
+            "pdf": "written",
+            "synctex": "reused",
+            "mtimeRefreshed": true
+          },
+          "io": {
+            "asynchronous": {
+              "files": 3,
+              "bytes": 33375859,
+              "chunkBytes": 262144
+            },
+            "final": {
+              "reads": 5,
+              "bytes": 64397102,
+              "hashes": 5,
+              "maxReadBufferBytes": 262144,
+              "streamedFiles": 5
+            }
+          }
+        }
+      ],
+      "completed": true,
+      "resource": {
+        "memoryLimitMiB": 3072,
+        "reserveMiB": 4096,
+        "verifiedLimitFlags": 8704,
+        "exitCode": 0,
+        "elapsedSeconds": 1.4273833999999999,
+        "cpuSeconds": 1.03125,
+        "sampledPeakWorkingSetMiB": 80.87890625,
+        "sampledPeakPrivateMiB": 101.6953125,
+        "logicalProcessors": 32,
+        "peakJobMiB": 104.50390625,
+        "reason": "completed"
+      }
+    },
+    "large-reused-before": {
+      "action": "publication-reused",
+      "module": ".runtime/publish-before/smart-build.cjs",
+      "environmentKey": "28f6d64681ff617926ab9b0a41b1b9af0525332c2ec30be000a67bf21f7968c2",
+      "reference": {
+        "key": "78a234b365fed53425ea4749b85e2adf508b3440e15b48f6208101fa0c584c37",
+        "pdfHash": "106eaa7f7e4e4418af3c205b3bbbfca2116b0787bf8b13d2ab141c83d9ee68ba",
+        "syncHash": "8cf0bdf05674ef6eb273035613c36e6b438db52975f04075fa7b791e1d2fd935",
+        "pdfBytes": 67108864
+      },
+      "rows": [
+        {
+          "label": "first",
+          "wallMs": 172.8073,
+          "cpuMs": 172,
+          "maxDelayMs": 93.14890000000003,
+          "publication": {
+            "mapping": "reused",
+            "pdf": "reused",
+            "synctex": "reused",
+            "mtimeRefreshed": false
+          }
+        },
+        {
+          "label": "warm",
+          "wallMs": 179.19949999999994,
+          "cpuMs": 172,
+          "maxDelayMs": 98.55829999999992,
+          "publication": {
+            "mapping": "reused",
+            "pdf": "reused",
+            "synctex": "reused",
+            "mtimeRefreshed": false
+          }
+        },
+        {
+          "label": "warm",
+          "wallMs": 171.25080000000014,
+          "cpuMs": 187,
+          "maxDelayMs": 92.29879999999991,
+          "publication": {
+            "mapping": "reused",
+            "pdf": "reused",
+            "synctex": "reused",
+            "mtimeRefreshed": false
+          }
+        },
+        {
+          "label": "warm",
+          "wallMs": 176.39470000000006,
+          "cpuMs": 266,
+          "maxDelayMs": 97.06309999999985,
+          "publication": {
+            "mapping": "reused",
+            "pdf": "reused",
+            "synctex": "reused",
+            "mtimeRefreshed": false
+          }
+        },
+        {
+          "label": "warm",
+          "wallMs": 176.74610000000007,
+          "cpuMs": 188,
+          "maxDelayMs": 97.22769999999991,
+          "publication": {
+            "mapping": "reused",
+            "pdf": "reused",
+            "synctex": "reused",
+            "mtimeRefreshed": false
+          }
+        },
+        {
+          "label": "warm",
+          "wallMs": 167.91859999999997,
+          "cpuMs": 172,
+          "maxDelayMs": 88.72809999999981,
+          "publication": {
+            "mapping": "reused",
+            "pdf": "reused",
+            "synctex": "reused",
+            "mtimeRefreshed": false
+          }
+        }
+      ],
+      "completed": true,
+      "resource": {
+        "memoryLimitMiB": 3072,
+        "reserveMiB": 4096,
+        "verifiedLimitFlags": 8704,
+        "exitCode": 0,
+        "elapsedSeconds": 1.9435615,
+        "cpuSeconds": 1.765625,
+        "sampledPeakWorkingSetMiB": 254.1875,
+        "sampledPeakPrivateMiB": 239.97265625,
+        "logicalProcessors": 32,
+        "peakJobMiB": 240.5,
+        "reason": "completed"
+      }
+    },
+    "large-reused-after": {
+      "action": "publication-reused",
+      "module": "scripts/smart-build.cjs",
+      "environmentKey": "28f6d64681ff617926ab9b0a41b1b9af0525332c2ec30be000a67bf21f7968c2",
+      "reference": {
+        "key": "78a234b365fed53425ea4749b85e2adf508b3440e15b48f6208101fa0c584c37",
+        "pdfHash": "106eaa7f7e4e4418af3c205b3bbbfca2116b0787bf8b13d2ab141c83d9ee68ba",
+        "syncHash": "8cf0bdf05674ef6eb273035613c36e6b438db52975f04075fa7b791e1d2fd935",
+        "pdfBytes": 67108864
+      },
+      "rows": [
+        {
+          "label": "first",
+          "wallMs": 169.29440000000005,
+          "cpuMs": 172,
+          "maxDelayMs": 75.03259999999995,
+          "publication": {
+            "mapping": "reused",
+            "pdf": "reused",
+            "synctex": "reused",
+            "mtimeRefreshed": false
+          },
+          "io": {
+            "asynchronous": {
+              "files": 3,
+              "bytes": 67109172,
+              "chunkBytes": 262144
+            },
+            "final": {
+              "reads": 5,
+              "bytes": 134218186,
+              "hashes": 5,
+              "maxReadBufferBytes": 262144,
+              "streamedFiles": 5
+            }
+          }
+        },
+        {
+          "label": "warm",
+          "wallMs": 164.60289999999998,
+          "cpuMs": 203,
+          "maxDelayMs": 85.26790000000005,
+          "publication": {
+            "mapping": "reused",
+            "pdf": "reused",
+            "synctex": "reused",
+            "mtimeRefreshed": false
+          },
+          "io": {
+            "asynchronous": {
+              "files": 3,
+              "bytes": 67109172,
+              "chunkBytes": 262144
+            },
+            "final": {
+              "reads": 5,
+              "bytes": 134218186,
+              "hashes": 5,
+              "maxReadBufferBytes": 262144,
+              "streamedFiles": 5
+            }
+          }
+        },
+        {
+          "label": "warm",
+          "wallMs": 157.59770000000015,
+          "cpuMs": 156,
+          "maxDelayMs": 78.32039999999995,
+          "publication": {
+            "mapping": "reused",
+            "pdf": "reused",
+            "synctex": "reused",
+            "mtimeRefreshed": false
+          },
+          "io": {
+            "asynchronous": {
+              "files": 3,
+              "bytes": 67109172,
+              "chunkBytes": 262144
+            },
+            "final": {
+              "reads": 5,
+              "bytes": 134218186,
+              "hashes": 5,
+              "maxReadBufferBytes": 262144,
+              "streamedFiles": 5
+            }
+          }
+        },
+        {
+          "label": "warm",
+          "wallMs": 161.9456,
+          "cpuMs": 156,
+          "maxDelayMs": 82.55599999999981,
+          "publication": {
+            "mapping": "reused",
+            "pdf": "reused",
+            "synctex": "reused",
+            "mtimeRefreshed": false
+          },
+          "io": {
+            "asynchronous": {
+              "files": 3,
+              "bytes": 67109172,
+              "chunkBytes": 262144
+            },
+            "final": {
+              "reads": 5,
+              "bytes": 134218186,
+              "hashes": 5,
+              "maxReadBufferBytes": 262144,
+              "streamedFiles": 5
+            }
+          }
+        },
+        {
+          "label": "warm",
+          "wallMs": 166.1219000000001,
+          "cpuMs": 157,
+          "maxDelayMs": 86.82639999999992,
+          "publication": {
+            "mapping": "reused",
+            "pdf": "reused",
+            "synctex": "reused",
+            "mtimeRefreshed": false
+          },
+          "io": {
+            "asynchronous": {
+              "files": 3,
+              "bytes": 67109172,
+              "chunkBytes": 262144
+            },
+            "final": {
+              "reads": 5,
+              "bytes": 134218186,
+              "hashes": 5,
+              "maxReadBufferBytes": 262144,
+              "streamedFiles": 5
+            }
+          }
+        },
+        {
+          "label": "warm",
+          "wallMs": 165.6887999999999,
+          "cpuMs": 171,
+          "maxDelayMs": 87.36979999999994,
+          "publication": {
+            "mapping": "reused",
+            "pdf": "reused",
+            "synctex": "reused",
+            "mtimeRefreshed": false
+          },
+          "io": {
+            "asynchronous": {
+              "files": 3,
+              "bytes": 67109172,
+              "chunkBytes": 262144
+            },
+            "final": {
+              "reads": 5,
+              "bytes": 134218186,
+              "hashes": 5,
+              "maxReadBufferBytes": 262144,
+              "streamedFiles": 5
+            }
+          }
+        }
+      ],
+      "completed": true,
+      "resource": {
+        "memoryLimitMiB": 3072,
+        "reserveMiB": 4096,
+        "verifiedLimitFlags": 8704,
+        "exitCode": 0,
+        "elapsedSeconds": 1.903978,
+        "cpuSeconds": 1.640625,
+        "sampledPeakWorkingSetMiB": 65.4375,
+        "sampledPeakPrivateMiB": 82.234375,
+        "logicalProcessors": 32,
+        "peakJobMiB": 83.61328125,
+        "reason": "completed"
+      }
+    },
+    "large-written-before": {
+      "action": "publication-written",
+      "module": ".runtime/publish-before/smart-build.cjs",
+      "environmentKey": "28f6d64681ff617926ab9b0a41b1b9af0525332c2ec30be000a67bf21f7968c2",
+      "reference": {
+        "key": "78a234b365fed53425ea4749b85e2adf508b3440e15b48f6208101fa0c584c37",
+        "pdfHash": "106eaa7f7e4e4418af3c205b3bbbfca2116b0787bf8b13d2ab141c83d9ee68ba",
+        "syncHash": "8cf0bdf05674ef6eb273035613c36e6b438db52975f04075fa7b791e1d2fd935",
+        "pdfBytes": 67108864
+      },
+      "rows": [
+        {
+          "label": "first",
+          "wallMs": 188.4081,
+          "cpuMs": 171,
+          "maxDelayMs": 109.78360000000004,
+          "publication": {
+            "mapping": "reused",
+            "pdf": "written",
+            "synctex": "reused",
+            "mtimeRefreshed": false
+          }
+        },
+        {
+          "label": "warm",
+          "wallMs": 193.66060000000004,
+          "cpuMs": 187,
+          "maxDelayMs": 115.41809999999998,
+          "publication": {
+            "mapping": "reused",
+            "pdf": "written",
+            "synctex": "reused",
+            "mtimeRefreshed": false
+          }
+        },
+        {
+          "label": "warm",
+          "wallMs": 187.8574000000001,
+          "cpuMs": 141,
+          "maxDelayMs": 109.82189999999991,
+          "publication": {
+            "mapping": "reused",
+            "pdf": "written",
+            "synctex": "reused",
+            "mtimeRefreshed": false
+          }
+        },
+        {
+          "label": "warm",
+          "wallMs": 190.1309000000001,
+          "cpuMs": 187,
+          "maxDelayMs": 112.231,
+          "publication": {
+            "mapping": "reused",
+            "pdf": "written",
+            "synctex": "reused",
+            "mtimeRefreshed": false
+          }
+        },
+        {
+          "label": "warm",
+          "wallMs": 178.90570000000002,
+          "cpuMs": 297,
+          "maxDelayMs": 99.64810000000011,
+          "publication": {
+            "mapping": "reused",
+            "pdf": "written",
+            "synctex": "reused",
+            "mtimeRefreshed": false
+          }
+        },
+        {
+          "label": "warm",
+          "wallMs": 177.5869,
+          "cpuMs": 172,
+          "maxDelayMs": 98.47419999999988,
+          "publication": {
+            "mapping": "reused",
+            "pdf": "written",
+            "synctex": "reused",
+            "mtimeRefreshed": false
+          }
+        }
+      ],
+      "completed": true,
+      "resource": {
+        "memoryLimitMiB": 3072,
+        "reserveMiB": 4096,
+        "verifiedLimitFlags": 8704,
+        "exitCode": 0,
+        "elapsedSeconds": 2.0569302,
+        "cpuSeconds": 1.765625,
+        "sampledPeakWorkingSetMiB": 254.06640625,
+        "sampledPeakPrivateMiB": 239.3828125,
+        "logicalProcessors": 32,
+        "peakJobMiB": 239.40234375,
+        "reason": "completed"
+      }
+    },
+    "large-written-after": {
+      "action": "publication-written",
+      "module": "scripts/smart-build.cjs",
+      "environmentKey": "28f6d64681ff617926ab9b0a41b1b9af0525332c2ec30be000a67bf21f7968c2",
+      "reference": {
+        "key": "78a234b365fed53425ea4749b85e2adf508b3440e15b48f6208101fa0c584c37",
+        "pdfHash": "106eaa7f7e4e4418af3c205b3bbbfca2116b0787bf8b13d2ab141c83d9ee68ba",
+        "syncHash": "8cf0bdf05674ef6eb273035613c36e6b438db52975f04075fa7b791e1d2fd935",
+        "pdfBytes": 67108864
+      },
+      "rows": [
+        {
+          "label": "first",
+          "wallMs": 204.46619999999996,
+          "cpuMs": 187,
+          "maxDelayMs": 94.31290000000001,
+          "publication": {
+            "mapping": "reused",
+            "pdf": "written",
+            "synctex": "reused",
+            "mtimeRefreshed": false
+          },
+          "io": {
+            "asynchronous": {
+              "files": 3,
+              "bytes": 67109172,
+              "chunkBytes": 262144
+            },
+            "final": {
+              "reads": 5,
+              "bytes": 134218186,
+              "hashes": 5,
+              "maxReadBufferBytes": 262144,
+              "streamedFiles": 5
+            }
+          }
+        },
+        {
+          "label": "warm",
+          "wallMs": 193.46940000000006,
+          "cpuMs": 219,
+          "maxDelayMs": 82.73750000000007,
+          "publication": {
+            "mapping": "reused",
+            "pdf": "written",
+            "synctex": "reused",
+            "mtimeRefreshed": false
+          },
+          "io": {
+            "asynchronous": {
+              "files": 3,
+              "bytes": 67109172,
+              "chunkBytes": 262144
+            },
+            "final": {
+              "reads": 5,
+              "bytes": 134218186,
+              "hashes": 5,
+              "maxReadBufferBytes": 262144,
+              "streamedFiles": 5
+            }
+          }
+        },
+        {
+          "label": "warm",
+          "wallMs": 203.23249999999996,
+          "cpuMs": 203,
+          "maxDelayMs": 94.15210000000002,
+          "publication": {
+            "mapping": "reused",
+            "pdf": "written",
+            "synctex": "reused",
+            "mtimeRefreshed": false
+          },
+          "io": {
+            "asynchronous": {
+              "files": 3,
+              "bytes": 67109172,
+              "chunkBytes": 262144
+            },
+            "final": {
+              "reads": 5,
+              "bytes": 134218186,
+              "hashes": 5,
+              "maxReadBufferBytes": 262144,
+              "streamedFiles": 5
+            }
+          }
+        },
+        {
+          "label": "warm",
+          "wallMs": 192.66470000000004,
+          "cpuMs": 172,
+          "maxDelayMs": 82.52019999999993,
+          "publication": {
+            "mapping": "reused",
+            "pdf": "written",
+            "synctex": "reused",
+            "mtimeRefreshed": false
+          },
+          "io": {
+            "asynchronous": {
+              "files": 3,
+              "bytes": 67109172,
+              "chunkBytes": 262144
+            },
+            "final": {
+              "reads": 5,
+              "bytes": 134218186,
+              "hashes": 5,
+              "maxReadBufferBytes": 262144,
+              "streamedFiles": 5
+            }
+          }
+        },
+        {
+          "label": "warm",
+          "wallMs": 207.52390000000014,
+          "cpuMs": 204,
+          "maxDelayMs": 82.60390000000007,
+          "publication": {
+            "mapping": "reused",
+            "pdf": "written",
+            "synctex": "reused",
+            "mtimeRefreshed": false
+          },
+          "io": {
+            "asynchronous": {
+              "files": 3,
+              "bytes": 67109172,
+              "chunkBytes": 262144
+            },
+            "final": {
+              "reads": 5,
+              "bytes": 134218186,
+              "hashes": 5,
+              "maxReadBufferBytes": 262144,
+              "streamedFiles": 5
+            }
+          }
+        },
+        {
+          "label": "warm",
+          "wallMs": 191.53070000000002,
+          "cpuMs": 172,
+          "maxDelayMs": 81.14959999999996,
+          "publication": {
+            "mapping": "reused",
+            "pdf": "written",
+            "synctex": "reused",
+            "mtimeRefreshed": false
+          },
+          "io": {
+            "asynchronous": {
+              "files": 3,
+              "bytes": 67109172,
+              "chunkBytes": 262144
+            },
+            "final": {
+              "reads": 5,
+              "bytes": 134218186,
+              "hashes": 5,
+              "maxReadBufferBytes": 262144,
+              "streamedFiles": 5
+            }
+          }
+        }
+      ],
+      "completed": true,
+      "resource": {
+        "memoryLimitMiB": 3072,
+        "reserveMiB": 4096,
+        "verifiedLimitFlags": 8704,
+        "exitCode": 0,
+        "elapsedSeconds": 2.1315999999999997,
+        "cpuSeconds": 1.796875,
+        "sampledPeakWorkingSetMiB": 66.421875,
+        "sampledPeakPrivateMiB": 83.0078125,
+        "logicalProcessors": 32,
+        "peakJobMiB": 83.0078125,
+        "reason": "completed"
+      }
+    },
+    "cache-thesis-before": {
+      "action": "cached-request",
+      "module": ".runtime/publish-before/smart-build.cjs",
+      "environmentKey": "28f6d64681ff617926ab9b0a41b1b9af0525332c2ec30be000a67bf21f7968c2",
+      "reference": {
+        "key": "1eace3bc0856be2145ea8e4c667c4d6f36a462a8cf31d2515bc8d1a765459607",
+        "pdfHash": "9f7ca8a73bbd7f031251964ad16dc0968115ac50dfb58f5190298c812e41dc50"
+      },
+      "rows": [
+        {
+          "label": "first",
+          "wallMs": 154.8171000000001,
+          "cpuMs": 156,
+          "maxDelayMs": 44.42089999999996,
+          "publication": {
+            "mapping": "reused",
+            "pdf": "reused",
+            "synctex": "reused",
+            "mtimeRefreshed": false
+          }
+        },
+        {
+          "label": "warm",
+          "wallMs": 176.52239999999983,
+          "cpuMs": 250,
+          "maxDelayMs": 51.14339999999993,
+          "publication": {
+            "mapping": "reused",
+            "pdf": "reused",
+            "synctex": "reused",
+            "mtimeRefreshed": false
+          }
+        },
+        {
+          "label": "warm",
+          "wallMs": 163.24370000000022,
+          "cpuMs": 157,
+          "maxDelayMs": 54.42820000000006,
+          "publication": {
+            "mapping": "reused",
+            "pdf": "reused",
+            "synctex": "reused",
+            "mtimeRefreshed": false
+          }
+        },
+        {
+          "label": "warm",
+          "wallMs": 154.88749999999982,
+          "cpuMs": 157,
+          "maxDelayMs": 45.596500000000106,
+          "publication": {
+            "mapping": "reused",
+            "pdf": "reused",
+            "synctex": "reused",
+            "mtimeRefreshed": false
+          }
+        },
+        {
+          "label": "warm",
+          "wallMs": 159.8764000000001,
+          "cpuMs": 171,
+          "maxDelayMs": 50.01260000000002,
+          "publication": {
+            "mapping": "reused",
+            "pdf": "reused",
+            "synctex": "reused",
+            "mtimeRefreshed": false
+          }
+        },
+        {
+          "label": "warm",
+          "wallMs": 156.1855999999998,
+          "cpuMs": 172,
+          "maxDelayMs": 47.52570000000014,
+          "publication": {
+            "mapping": "reused",
+            "pdf": "reused",
+            "synctex": "reused",
+            "mtimeRefreshed": false
+          }
+        }
+      ],
+      "completed": true,
+      "resource": {
+        "memoryLimitMiB": 3072,
+        "reserveMiB": 4096,
+        "verifiedLimitFlags": 8704,
+        "exitCode": 0,
+        "elapsedSeconds": 2.223615,
+        "cpuSeconds": 2.046875,
+        "sampledPeakWorkingSetMiB": 204.7734375,
+        "sampledPeakPrivateMiB": 216.1171875,
+        "logicalProcessors": 32,
+        "peakJobMiB": 229.33984375,
+        "reason": "completed"
+      }
+    },
+    "cache-thesis-after": {
+      "action": "cached-request",
+      "module": "scripts/smart-build.cjs",
+      "environmentKey": "28f6d64681ff617926ab9b0a41b1b9af0525332c2ec30be000a67bf21f7968c2",
+      "reference": {
+        "key": "1eace3bc0856be2145ea8e4c667c4d6f36a462a8cf31d2515bc8d1a765459607",
+        "pdfHash": "9f7ca8a73bbd7f031251964ad16dc0968115ac50dfb58f5190298c812e41dc50"
+      },
+      "rows": [
+        {
+          "label": "first",
+          "wallMs": 195.7063,
+          "cpuMs": 203,
+          "maxDelayMs": 39.75170000000003,
+          "publication": {
+            "mapping": "reused",
+            "pdf": "reused",
+            "synctex": "reused",
+            "mtimeRefreshed": false
+          },
+          "io": {
+            "asynchronous": {
+              "files": 3,
+              "bytes": 33375859,
+              "chunkBytes": 262144
+            },
+            "final": {
+              "reads": 7,
+              "bytes": 95470138,
+              "hashes": 7,
+              "maxReadBufferBytes": 262144,
+              "streamedFiles": 7
+            }
+          }
+        },
+        {
+          "label": "warm",
+          "wallMs": 177.40369999999996,
+          "cpuMs": 173,
+          "maxDelayMs": 35.949299999999994,
+          "publication": {
+            "mapping": "reused",
+            "pdf": "reused",
+            "synctex": "reused",
+            "mtimeRefreshed": false
+          },
+          "io": {
+            "asynchronous": {
+              "files": 3,
+              "bytes": 33375859,
+              "chunkBytes": 262144
+            },
+            "final": {
+              "reads": 7,
+              "bytes": 95470138,
+              "hashes": 7,
+              "maxReadBufferBytes": 262144,
+              "streamedFiles": 7
+            }
+          }
+        },
+        {
+          "label": "warm",
+          "wallMs": 179.3187999999999,
+          "cpuMs": 172,
+          "maxDelayMs": 40.522500000000036,
+          "publication": {
+            "mapping": "reused",
+            "pdf": "reused",
+            "synctex": "reused",
+            "mtimeRefreshed": false
+          },
+          "io": {
+            "asynchronous": {
+              "files": 3,
+              "bytes": 33375859,
+              "chunkBytes": 262144
+            },
+            "final": {
+              "reads": 7,
+              "bytes": 95470138,
+              "hashes": 7,
+              "maxReadBufferBytes": 262144,
+              "streamedFiles": 7
+            }
+          }
+        },
+        {
+          "label": "warm",
+          "wallMs": 177.5195000000001,
+          "cpuMs": 203,
+          "maxDelayMs": 38.58969999999999,
+          "publication": {
+            "mapping": "reused",
+            "pdf": "reused",
+            "synctex": "reused",
+            "mtimeRefreshed": false
+          },
+          "io": {
+            "asynchronous": {
+              "files": 3,
+              "bytes": 33375859,
+              "chunkBytes": 262144
+            },
+            "final": {
+              "reads": 7,
+              "bytes": 95470138,
+              "hashes": 7,
+              "maxReadBufferBytes": 262144,
+              "streamedFiles": 7
+            }
+          }
+        },
+        {
+          "label": "warm",
+          "wallMs": 186.68089999999984,
+          "cpuMs": 204,
+          "maxDelayMs": 46.57330000000002,
+          "publication": {
+            "mapping": "reused",
+            "pdf": "reused",
+            "synctex": "reused",
+            "mtimeRefreshed": false
+          },
+          "io": {
+            "asynchronous": {
+              "files": 3,
+              "bytes": 33375859,
+              "chunkBytes": 262144
+            },
+            "final": {
+              "reads": 7,
+              "bytes": 95470138,
+              "hashes": 7,
+              "maxReadBufferBytes": 262144,
+              "streamedFiles": 7
+            }
+          }
+        },
+        {
+          "label": "warm",
+          "wallMs": 176.72820000000002,
+          "cpuMs": 172,
+          "maxDelayMs": 51.85100000000011,
+          "publication": {
+            "mapping": "reused",
+            "pdf": "reused",
+            "synctex": "reused",
+            "mtimeRefreshed": false
+          },
+          "io": {
+            "asynchronous": {
+              "files": 3,
+              "bytes": 33375859,
+              "chunkBytes": 262144
+            },
+            "final": {
+              "reads": 7,
+              "bytes": 95470138,
+              "hashes": 7,
+              "maxReadBufferBytes": 262144,
+              "streamedFiles": 7
+            }
+          }
+        }
+      ],
+      "completed": true,
+      "resource": {
+        "memoryLimitMiB": 3072,
+        "reserveMiB": 4096,
+        "verifiedLimitFlags": 8704,
+        "exitCode": 0,
+        "elapsedSeconds": 1.8601549,
+        "cpuSeconds": 1.59375,
+        "sampledPeakWorkingSetMiB": 81.41015625,
+        "sampledPeakPrivateMiB": 97.44921875,
+        "logicalProcessors": 32,
+        "peakJobMiB": 105.11328125,
+        "reason": "completed"
+      }
+    }
+  },
+  "publication": {
+    "rows": [
+      {
+        "case": "source-changed",
+        "preserved": true
+      },
+      {
+        "case": "native-changed",
+        "preserved": true
+      },
+      {
+        "case": "staged-pdf-changed",
+        "preserved": true
+      },
+      {
+        "case": "staged-synctex-changed",
+        "preserved": true
+      },
+      {
+        "case": "mapped-cache-changed",
+        "preserved": true
+      },
+      {
+        "case": "invalid-pdf",
+        "preserved": true
+      },
+      {
+        "case": "hinted-same-mtime-pdf-repair",
+        "repaired": true
+      },
+      {
+        "case": "hinted-same-mtime-synctex-repair",
+        "repaired": true
+      },
+      {
+        "case": "hint-repair-rechecks-sources",
+        "preserved": true
+      },
+      {
+        "case": "recovery",
+        "publication": {
+          "mapping": "reused",
+          "pdf": "reused",
+          "synctex": "written",
+          "mtimeRefreshed": false
+        },
+        "io": {
+          "asynchronous": {
+            "files": 3,
+            "bytes": 4086,
+            "chunkBytes": 262144
+          },
+          "final": {
+            "reads": 10,
+            "bytes": 15298,
+            "hashes": 10,
+            "maxReadBufferBytes": 262144,
+            "streamedFiles": 10
+          }
+        }
+      }
+    ]
+  },
+  "staging": {
+    "skippedAt": "during-preview-stage",
+    "enginePreserved": true,
+    "partialStagingRepaired": true,
+    "latest": {
+      "backend": "texyon",
+      "passes": 1
+    }
+  },
+  "checks": {
+    "four-inputs-job": {
+      "memoryLimitMiB": 3072,
+      "reserveMiB": 4096,
+      "verifiedLimitFlags": 8704,
+      "exitCode": 0,
+      "elapsedSeconds": 7.8814657,
+      "cpuSeconds": 7.75,
+      "sampledPeakWorkingSetMiB": 346.60546875,
+      "sampledPeakPrivateMiB": 456.09765625,
+      "logicalProcessors": 32,
+      "peakJobMiB": 460.62109375,
+      "reason": "completed"
+    },
+    "four-burst-job": {
+      "memoryLimitMiB": 3072,
+      "reserveMiB": 4096,
+      "verifiedLimitFlags": 8704,
+      "exitCode": 0,
+      "elapsedSeconds": 4.7304026,
+      "cpuSeconds": 4.359375,
+      "sampledPeakWorkingSetMiB": 281.49609375,
+      "sampledPeakPrivateMiB": 367.37890625,
+      "logicalProcessors": 32,
+      "peakJobMiB": 441.359375,
+      "reason": "completed"
+    },
+    "four-retry-job": {
+      "memoryLimitMiB": 3072,
+      "reserveMiB": 4096,
+      "verifiedLimitFlags": 8704,
+      "exitCode": 0,
+      "elapsedSeconds": 9.551910699999999,
+      "cpuSeconds": 2.21875,
+      "sampledPeakWorkingSetMiB": 313.17578125,
+      "sampledPeakPrivateMiB": 431.1015625,
+      "logicalProcessors": 32,
+      "peakJobMiB": 435.73828125,
+      "reason": "completed"
+    },
+    "stale-preview-job": {
+      "memoryLimitMiB": 3072,
+      "reserveMiB": 4096,
+      "verifiedLimitFlags": 8704,
+      "exitCode": 0,
+      "elapsedSeconds": 12.7116932,
+      "cpuSeconds": 12.265625,
+      "sampledPeakWorkingSetMiB": 319.41796875,
+      "sampledPeakPrivateMiB": 434.46484375,
+      "logicalProcessors": 32,
+      "peakJobMiB": 440.48046875,
+      "reason": "completed"
+    },
+    "project-preparation-job": {
+      "memoryLimitMiB": 3072,
+      "reserveMiB": 4096,
+      "verifiedLimitFlags": 8704,
+      "exitCode": 0,
+      "elapsedSeconds": 14.2304309,
+      "cpuSeconds": 13.859375,
+      "sampledPeakWorkingSetMiB": 333.15625,
+      "sampledPeakPrivateMiB": 437.0390625,
+      "logicalProcessors": 32,
+      "peakJobMiB": 437.6484375,
+      "reason": "completed"
+    },
+    "io-worker-job": {
+      "memoryLimitMiB": 3072,
+      "reserveMiB": 4096,
+      "verifiedLimitFlags": 8704,
+      "exitCode": 0,
+      "elapsedSeconds": 2.6763320999999998,
+      "cpuSeconds": 0.53125,
+      "sampledPeakWorkingSetMiB": 190.94140625,
+      "sampledPeakPrivateMiB": 176.41015625,
+      "logicalProcessors": 32,
+      "peakJobMiB": 183.7421875,
+      "reason": "completed"
+    },
+    "warmup-preflight-job": {
+      "memoryLimitMiB": 3072,
+      "reserveMiB": 4096,
+      "verifiedLimitFlags": 8704,
+      "exitCode": 0,
+      "elapsedSeconds": 3.6003336,
+      "cpuSeconds": 3.4375,
+      "sampledPeakWorkingSetMiB": 331.67578125,
+      "sampledPeakPrivateMiB": 443.98046875,
+      "logicalProcessors": 32,
+      "peakJobMiB": 448.55859375,
+      "reason": "completed"
+    },
+    "warmup-deadline-job": {
+      "memoryLimitMiB": 3072,
+      "reserveMiB": 4096,
+      "verifiedLimitFlags": 8704,
+      "exitCode": 0,
+      "elapsedSeconds": 0.4912892,
+      "cpuSeconds": 0.296875,
+      "sampledPeakWorkingSetMiB": 54.8515625,
+      "sampledPeakPrivateMiB": 32.75,
+      "logicalProcessors": 32,
+      "peakJobMiB": 42.75,
+      "reason": "completed"
+    },
+    "io-pipe-job": {
+      "memoryLimitMiB": 3072,
+      "reserveMiB": 4096,
+      "verifiedLimitFlags": 8704,
+      "exitCode": 0,
+      "elapsedSeconds": 2.1266211,
+      "cpuSeconds": 1.765625,
+      "sampledPeakWorkingSetMiB": 360.56640625,
+      "sampledPeakPrivateMiB": 467.6484375,
+      "logicalProcessors": 32,
+      "peakJobMiB": 467.6875,
+      "reason": "completed"
+    },
+    "publication-io-job": {
+      "memoryLimitMiB": 3072,
+      "reserveMiB": 4096,
+      "verifiedLimitFlags": 8704,
+      "exitCode": 0,
+      "elapsedSeconds": 1.8238282,
+      "cpuSeconds": 1.671875,
+      "sampledPeakWorkingSetMiB": 312.0703125,
+      "sampledPeakPrivateMiB": 428.10546875,
+      "logicalProcessors": 32,
+      "peakJobMiB": 433.05859375,
+      "reason": "completed"
+    },
+    "preview-stage-job": {
+      "memoryLimitMiB": 3072,
+      "reserveMiB": 4096,
+      "verifiedLimitFlags": 8704,
+      "exitCode": 0,
+      "elapsedSeconds": 2.4280711,
+      "cpuSeconds": 2.359375,
+      "sampledPeakWorkingSetMiB": 313.5234375,
+      "sampledPeakPrivateMiB": 430.30078125,
+      "logicalProcessors": 32,
+      "peakJobMiB": 434.984375,
+      "reason": "completed"
+    },
+    "test-build": {
+      "memoryLimitMiB": 4096,
+      "reserveMiB": 4096,
+      "verifiedLimitFlags": 8704,
+      "exitCode": 0,
+      "elapsedSeconds": 64.2792055,
+      "cpuSeconds": 63.265625,
+      "sampledPeakWorkingSetMiB": 500.9296875,
+      "sampledPeakPrivateMiB": 621.1875,
+      "logicalProcessors": 32,
+      "peakJobMiB": 621.796875,
+      "reason": "completed"
+    },
+    "test-service": {
+      "memoryLimitMiB": 4096,
+      "reserveMiB": 4096,
+      "verifiedLimitFlags": 8704,
+      "exitCode": 0,
+      "elapsedSeconds": 5.8449808,
+      "cpuSeconds": 4.25,
+      "sampledPeakWorkingSetMiB": 227.48046875,
+      "sampledPeakPrivateMiB": 357.0234375,
+      "logicalProcessors": 32,
+      "peakJobMiB": 435.22265625,
+      "reason": "completed"
+    },
+    "test-watch": {
+      "memoryLimitMiB": 4096,
+      "reserveMiB": 4096,
+      "verifiedLimitFlags": 8704,
+      "exitCode": 0,
+      "elapsedSeconds": 7.1638630999999995,
+      "cpuSeconds": 3.859375,
+      "sampledPeakWorkingSetMiB": 210.2578125,
+      "sampledPeakPrivateMiB": 239,
+      "logicalProcessors": 32,
+      "peakJobMiB": 435.07421875,
+      "reason": "completed"
+    }
+  },
+  "notes": [
+    "84 samples, six per process (one first timed sample and five more). Publication and cached-request probes are primed outside timing; the first sample is not a cold-start guarantee. Old/new modules execute in separate serial processes with a frozen environment; desktop load and OS caches are not isolated.",
+    "Publication uses the existing real thesis PDF/SyncTeX, plus a 64 MiB opaque file with a PDF header. The latter is a memory/IO fixture, not a valid rendered document or reader/TeX benchmark. Each published byte digest matches its native reference.",
+    "Publication-written forces a PDF replacement, while an unchanged SyncTeX can be reused. Publication-reused verifies outputs without rewriting them. Mapping/source validation remain included.",
+    "Preview-stage compares the copied 0694991:start file-copy algorithm to stagePreviewInputs, excluding engine open/compile and input snapshot timing. Whole Job memory includes snapshot creation and verification, so staging memory is not isolated.",
+    "Exact independent transferable input buffers move without copying; pooled, shared or partial buffers retain a safe copy fallback. This does not reduce source bytes required by the compiler or engine checkpoints.",
+    "Final synchronous content hashes and atomic renames remain. Smaller buffers and asynchronous preparation do not eliminate event-loop blocking or guarantee lower total time. PDF/SyncTeX renames remain two individual filesystem operations, not a two-file transaction.",
+    "Prior successful publication hashes and file sizes only guide staging. Reused targets still get final content hashes; same-sized corruption triggers a bounded repair followed by fresh input and output validation.",
+    "New staging tracks physical workspace content separately from accepted engine state, so a partially staged cancelled request can be repaired even if the latest source reverts.",
+    "No full three-mode or end-to-end compile matrix rerun."
+  ]
+}

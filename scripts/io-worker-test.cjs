@@ -6,6 +6,7 @@ const b=new SmartBuild({root,primary:'main.tex',output:path.join(out,'result.pdf
 const wait=ms=>new Promise(r=>setTimeout(r,ms));
 (async()=>{try{
  const original=b.snapshot(),asyncSnapshot=await b.snapshotAsync();assert.equal(asyncSnapshot.key,original.key);assert.deepEqual(asyncSnapshot.manifest,original.manifest);assert.deepEqual(asyncSnapshot.files,original.files);assert.equal(asyncSnapshot.io.reads,2);
+ assert.equal(asyncSnapshot.io.copiedTransferBytes,0,'Independent input buffers transfer without another project copy');
  const lean=await b.snapshotAsync({contents:false});assert.equal(lean.files,undefined);assert.equal(lean.key,original.key);
  assert.equal(lean.bibliographyKey,original.bibliographyKey);assert.equal(lean.io.maxReadBufferBytes,256*1024);
  fs.writeFileSync(path.join(root,'asset.dat'),Buffer.alloc(16*1024*1024,66));

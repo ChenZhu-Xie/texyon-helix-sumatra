@@ -112,6 +112,8 @@ set FONTCONFIG_FILE=E:\Runtime\texlive\2024\texmf-var\fonts\conf\fonts.conf
 
 继续完成缓存命中时的源码延迟加载，以及从扫描开始计算的预热全流程截止时间；缓存与等长编辑对照、扫描超时的内存/账本保护和完整回归见同一[宿主优化记录](docs/hybrid-host-improvements.md)。三模式矩阵仍明确标为改动前固定基线，不将针对性收益推广到所有编辑场景。
 
+最新补充独占源码缓冲的直接转移、TeXyoN 工作副本异步同步，以及使用小缓冲/暂存文件的原生发布。最终仍逐字节复核输入和产物；内存下降与约 12–17 ms 的部分路径耗时增加均列入同一记录。官方引擎、协议和默认模式未改。
+
 配置 `engine` 可选 `xelatex`（默认）、`pdflatex`、`lualatex`。后两者走对应的 latexmk 模式，共享调度优化，不使用 TeXyoN。资产和文献变化保守使用原生构建，由 latexmk 判断需要重新运行的规则。
 
 - `scripts/setup.ps1`：固定版本下载和校验。

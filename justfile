@@ -74,12 +74,22 @@ test-warmup-deadline:
 test-io-pipe:
     .runtime/bounded-runner.exe 3072 120 .runtime/io-pipe-job node.exe scripts/io-pipe-test.cjs
 
+test-publication-io:
+    .runtime/bounded-runner.exe 3072 120 .runtime/publication-io-job node.exe scripts/publication-io-test.cjs
+
+test-preview-stage:
+    .runtime/bounded-runner.exe 3072 120 .runtime/preview-stage-job node.exe scripts/preview-stage-test.cjs
+
 # Use disposable config/output, an exact baseline module and frozen environment.
 probe-stream kind config module output environment:
     .runtime/bounded-runner.exe 3072 120 '{{output}}-job' node.exe scripts/stream-io-probe.cjs '{{kind}}' '{{config}}' '{{module}}' '{{output}}.json' '{{environment}}'
 
+# Artifact I/O and cached-request comparison; use local disposable artifacts.
+probe-artifact action config module output environment:
+    .runtime/bounded-runner.exe 3072 180 '{{output}}-job' node.exe scripts/artifact-io-probe.cjs '{{action}}' '{{config}}' '{{module}}' '{{output}}.json' '{{environment}}'
+
 # No parallel prerequisites: native engines stay serial and memory bounded.
-test-host: test-policy test-save-queue test-reads test-inputs test-burst test-retry test-stale test-project-budget test-io-worker test-warmup-preflight test-warmup-deadline test-io-pipe test-build test-service test-watch
+test-host: test-policy test-save-queue test-reads test-inputs test-burst test-retry test-stale test-project-budget test-io-worker test-warmup-preflight test-warmup-deadline test-io-pipe test-publication-io test-preview-stage test-build test-service test-watch
 
 # Opt-in local protocol experiment; pinned source/dependencies must be staged.
 aux-prepare:
