@@ -5,11 +5,12 @@ const {SmartBuild}=require('./smart-build.cjs');
 class BuildScheduler {
  constructor(builder,{debounceMs=300,idleMs=null,warmIdleMs=1800000,constrainedIdleMs=300000,retainFreeMiB=8192,releaseFreeMiB=5120,freeMiB=()=>os.freemem()/1048576,now=()=>Date.now(),onResult=()=>{},onError=()=>{}}={}){
   for(const value of [debounceMs,warmIdleMs,constrainedIdleMs,retainFreeMiB,releaseFreeMiB,...(idleMs===null?[]:[idleMs])])if(!Number.isFinite(value)||value<0)throw Error('Invalid idle policy');
-  Object.assign(this,{builder,debounceMs,idleMs,warmIdleMs,constrainedIdleMs,retainFreeMiB,releaseFreeMiB,freeMiB,now,onResult,onError});this.pending=null;this.active=null;this.stopped=false;this.idleSince=this.now();
+  Object.assign(this,{builder,debounceMs,idleMs,warmIdleMs,constrainedIdleMs,retainFreeMiB,releaseFreeMiB,freeMiB,now,onResult,onError});this.pending=null;this.active=null;this.stopped=false;this.idleSince=this.now();this.revision=0;
  }
  request(mode='preview'){
   if(this.stopped)return;
   if(!['preview','final'].includes(mode))throw Error('Invalid build mode');
+  this.revision++;
   clearTimeout(this.prepareTimer);this.builder.cancelWarmup?.();
   this.pending=this.pending==='final'?'final':mode;
   clearTimeout(this.idleTimer);clearTimeout(this.timer);
@@ -17,10 +18,10 @@ class BuildScheduler {
  }
  async drain(){
   if(this.active||!this.pending||this.stopped)return;
-  const mode=this.pending;this.pending=null;
+  const mode=this.pending,revision=this.revision;this.pending=null;
   this.active=(async()=>{
-   try{const result=await this.builder.build(mode);this.onResult(result);
-    if(result.status==='superseded')this.request(mode);
+   try{const result=await this.builder.build(mode,{isSuperseded:()=>this.stopped||this.revision!==revision});this.onResult(result);
+    if(result.status==='superseded'&&!this.pending&&!this.stopped)this.request(mode);
     else if(result.synctex&&this.builder.texEngine==='xelatex'&&(this.builder.config.route||'auto')==='auto')this.prepare(1000);
    }catch(e){this.onError(e);}
   })();

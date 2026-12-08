@@ -17,7 +17,7 @@ function prepare(delay=config.previewWarmupDelayMs??1000){
   });
  },delay);
 }
-const saves=new SaveQueue(request=>exclusive(async()=>{
+const saves=new SaveQueue((request,control)=>exclusive(async()=>{
  const mode=JSON.parse(fs.readFileSync(config.modeFile)).mode;
  if(!['hybrid','latexmk','texyon'].includes(mode))throw Error('Invalid build mode');
  if(previousMode!==mode){if(builder)await builder.close();builder=null;previousMode=mode;}
@@ -28,7 +28,7 @@ const saves=new SaveQueue(request=>exclusive(async()=>{
   return {output:path.join(config.root,config.primary.replace(/\.tex$/,'.pdf')),synctex:true,mode};
  }
  if(!builder)builder=new SmartBuild({...config,unifiedOutput:mode==='hybrid'});
- const result=await builder.build(mode==='hybrid'&&request.jump?'final':'preview');if(result.status==='superseded')throw Error('Source changed; save again');
+ const result=await builder.build(mode==='hybrid'&&request.jump?'final':'preview',control);if(result.status==='superseded')throw Error('Source changed; save again');
  return {...result,synctex:result.synctex===true,mode};
 }).finally(()=>{lastUse=Date.now();}),()=>prepare());
 let stopTask;

@@ -14,11 +14,11 @@ async function until(test){const start=Date.now();while(!test()){if(Date.now()-s
  let benefitIdleMarked=false;const unproven={engine:{},previewIdleLimitMs:()=>1000,notePreviewIdle:()=>{benefitIdleMarked=true;},close:async()=>{unproven.engine=null;}};
  const benefit=new BuildScheduler(unproven,{now:()=>clock,freeMiB:()=>10000,onResult:r=>releases.push(r)});clock+=1001;
  await benefit.checkIdle();assert.equal(unproven.engine,null);assert.equal(benefitIdleMarked,true);assert.equal(releases.at(-1).reason,'preview-benefit-idle');await benefit.stop();
- let finish;const calls=[],results=[];
- const scheduler=new BuildScheduler({build:async mode=>{calls.push(mode);if(calls.length===1)await new Promise(r=>finish=r);return {status:'built'};},close:async()=>{}},{debounceMs:10,idleMs:0,onResult:r=>results.push(r),onError:e=>{throw e;}});
+ let finish;const calls=[],results=[],controls=[];
+ const scheduler=new BuildScheduler({build:async(mode,control)=>{calls.push(mode);controls.push(control);if(calls.length===1)await new Promise(r=>finish=r);return {status:control.isSuperseded()?'superseded':'built'};},close:async()=>{}},{debounceMs:10,idleMs:0,onResult:r=>results.push(r),onError:e=>{throw e;}});
  for(let i=0;i<30;i++)scheduler.request();await until(()=>finish);
- for(let i=0;i<30;i++)scheduler.request();scheduler.request('final');scheduler.request();finish();
- await until(()=>results.length===2);assert.deepEqual(calls,['preview','final']);await scheduler.stop();
+ for(let i=0;i<30;i++)scheduler.request();scheduler.request('final');scheduler.request();assert.equal(controls[0].isSuperseded(),true);finish();
+ await until(()=>results.length===2);assert.deepEqual(calls,['preview','final']);assert.equal(results[0].status,'superseded');assert.equal(controls[1].isSuperseded(),false);await scheduler.stop();assert.equal(controls[1].isSuperseded(),true);
  let attempts=0;const retries=[],retryBuilder={warmup:async()=>({status:++attempts===1?'warmup-disabled':'warmup-ready'}),warmupRetryDelayMs:result=>result.status==='warmup-disabled'?0:null,close:async()=>{}};
  const retryScheduler=new BuildScheduler(retryBuilder,{onResult:r=>retries.push(r),onError:e=>{throw e;}});
  retryScheduler.prepare(0);await until(()=>retries.length===2);await delay(50);assert.equal(attempts,2);await retryScheduler.stop();

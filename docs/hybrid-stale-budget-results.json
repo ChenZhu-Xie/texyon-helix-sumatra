@@ -1,0 +1,260 @@
+{
+  "date": "2026-12-09",
+  "baseline": "aebc583",
+  "officialEngineUnmodified": true,
+  "helixDefault": "latexmk",
+  "source": [
+    {
+      "name": "scripts/smart-build.cjs",
+      "sha256": "e8752e79e28166ff6187694f63574d89bb12c8d5f5b67defa29144c028464ce9"
+    },
+    {
+      "name": "scripts/preview-policy.cjs",
+      "sha256": "b5ee03443fe1c263435e1461884614d13bd1cfe7978e1bca245c49ae4e045b50"
+    },
+    {
+      "name": "scripts/helix-build-service.cjs",
+      "sha256": "324848b11558dc1098bd9c92696cbb8dddcb4b7636d0dfbfc075023f8a2b18f0"
+    },
+    {
+      "name": "scripts/save-queue.cjs",
+      "sha256": "af0b3a939de340988b83dd130e7aa51e555cd893d622910baa92c60c3522731f"
+    },
+    {
+      "name": "scripts/smart-watch.cjs",
+      "sha256": "f7434735257fc8162dfa870a17d7b59c0dcf851fffa640f0773c0c690fedc1f9"
+    }
+  ],
+  "stale": {
+    "rows": [
+      {
+        "stage": "compile",
+        "skippedAt": "after-compile",
+        "engineOps": [
+          "compile"
+        ],
+        "coalescedRequests": 2,
+        "synctex": true,
+        "newestPreviewReused": false
+      },
+      {
+        "stage": "fullPass",
+        "skippedAt": "after-fullPass",
+        "engineOps": [
+          "compile",
+          "fullPass"
+        ],
+        "coalescedRequests": 2,
+        "synctex": false,
+        "newestPreviewReused": true
+      },
+      {
+        "stage": "export",
+        "skippedAt": "after-export",
+        "engineOps": [
+          "compile",
+          "fullPass",
+          "export"
+        ],
+        "coalescedRequests": 2,
+        "synctex": true,
+        "newestPreviewReused": false
+      },
+      {
+        "stage": "compile-error",
+        "skippedAt": "error",
+        "engineOps": [
+          "compile"
+        ],
+        "coalescedRequests": 2,
+        "synctex": true,
+        "newestPreviewReused": false
+      }
+    ],
+    "nativeCompleted": true
+  },
+  "project": {
+    "rows": [
+      {
+        "label": "first-configuration",
+        "elapsedMs": 142,
+        "status": "warmup-disabled",
+        "reason": "preview-timeout-cooldown",
+        "retryAfterMs": 300000,
+        "project": {
+          "windowStart": 1796747546456,
+          "spentMs": 139,
+          "attempts": 1
+        }
+      },
+      {
+        "label": "changed-preamble",
+        "elapsedMs": 126,
+        "status": "warmup-disabled",
+        "reason": "preview-timeout-cooldown",
+        "retryAfterMs": 300000,
+        "project": {
+          "windowStart": 1796747546456,
+          "spentMs": 262,
+          "attempts": 2
+        }
+      },
+      {
+        "label": "changed-bibliography",
+        "elapsedMs": 16,
+        "status": "warmup-disabled",
+        "reason": "preview-project-budget",
+        "project": {
+          "windowStart": 1796747546456,
+          "spentMs": 262,
+          "attempts": 2
+        }
+      },
+      {
+        "label": "restart-and-policy-change",
+        "elapsedMs": 15,
+        "status": "warmup-disabled",
+        "reason": "preview-project-budget",
+        "project": {
+          "windowStart": 1796747546456,
+          "spentMs": 262,
+          "attempts": 2
+        }
+      },
+      {
+        "label": "changed-environment",
+        "elapsedMs": 13,
+        "status": "warmup-disabled",
+        "reason": "preview-project-budget",
+        "project": {
+          "windowStart": 1796747546456,
+          "spentMs": 262,
+          "attempts": 2
+        }
+      }
+    ],
+    "ledger": {
+      "windowStart": 1796747546456,
+      "spentMs": 262,
+      "attempts": 2
+    }
+  },
+  "checks": {
+    "four-inputs-job": {
+      "memoryLimitMiB": 3072,
+      "reserveMiB": 4096,
+      "verifiedLimitFlags": 8704,
+      "exitCode": 0,
+      "elapsedSeconds": 8.8113494,
+      "cpuSeconds": 8.453125,
+      "sampledPeakWorkingSetMiB": 316.046875,
+      "sampledPeakPrivateMiB": 385.3671875,
+      "logicalProcessors": 32,
+      "peakJobMiB": 396.2109375,
+      "reason": "completed"
+    },
+    "four-burst-job": {
+      "memoryLimitMiB": 3072,
+      "reserveMiB": 4096,
+      "verifiedLimitFlags": 8704,
+      "exitCode": 0,
+      "elapsedSeconds": 5.297617799999999,
+      "cpuSeconds": 4.671875,
+      "sampledPeakWorkingSetMiB": 317.40234375,
+      "sampledPeakPrivateMiB": 389.96484375,
+      "logicalProcessors": 32,
+      "peakJobMiB": 394.4765625,
+      "reason": "completed"
+    },
+    "four-retry-job": {
+      "memoryLimitMiB": 3072,
+      "reserveMiB": 4096,
+      "verifiedLimitFlags": 8704,
+      "exitCode": 0,
+      "elapsedSeconds": 9.7674766,
+      "cpuSeconds": 2.5,
+      "sampledPeakWorkingSetMiB": 208.4140625,
+      "sampledPeakPrivateMiB": 309.32421875,
+      "logicalProcessors": 32,
+      "peakJobMiB": 381.91796875,
+      "reason": "completed"
+    },
+    "stale-preview-job": {
+      "memoryLimitMiB": 3072,
+      "reserveMiB": 4096,
+      "verifiedLimitFlags": 8704,
+      "exitCode": 0,
+      "elapsedSeconds": 13.0487434,
+      "cpuSeconds": 12.375,
+      "sampledPeakWorkingSetMiB": 309.421875,
+      "sampledPeakPrivateMiB": 379.3203125,
+      "logicalProcessors": 32,
+      "peakJobMiB": 405.67578125,
+      "reason": "completed"
+    },
+    "project-preparation-job": {
+      "memoryLimitMiB": 3072,
+      "reserveMiB": 4096,
+      "verifiedLimitFlags": 8704,
+      "exitCode": 0,
+      "elapsedSeconds": 15.0643554,
+      "cpuSeconds": 14.578125,
+      "sampledPeakWorkingSetMiB": 330.62109375,
+      "sampledPeakPrivateMiB": 401.11328125,
+      "logicalProcessors": 32,
+      "peakJobMiB": 401.60546875,
+      "reason": "completed"
+    },
+    "test-build": {
+      "memoryLimitMiB": 4096,
+      "reserveMiB": 4096,
+      "verifiedLimitFlags": 8704,
+      "exitCode": 0,
+      "elapsedSeconds": 66.83581,
+      "cpuSeconds": 64.359375,
+      "sampledPeakWorkingSetMiB": 492.94140625,
+      "sampledPeakPrivateMiB": 577.87890625,
+      "logicalProcessors": 32,
+      "peakJobMiB": 578.421875,
+      "reason": "completed"
+    },
+    "test-service": {
+      "memoryLimitMiB": 4096,
+      "reserveMiB": 4096,
+      "verifiedLimitFlags": 8704,
+      "exitCode": 0,
+      "elapsedSeconds": 6.4403133,
+      "cpuSeconds": 4.953125,
+      "sampledPeakWorkingSetMiB": 349.546875,
+      "sampledPeakPrivateMiB": 412.22265625,
+      "logicalProcessors": 32,
+      "peakJobMiB": 416.390625,
+      "reason": "completed"
+    },
+    "test-watch": {
+      "memoryLimitMiB": 4096,
+      "reserveMiB": 4096,
+      "verifiedLimitFlags": 8704,
+      "exitCode": 0,
+      "elapsedSeconds": 7.688253,
+      "cpuSeconds": 4.34375,
+      "sampledPeakWorkingSetMiB": 303.9140625,
+      "sampledPeakPrivateMiB": 377.80078125,
+      "logicalProcessors": 32,
+      "peakJobMiB": 394.546875,
+      "reason": "completed"
+    }
+  },
+  "unitChecks": {
+    "policy": "passed: cross-scope cost/count, restart, window recovery, abandoned reservations and resident eligibility",
+    "queue": "passed: latest output/error, jump promotion and drain before stop",
+    "watch": "passed: obsolete control after new request/stop, final priority and no duplicate self-enqueue"
+  },
+  "notes": [
+    "Actual official-engine pipe tests held responses to let newer requests arrive. No wall-time savings inferred from these scheduling gates.",
+    "FullPass stale case reports rerun=true in the test to ensure no second obsolete pass; newest revision reuses the same engine and actually converges.",
+    "Budget integration uses 100 ms real timers with injected first compile stalls, a two-attempt test cap, real Biber updates and no engine start after the project cap.",
+    "Project ledger is retained in the same build state directory, fixed 30-minute default windows; no global quota across unrelated outputs/services.",
+    "No forced native cancellation, no current engine operation preemption, no three-mode matrix rerun."
+  ]
+}

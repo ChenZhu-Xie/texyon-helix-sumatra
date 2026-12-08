@@ -61,7 +61,7 @@ class SmartBuild {
  previewIdleLimitMs(){return this.adaptive?this.performancePolicy.idleLimit():Infinity;}
  warmupRetryDelayMs(result){
   if(!this.adaptive)return null;
-  const retry=this.performancePolicy.retryDelay();
+  const retry=this.performancePolicy.retryDelay(this.previewBudgetMs);
   if(retry===null)return null;
   if(result?.status==='warmup-deferred')return result.reason==='system-memory-reserve'?Math.max(1000,this.performancePolicy.options.cooldownMs):null;
   return retry;
@@ -129,16 +129,19 @@ class SmartBuild {
   this.lastPublication=publication;
   return output;
  }
- build(mode='final'){
+ build(mode='final',control={}){
   const task=this.queue.then(async()=>{
    const lock=path.join(this.state,'build.lock');let fd;
    try{fd=fs.openSync(lock,'wx');}catch(e){if(e.code==='EEXIST')throw Error('Build locked: '+lock);throw e;}
-   try{fs.writeFileSync(fd,String(process.pid));return await this.run(mode);}
-   finally{fs.closeSync(fd);fs.unlinkSync(lock);}
+   try{this.isSuperseded=control.isSuperseded;fs.writeFileSync(fd,String(process.pid));return await this.run(mode);}
+   finally{this.isSuperseded=null;fs.closeSync(fd);fs.unlinkSync(lock);}
   }).catch(async e=>{await this.close();this.last=null;this.previewKey=null;throw e;});this.queue=task.catch(()=>{});return task;
  }
  async run(mode,prepared){
   if(!['final','preview','warmup'].includes(mode))throw Error('mode must be final, preview or warmup');
+  const obsolete=()=>mode==='preview'&&this.isSuperseded?.();
+  const superseded=stage=>({status:'superseded',backend:'texyon',reason:'newer-request',stage});
+  if(obsolete())return superseded('before-build');
   if(mode==='preview'&&(this.config.route==='latexmk'||this.texEngine!=='xelatex'))return {...await this.run('final'),requestedMode:'preview',reason:'strict-'+this.texEngine};
   if(mode==='warmup'){
    if(!this.adaptive)return {status:'warmup-deferred'};
@@ -245,6 +248,7 @@ class SmartBuild {
   if(this.last&&this.last.contextKey!==s.contextKey)restartReasons.push('external-input-or-context-changed');
   const lifecycle={action:restartReasons.length?'started':'reused',reasons:restartReasons,changedFiles:changed};
   if(restartReasons.length){const openedAt=performance.now();await this.start(s);timings.engineStartMs=performance.now()-openedAt;}
+  if(obsolete())return superseded('after-open');
   timings.lifecycle=lifecycle;
   // Bibliography bytes were installed before opening this session.
   if(s.bibliography&&!this.config.pureTeXyoN&&!bibliographyReady())throw Error('Bibliography baseline unavailable');
@@ -259,13 +263,22 @@ class SmartBuild {
   }
   timings.syncMs=performance.now()-syncStart;
   const compileStart=performance.now();
-  let report=await this.request({op:'compile',files,texts,edits:{},viewport:null});this.check(report);let passes=0;
+  let report=await this.request({op:'compile',files,texts,edits:{},viewport:null});
   timings.compileMs=performance.now()-compileStart;this.last={key:s.key,manifest:s.manifest,contextKey:s.contextKey};
+  this.check(report);
+  if(obsolete())return superseded('after-compile');
+  let passes=0;
   // Keep the accepted engine snapshot, but do not export an obsolete preview.
   if(this.snapshot().key!==s.key)return {status:'superseded',backend:'texyon',timings};
   {
    const settleStart=performance.now();
-   do{report=await this.request({op:'fullPass'});this.check(report);passes++;if(report.status!=='passed'||typeof report.rerun!=='boolean')throw Error('Invalid fullPass response');}while(report.rerun&&passes<5);
+   do{
+    if(obsolete())return superseded('before-fullPass');
+    report=await this.request({op:'fullPass'});
+    this.check(report);
+    if(obsolete())return superseded('after-fullPass');
+    passes++;if(report.status!=='passed'||typeof report.rerun!=='boolean')throw Error('Invalid fullPass response');
+   }while(report.rerun&&passes<5);
    timings.settleMs=performance.now()-settleStart;
    if(report.rerun)throw Error('Not converged after 5 fullPass requests; PDF not published');
   }
@@ -281,10 +294,14 @@ class SmartBuild {
    }
    return {status:'warmup-ready',backend:'texyon',passes,pages:report.pageCount,timings,benefit};
   }
+  if(obsolete())return superseded('before-export');
   const exportStart=performance.now();
-  const pdf=await this.request({op:'export',now:Math.floor(Date.now()/1000)});if(pdf.status!=='exported')throw Error('Export failed');
+  const pdf=await this.request({op:'export',now:Math.floor(Date.now()/1000)});
+  if(obsolete())return superseded('after-export');
+  if(pdf.status!=='exported')throw Error('Export failed');
   timings.exportMs=performance.now()-exportStart;
   const resident=this.adaptive&&mode==='preview'?await this.memoryUsage():null;
+  if(obsolete())return superseded('before-publication');
   const checkedSnapshot=this.snapshot();
   if(mode==='preview'&&checkedSnapshot.key!==s.key)return {status:'superseded',backend:'texyon',timings};
   if(this.adaptive&&mode==='preview'){
@@ -298,6 +315,7 @@ class SmartBuild {
   return {status:'built',backend:'texyon',mode,synctex:false,requiresFinal:mode==='preview'&&!this.validCache(s),referenceStatus:this.config.pureTeXyoN&&s.bibliography?'supplied-bibliography-not-validated':'converged',passes,reusedPrefix:report.reusedPrefix,pages:report.pageCount,elapsedMs:Date.now()-start,timings,syncedFiles:Object.keys(texts).length,syncedBytes,output};
   }catch(e){
    await this.close();this.previewKey=null;
+   if(obsolete())return superseded('error');
    if(warming&&this.warmupCancelled){if(this.adaptive){this.performancePolicy.cancelled(this.policyKey(s),Date.now()-start);this.saveProfile();}return {status:'warmup-cancelled'};}
    if(!this.config.pureTeXyoN&&(this.config.route||'auto')==='auto'){
     let reason=e.message,recovery;
@@ -309,7 +327,10 @@ class SmartBuild {
     return {...await this.run('final'),requestedMode:'preview',reason};
    }
    throw e;
-  }finally{clearTimeout(budgetTimer);this.warming=false;}
+  }finally{
+   clearTimeout(budgetTimer);this.warming=false;
+   if(warming&&this.adaptive){this.performancePolicy.finishPreparation(Date.now()-start);this.saveProfile();}
+  }
  }
  check(r){if(r.aborted||r.tailPending||r.outcome==='errors'||r.diagnostics?.append?.some(d=>d.severity==='error')||r.published===false)throw Error('TeXyoN compilation failed; PDF not published');}
 }

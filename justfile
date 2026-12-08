@@ -56,8 +56,14 @@ test-burst:
 test-retry:
     .runtime/bounded-runner.exe 3072 120 .runtime/four-retry-job node.exe scripts/helix-build-retry-test.cjs
 
+test-stale:
+    .runtime/bounded-runner.exe 3072 180 .runtime/stale-preview-job node.exe scripts/helix-build-stale-test.cjs
+
+test-project-budget:
+    .runtime/bounded-runner.exe 3072 180 .runtime/project-preparation-job node.exe scripts/project-preparation-test.cjs
+
 # No parallel prerequisites: native engines stay serial and memory bounded.
-test-host: test-policy test-save-queue test-reads test-inputs test-burst test-retry test-build test-service test-watch
+test-host: test-policy test-save-queue test-reads test-inputs test-burst test-retry test-stale test-project-budget test-build test-service test-watch
 
 # Opt-in local protocol experiment; pinned source/dependencies must be staged.
 aux-prepare:

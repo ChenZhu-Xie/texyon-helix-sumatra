@@ -5,7 +5,7 @@ const source=word=>String.raw`\documentclass{article}\begin{document}${word}\end
 const modeFile=path.join(out,'mode.json'),pipe='\\\\.\\pipe\\service-burst-'+process.pid;fs.writeFileSync(modeFile,JSON.stringify({mode:'hybrid'}));
 const config=path.join(out,'config.json');fs.writeFileSync(config,JSON.stringify({root,primary:'main.tex',output:path.join(out,'result.pdf'),pipe,modeFile,previewWarmupDelayMs:60000}));
 const original=SmartBuild.prototype.build,calls=[];let hold=false,release;
-SmartBuild.prototype.build=async function(mode){calls.push(mode);if(hold){hold=false;await new Promise(r=>release=r);}return original.call(this,mode);};
+SmartBuild.prototype.build=async function(mode,control){calls.push(mode);if(hold){hold=false;await new Promise(r=>release=r);}return original.call(this,mode,control);};
 process.argv[2]=config;require('./helix-build-service.cjs');
 const request=data=>new Promise((resolve,reject)=>{let response='';const s=net.connect(pipe,()=>s.write(JSON.stringify(data)+'\n'));s.on('data',b=>response+=b);s.on('error',reject);s.on('end',()=>{try{const r=JSON.parse(response);if(r.error)throw Error(r.error);resolve(r);}catch(e){reject(e);}});});
 const delay=ms=>new Promise(r=>setTimeout(r,ms));

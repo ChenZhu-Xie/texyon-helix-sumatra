@@ -46,4 +46,23 @@ const cancelledBudget=make();cancelledBudget.native('a',2000,1);
 cancelledBudget.cancelled('a',6000);cancelledBudget.cancelled('a',6000);assert.equal(cancelledBudget.decision('a').reason,'preview-retry-budget');
 const explicitBudget=make();explicitBudget.native('a',10000,1);assert.equal(explicitBudget.preparation('a',20000).allowed,true,'Explicit initial budgets are not retry budgets');
 assert.equal(restart.decision('new-environment').reason,'preview-baseline-unavailable');assert.equal(restart.state.timeouts,undefined);
+const project=new PreviewPolicy({projectPreparationLimitMs:12000,projectPreparationLimit:3,projectWindowMs:10000},{},()=>now);
+for(const key of ['preamble-A','bibliography-B']){
+ project.native(key,2000,1);assert.equal(project.preparation(key,5000).allowed,true);project.timedOut(key,5000);
+}
+project.native('environment-C',2000,1);assert.equal(project.preparation('environment-C',5000).reason,'preview-project-budget');
+assert.equal(project.state.project.spentMs,10000);assert.equal(project.state.project.attempts,2);assert.equal(project.retryDelay(5000),10000);
+const persistent=new PreviewPolicy(project.options,JSON.parse(JSON.stringify(project.state)),()=>now);
+persistent.native('changed-config-D',2000,1);assert.equal(persistent.preparation('changed-config-D',5000).reason,'preview-project-budget');
+now+=10000;assert.equal(persistent.preparation('changed-config-D',5000).allowed,true);persistent.finishPreparation(300);
+assert.equal(persistent.state.project.spentMs,300);assert.equal(persistent.state.project.attempts,1);
+// Every started preparation consumes an attempt, including successes, ordinary
+// failures and stale sources. Only its measured time replaces the reservation.
+const successes=new PreviewPolicy({projectPreparationLimit:2},{},()=>now);
+for(const key of ['A','B']){successes.native(key,2000,1);successes.preparation(key,5000);successes.warm(key,300,100,1,200);}
+successes.native('C',2000,1);assert.equal(successes.preparation('C',5000).reason,'preview-project-budget');assert.equal(successes.state.project.spentMs,600);
+const crash=new PreviewPolicy({projectPreparationLimitMs:6000},{},()=>now);crash.native('a',2000,1);crash.preparation('a',5000);
+const reboot=new PreviewPolicy(crash.options,JSON.parse(JSON.stringify(crash.state)),()=>now);reboot.native('b',2000,1);
+assert.equal(reboot.state.project.active,undefined);assert.equal(reboot.state.project.spentMs,5000);assert.equal(reboot.preparation('b',5000).reason,'preview-project-budget');
+assert.equal(successes.decision('C').allowed,true,'Project budget only blocks new preparation, not a resident preview');
 console.log('PASS measured preview policy');

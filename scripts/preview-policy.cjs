@@ -1,12 +1,29 @@
 // Measurements guide auto routing only. No engine-specific correctness claims.
 class PreviewPolicy {
  constructor(options={},saved={},now=()=>Date.now()){
-  this.options={minSavingRatio:0.2,minSavingMs:100,maxResidentMiB:512,memorySampleMs:10000,paybackEdits:8,poorSamples:2,cancelLimit:2,cooldownMs:300000,unprovenIdleMs:60000,timeoutRetryLimit:1,failedPreparationLimitMs:12000,...options};
+  this.options={minSavingRatio:0.2,minSavingMs:100,maxResidentMiB:512,memorySampleMs:10000,paybackEdits:8,poorSamples:2,cancelLimit:2,cooldownMs:300000,unprovenIdleMs:60000,timeoutRetryLimit:1,failedPreparationLimitMs:12000,projectPreparationLimitMs:30000,projectPreparationLimit:6,projectWindowMs:1800000,...options};
   for(const [name,value] of Object.entries(this.options))if(!Number.isFinite(value)||value<0)throw Error('Invalid previewPolicy.'+name);
-  if(this.options.minSavingRatio>=1||this.options.maxResidentMiB===0||this.options.paybackEdits<1||this.options.poorSamples<1||this.options.cancelLimit<1)throw Error('Invalid previewPolicy thresholds');
+  if(this.options.minSavingRatio>=1||this.options.maxResidentMiB===0||this.options.paybackEdits<1||this.options.poorSamples<1||this.options.cancelLimit<1||this.options.projectPreparationLimitMs===0||this.options.projectPreparationLimit<1||this.options.projectWindowMs===0)throw Error('Invalid previewPolicy thresholds');
   this.state=saved&&saved.version===1?saved:{};this.now=now;
+  // An interrupted process keeps its full reservation charged. It must not
+  // refund a preparation whose completion was never recorded.
+  if(this.state.project)delete this.state.project.active;
  }
- scope(key){if(this.state.key!==key)this.state={version:1,key};return this.state;}
+ scope(key){if(this.state.key!==key)this.state={version:1,key,...(this.state.project?{project:this.state.project}:{})};return this.state;}
+ project(){
+  const s=this.state;
+  if(!s.project||(!s.project.active&&this.now()-s.project.windowStart>=this.options.projectWindowMs))s.project={windowStart:this.now(),spentMs:0,attempts:0};
+  return s.project;
+ }
+ projectDecision(budgetMs=0){
+  const p=this.project();
+  if(p.attempts>=this.options.projectPreparationLimit||p.spentMs>=this.options.projectPreparationLimitMs||p.spentMs+budgetMs>this.options.projectPreparationLimitMs)return {allowed:false,temporary:true,reason:'preview-project-budget',retryAfterMs:Math.max(1,p.windowStart+this.options.projectWindowMs-this.now())};
+  return {allowed:true};
+ }
+ finishPreparation(elapsedMs){
+  const p=this.state.project;if(!p?.active)return;
+  p.spentMs=Math.max(0,p.spentMs-p.active.reservedMs+Math.max(0,elapsedMs));delete p.active;
+ }
  native(key,elapsedMs,passes){const s=this.scope(key);if(passes>0&&elapsedMs>0){const estimate=elapsedMs/passes;s.nativeMs=s.nativeMs?Math.min(s.nativeMs,estimate):estimate;s.nativeSamples=(s.nativeSamples||0)+1;}}
  decision(key){
   const s=this.scope(key);
@@ -16,19 +33,24 @@ class PreviewPolicy {
   return {allowed:true};
  }
  disable(reason){this.state.disabled=reason;return {allowed:false,reason};}
- retryDelay(){
+ retryDelay(budgetMs=0){
   const s=this.state;
   if(!s.retryPending||s.disabled)return null;
-  return Math.max(0,(s.cooldownUntil||0)-this.now());
+  const project=this.projectDecision(budgetMs);
+  return Math.max(0,(s.cooldownUntil||0)-this.now(),project.retryAfterMs||0);
  }
  preparation(key,budgetMs){
+  const s=this.scope(key);
+  const project=this.projectDecision(budgetMs);
+  if(!project.allowed){s.retryPending=true;return project;}
   const decision=this.decision(key);if(!decision.allowed)return decision;
-  const s=this.state;
   if(s.failedPreparationMs>0&&s.failedPreparationMs+budgetMs>this.options.failedPreparationLimitMs)return this.disable('preview-retry-cost');
   s.retryPending=false;
+  const ledger=this.project();ledger.attempts++;ledger.spentMs+=budgetMs;ledger.active={reservedMs:budgetMs};
   return decision;
  }
  timedOut(key,elapsedMs){
+  this.finishPreparation(elapsedMs);
   const s=this.scope(key);s.timeouts=(s.timeouts||0)+1;
   this.failedPreparation(elapsedMs);
   if(s.timeouts>this.options.timeoutRetryLimit||s.failedPreparationMs>=this.options.failedPreparationLimitMs)return this.disable('preview-retry-budget');
@@ -46,6 +68,7 @@ class PreviewPolicy {
   return {allowed:true};
  }
  warm(key,elapsedMs,settleMs,passes,residentMiB){
+  this.finishPreparation(elapsedMs);
   const s=this.scope(key),cost=elapsedMs+Math.max(0,s.debtMs||0)+(s.pendingCancelledMs||0);
   s.warmupMs=elapsedMs;s.debtMs=cost;s.pendingCancelledMs=0;s.cancelled=0;s.retryPending=false;s.previews=0;s.poor=0;s.nativeRefreshes=0;s.totalSavingMs=0;
   const memory=this.memory(residentMiB);if(!memory.allowed)return memory;
@@ -74,6 +97,7 @@ class PreviewPolicy {
   return {allowed:true};
  }
  cancelled(key,elapsedMs){
+  this.finishPreparation(elapsedMs);
   const s=this.scope(key);s.cancelled=(s.cancelled||0)+1;s.cancelledPreparationMs=(s.cancelledPreparationMs||0)+elapsedMs;this.failedPreparation(elapsedMs);
   if(s.failedPreparationMs>=this.options.failedPreparationLimitMs){this.disable('preview-retry-budget');return;}
   if(s.cancelled>=this.options.cancelLimit)s.cooldownUntil=this.now()+this.options.cooldownMs;
