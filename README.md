@@ -78,7 +78,7 @@ GUI 测试 profile 显式设置 `ReuseInstance = false`，并检查新窗口属�
 
 实测结论与资源表见 [对照报告](docs/comparison-report.md)。本论文中后段编辑有增量收益，文首及从零编译没有普遍优势；必须同时考虑常驻内存代价。
 
-当前生产版的短篇 pdfLaTeX、短篇 XeLaTeX、整篇博论三模式对照见[完整逐场景矩阵](docs/current-mode-benchmark-report.md)，包含两轮正文、各位置长段增删、文献更新、失去常驻状态、原样保存与显式跳转。固定官方引擎，未启用实验协议。已有样本可用 `just benchmark-current '.runtime/new-benchmark'` 串行复测，进程树内存上限 4 GiB；论文与原始结果只写 `.runtime`。修复前的[历史测评](docs/mode-benchmark-report.md)与当前预览收敛口径不同；行为说明见[智能构建](docs/smart-build.md)。
+短篇 pdfLaTeX、短篇 XeLaTeX、整篇博论三模式对照见[逐场景矩阵](docs/current-mode-benchmark-report.md)，包含两轮正文、各位置长段增删、文献更新、失去常驻状态、原样保存与显式跳转。最新一轮固定基线 `0958a81` 和官方引擎，235 次请求后纯 TeXyoN 长篇遇到内存分配失败，14 次未执行；hybrid/latexmk 的全部场景已完成，失败与空缺明确标注。后续宿主改动的针对性验证单列，未混入此表。已有样本可用 `just benchmark-current '.runtime/new-benchmark'` 串行复测，进程树内存上限 4 GiB；论文与原始结果只写 `.runtime`。修复前的[历史测评](docs/mode-benchmark-report.md)与当前预览收敛口径不同；行为说明见[智能构建](docs/smart-build.md)。
 
 `scripts/compare-probe.cjs` 对同一 staged 副本预置文首、中间、末尾三个等长标记。支持 `xelatex`（直接运行 xelatex.exe -no-pdf，再直接运行 xdvipdfmx.exe）、`texyon`（一次常驻进程）、`latexmk`（日常自动多轮构建）。每个模式在自己的目录中生成辅助文件，修改原论文前必须先制作副本。
 
@@ -109,6 +109,8 @@ set FONTCONFIG_FILE=E:\Runtime\texlive\2024\texmf-var\fonts\conf\fonts.conf
 同日继续完成无效预热的扫描前判断、快照/哈希及 SyncTeX 转换的单任务后台线程处理，目的为减少新保存和取消被同步工作阻塞。冷启动及额外内存也计入验证，详见[宿主优化记录](docs/hybrid-host-improvements.md)。内容校验和最终发布仍受原有正确性保护。
 
 后续增加流式验证、过时扫描的协作取消、扫描前预算预留及逐文件异步工作副本同步。独立进程测量显示验证内存下降；异步副本同步以少量额外阶段耗时换取更低阻塞，具体样本和限制见同一记录的最新章节。
+
+继续完成缓存命中时的源码延迟加载，以及从扫描开始计算的预热全流程截止时间；缓存与等长编辑对照、扫描超时的内存/账本保护和完整回归见同一[宿主优化记录](docs/hybrid-host-improvements.md)。三模式矩阵仍明确标为改动前固定基线，不将针对性收益推广到所有编辑场景。
 
 配置 `engine` 可选 `xelatex`（默认）、`pdflatex`、`lualatex`。后两者走对应的 latexmk 模式，共享调度优化，不使用 TeXyoN。资产和文献变化保守使用原生构建，由 latexmk 判断需要重新运行的规则。
 

@@ -11,12 +11,14 @@ class PreviewPolicy {
  }
  scope(key){if(this.state.key!==key)this.state={version:1,key,...(this.state.project?{project:this.state.project}:{})};return this.state;}
  project(){
-  const s=this.state;
+  const s=this.state;s.version=1;
   if(!s.project||(!s.project.active&&this.now()-s.project.windowStart>=this.options.projectWindowMs))s.project={windowStart:this.now(),spentMs:0,attempts:0};
   return s.project;
  }
  projectDecision(budgetMs=0){
   const p=this.project();
+  if(p.scanTimeouts>this.options.timeoutRetryLimit)return {allowed:false,temporary:true,reason:'preview-project-scan-budget',retryAfterMs:Math.max(1,p.windowStart+this.options.projectWindowMs-this.now())};
+  if(p.scanCooldownUntil>this.now())return {allowed:false,temporary:true,reason:'preview-scan-cooldown',retryAfterMs:p.scanCooldownUntil-this.now()};
   const spent=p.spentMs-(p.active?.phase==='scan'?p.active.reservedMs:0);
   if(p.attempts>=this.options.projectPreparationLimit||spent>=this.options.projectPreparationLimitMs||spent+budgetMs>this.options.projectPreparationLimitMs)return {allowed:false,temporary:true,reason:'preview-project-budget',retryAfterMs:Math.max(1,p.windowStart+this.options.projectWindowMs-this.now())};
   return {allowed:true};
@@ -26,6 +28,10 @@ class PreviewPolicy {
   const p=this.project();if(p.active)throw Error('Preparation already active');
   p.spentMs+=budgetMs;p.scans=(p.scans||0)+1;p.active={reservedMs:budgetMs,phase:'scan'};
   return decision;
+ }
+ scanTimedOut(elapsedMs){
+  this.finishPreparation(elapsedMs);const p=this.project();p.scanTimeouts=(p.scanTimeouts||0)+1;p.scanCooldownUntil=this.now()+this.options.cooldownMs;this.state.retryPending=true;
+  const decision=this.projectDecision();return {status:'warmup-disabled',reason:p.scanTimeouts>this.options.timeoutRetryLimit?decision.reason:'preview-scan-timeout-cooldown',retryAfterMs:decision.retryAfterMs??this.options.cooldownMs};
  }
  finishPreparation(elapsedMs){
   const p=this.state.project;if(!p?.active)return;

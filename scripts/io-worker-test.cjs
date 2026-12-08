@@ -14,6 +14,14 @@ const wait=ms=>new Promise(r=>setTimeout(r,ms));
  const full=b.snapshot(),streamed=await b.snapshotAsync({contents:false});
  for(const name of ['key','contextKey','bibliographyKey','bibliographyContextKey','bibliography'])assert.equal(streamed[name],full[name]);
  assert.deepEqual(streamed.manifest,full.manifest);assert.equal(streamed.io.maxReadBufferBytes,256*1024);
+ b.cache.key=full.key;b.cache.manifest=full.manifest;const hit=await b.snapshotAsync({contents:'cache-aware'});
+ assert.equal(hit.files,undefined);assert.equal(hit.io.contentBytes,0);assert.equal(b.policyKey(hit),b.policyKey(full));
+ const missTimes=fs.statSync(main);fs.writeFileSync(main,'CCCC');fs.utimesSync(main,missTimes.atime,missTimes.mtime);
+ const miss=await b.snapshotAsync({contents:'cache-aware'});assert.notEqual(miss.key,full.key);assert.deepEqual(miss.files,b.snapshot().files);assert.ok(miss.io.contentBytes>16*1024*1024);
+ assert.equal(miss.io.reads,6,'A main-file edit must read each project/dependency file only once');
+ const chapter=path.join(root,'chapter.tex'),chapterTimes=fs.statSync(chapter);fs.appendFileSync(chapter,' Changed chapter');fs.utimesSync(chapter,chapterTimes.atime,chapterTimes.mtime);
+ b.cache.key=miss.key;b.cache.manifest=miss.manifest;
+ const chapterMiss=await b.snapshotAsync({contents:'cache-aware'});assert.notEqual(chapterMiss.key,miss.key);assert.deepEqual(chapterMiss.files,b.snapshot().files,'Secondary input change must hydrate and validate the lean miss');
  const env=process.env.TEXINPUTS,priorEnvKey=b.snapshot().key;process.env.TEXINPUTS='worker-test-new-environment';
  try{const changed=await b.snapshotAsync();assert.equal(changed.key,b.snapshot().key);assert.notEqual(changed.key,priorEnvKey);}finally{if(env===undefined)delete process.env.TEXINPUTS;else process.env.TEXINPUTS=env;}
  const times=fs.statSync(main),beforeEdit=b.snapshot().key;fs.writeFileSync(main,'BBBB');fs.utimesSync(main,times.atime,times.mtime);assert.notEqual((await b.snapshotAsync()).key,beforeEdit);

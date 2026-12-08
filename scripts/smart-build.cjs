@@ -29,11 +29,12 @@ class SmartBuild {
   this.performancePolicy=new (require('./preview-policy.cjs').PreviewPolicy)(config.previewPolicy,profile);
  }
  snapshot(knownFiles,reads=new ContentReads(),{contents=true}={}){
-  const files=knownFiles||{},manifest={},hints={};let bibliography=false;
+  const files=knownFiles||{},manifest={},hints={};let bibliography=false,preambleHash;
   const accept=(name,file,known)=>{
    const textual=/\.(tex|sty|cls|def)$/i.test(name),bytes=known||(contents||textual?reads.read(file):undefined);
    const digest=known?hash(known):reads.digest(file);if(digest===null)throw Error('Input disappeared: '+file);
    if(contents)files[name]=bytes;manifest[name]=digest;
+   if(name===this.primary)preambleHash=hash(bytes.toString().split('\\begin{document}')[0]);
    bibliography||=/\.bib$/i.test(name)||(textual&&/biblatex|\\bibliography\b/.test(bytes.toString()));
    // Preserve the full-text routing hint exactly; release each text file after
    // parsing it. Binary assets and external dependencies need only chunk hashes.
@@ -53,7 +54,7 @@ class SmartBuild {
   if(!Object.hasOwn(manifest,this.primary))throw Error('Primary source missing');
   // A routing hint, not a TeX parser. Custom citation macros still require final.
   const bibliographyKey=hash(JSON.stringify(Object.entries(hints)));
-  return this.contextualize({...(contents?{files}:{}),manifest,bibliography,bibliographyKey},reads);
+  return this.contextualize({...(contents?{files}:{}),manifest,bibliography,bibliographyKey,preambleHash},reads);
  }
  contextualize(source,reads,dependencies=this.cache.dependencies||[]){
   const external={};for(const dep of new Set([...dependencies,...(this.config.extraDependencies||[])]))external[dep]=reads.digest(dep);
@@ -63,9 +64,13 @@ class SmartBuild {
   return {...source,key:hash(JSON.stringify({manifest:source.manifest,contextKey})),contextKey,bibliographyContextKey};
  }
  async snapshotAsync({contents=true,settleDependencies,cancellable=['preview','warmup'].includes(this.runMode)}={}){
+  this.checkWarmupDeadline();
   this.ioTask??=new(require('./io-task.cjs').IOTask)();
   const environment=Object.fromEntries(['PATH','FONTCONFIG_FILE','TEXINPUTS','BIBINPUTS'].map(name=>[name,process.env[name]]));
-  const result=await this.ioTask.run('snapshot',{config:this.config,root:this.root,primary:this.primary,dependencies:this.cache.dependencies||[],settleDependencies,contents,environment},{cancellable});
+  const cacheKeys=contents==='cache-aware'?[this.cache.key,this.previewKey].filter(Boolean):[];
+  const primaryHashes=cacheKeys.map(key=>key===this.cache.key?this.cache.manifest?.[this.primary]:this.last?.key===key?this.last.manifest[this.primary]:undefined);
+  const result=await this.ioTask.run('snapshot',{config:this.config,root:this.root,primary:this.primary,dependencies:this.cache.dependencies||[],settleDependencies,contents,cacheKeys,primaryHashes,environment},{cancellable});
+  this.checkWarmupDeadline();
   if(result.files)for(const [name,bytes] of Object.entries(result.files))result.files[name]=Buffer.from(bytes.buffer,bytes.byteOffset,bytes.byteLength);
   return result;
  }
@@ -74,10 +79,11 @@ class SmartBuild {
   const bytes=await this.ioTask.run('synctex',{bytes:raw,work:this.nativeWork,root:this.root,inputs},{cancellable:['preview','warmup'].includes(this.runMode)});
   return Buffer.from(bytes.buffer,bytes.byteOffset,bytes.byteLength);
  }
- async request(message){let timer;try{return await Promise.race([this.engine.request(message),new Promise((_,reject)=>{timer=setTimeout(()=>{this.engine.process.kill();reject(Error(`Timeout ${message.op}`));},180000);})]);}finally{clearTimeout(timer);}}
+ async request(message){this.checkWarmupDeadline();let timer;try{const result=await Promise.race([this.engine.request(message),new Promise((_,reject)=>{timer=setTimeout(()=>{this.engine.process.kill();reject(Error(`Timeout ${message.op}`));},180000);})]);this.checkWarmupDeadline();return result;}finally{clearTimeout(timer);}}
  async close(){if(this.engine){const e=this.engine;this.engine=null;await e.close();}await this.ioTask?.close();this.last=null;this.revisions={};this.previewReady=false;this.memorySample=null;}
  get adaptive(){return !this.config.pureTeXyoN&&(this.config.route||'auto')==='auto'&&this.texEngine==='xelatex';}
- policyKey(s){return hash(JSON.stringify({version:2,options:this.performancePolicy.options,context:s.contextKey,preamble:hash(s.files[this.primary].toString().split('\\begin{document}')[0]),nonTex:Object.entries(s.manifest).filter(([n])=>!n.endsWith('.tex'))}));}
+ policyKey(s){return hash(JSON.stringify({version:2,options:this.performancePolicy.options,context:s.contextKey,preamble:s.preambleHash??hash(s.files[this.primary].toString().split('\\begin{document}')[0]),nonTex:Object.entries(s.manifest).filter(([n])=>!n.endsWith('.tex'))}));}
+ checkWarmupDeadline(){if(this.warmupDeadline!==undefined&&performance.now()>=this.warmupDeadline){this.warmupExpired=true;throw Object.assign(Error('Warmup deadline exceeded'),{code:'WARMUP_TIMEOUT'});}}
  saveProfile(){fs.writeFileSync(this.profileFile+'.staged',JSON.stringify(this.performancePolicy.state,null,2));fs.renameSync(this.profileFile+'.staged',this.profileFile);}
  previewIdleLimitMs(){return this.adaptive?this.performancePolicy.idleLimit():Infinity;}
  warmupPreflight(){
@@ -130,10 +136,10 @@ class SmartBuild {
   finally{this.preparing=false;}
  }
  async start(s){
-  await this.close();this.work=path.join(this.state,'session-'+Date.now());fs.mkdirSync(this.work);
+  await this.close();this.checkWarmupDeadline();this.work=path.join(this.state,'session-'+Date.now());fs.mkdirSync(this.work);
   for(const [name,bytes] of Object.entries(s.files)){const dest=path.join(this.work,name);fs.mkdirSync(path.dirname(dest),{recursive:true});fs.writeFileSync(dest,bytes);}
   if(s.bibliography&&!this.config.pureTeXyoN){const work=path.join(this.state,'final');for(const n of fs.readdirSync(work).filter(n=>n.endsWith('.bbl')))fs.copyFileSync(path.join(work,n),path.join(this.work,n));}
-  const ext=path.resolve(__dirname,'../.tools/texyon-v0.4.0/extension');
+  this.checkWarmupDeadline();const ext=path.resolve(__dirname,'../.tools/texyon-v0.4.0/extension');
   const {NativeEngine}=require(path.join(ext,'engine.js'));
   this.engine=new NativeEngine(path.join(ext,'bin/texyon.exe'),{cwd:this.work,pack:path.join(ext,'pack'),checkpointMib:256,onExit:()=>{},onStderr:t=>fs.appendFileSync(path.join(this.work,'engine.log'),t)});
   const opened=await this.request({op:'open',format:'latex',primary:this.primary,root:this.work,raster:true,buildDate:Math.floor(Date.now()/1000)});
@@ -189,12 +195,12 @@ class SmartBuild {
   const {mapSyncTeX}=require('./synctex-map.cjs');
   const raw=reads.read(this.nativeSync),pdf=reads.read(this.nativePdf),pdfHash=reads.digest(this.nativePdf);
   if(!raw||!pdf)throw Error('Native PDF/SyncTeX missing');
-  const key=hash(JSON.stringify({version:1,root:this.root,work:this.nativeWork,syncHash:reads.digest(this.nativeSync),inputs:Object.keys(s.files).sort()}));
+  const key=hash(JSON.stringify({version:1,root:this.root,work:this.nativeWork,syncHash:reads.digest(this.nativeSync),inputs:Object.keys(s.manifest).sort()}));
   const mappedFile=path.join(this.state,'mapped.synctex.gz'),metadataFile=path.join(this.state,'mapped-synctex.json');
   let sync,metadata,mapping='reused';
   try{metadata=JSON.parse(fs.readFileSync(metadataFile));if(metadata.key===key&&reads.matches(mappedFile,metadata.hash,true))sync=reads.read(mappedFile);}catch{}
   if(!sync){
-   sync=mapSyncTeX(raw,this.nativeWork,this.root,s.files);metadata={key,hash:hash(sync)};mapping='mapped';
+   sync=mapSyncTeX(raw,this.nativeWork,this.root,s.files||s.manifest);metadata={key,hash:hash(sync)};mapping='mapped';
    fs.writeFileSync(mappedFile+'.staged',sync);fs.renameSync(mappedFile+'.staged',mappedFile);
    fs.writeFileSync(metadataFile+'.staged',JSON.stringify(metadata));fs.renameSync(metadataFile+'.staged',metadataFile);
   }
@@ -208,7 +214,7 @@ class SmartBuild {
   }
   // Viewer readiness also checks mtime. A content-identical save may advance
   // source mtime: refresh only PDF metadata, never rewrite its unchanged bytes.
-  const newest=Math.max(...Object.keys(s.files).filter(n=>n.endsWith('.tex')).map(n=>fs.statSync(path.join(this.root,n)).mtimeMs));
+  const newest=Math.max(...Object.keys(s.manifest).filter(n=>n.endsWith('.tex')).map(n=>fs.statSync(path.join(this.root,n)).mtimeMs));
   if(fs.statSync(output).mtimeMs<newest){const time=new Date(Math.max(Date.now(),Math.ceil(newest)));fs.utimesSync(output,time,time);publication.mtimeRefreshed=true;}
   this.lastPublication=publication;
   return output;
@@ -216,11 +222,11 @@ class SmartBuild {
  async publishNativeAsync(s,{reads=new ContentReads(),settleDependencies}={}){
   const raw=reads.read(this.nativeSync),pdfHash=reads.digest(this.nativePdf),syncHash=reads.digest(this.nativeSync);
   if(!raw||!pdfHash)throw Error('Native PDF/SyncTeX missing');
-  const key=hash(JSON.stringify({version:1,root:this.root,work:this.nativeWork,syncHash,inputs:Object.keys(s.files).sort()}));
+  const key=hash(JSON.stringify({version:1,root:this.root,work:this.nativeWork,syncHash,inputs:Object.keys(s.manifest).sort()}));
   const mappedFile=path.join(this.state,'mapped.synctex.gz'),metadataFile=path.join(this.state,'mapped-synctex.json');let mapped=false;
   let metadata;try{metadata=JSON.parse(fs.readFileSync(metadataFile));}catch{}
   if(metadata?.key!==key||!reads.matches(mappedFile,metadata.hash)){
-   const sync=await this.mapSyncTeXAsync(raw,Object.keys(s.files));metadata={key,hash:hash(sync)};mapped=true;
+   const sync=await this.mapSyncTeXAsync(raw,Object.keys(s.manifest));metadata={key,hash:hash(sync)};mapped=true;
    fs.writeFileSync(mappedFile+'.staged',sync);fs.renameSync(mappedFile+'.staged',mappedFile);
    fs.writeFileSync(metadataFile+'.staged',JSON.stringify(metadata));fs.renameSync(metadataFile+'.staged',metadataFile);
   }
@@ -238,12 +244,18 @@ class SmartBuild {
    const lock=path.join(this.state,'build.lock');let fd;
    try{fd=fs.openSync(lock,'wx');}catch(e){if(e.code==='EEXIST')throw Error('Build locked: '+lock);throw e;}
    try{
-    this.isSuperseded=control.isSuperseded;this.warmupStartedAt=null;fs.writeFileSync(fd,String(process.pid));return await this.run(mode);
+    this.isSuperseded=control.isSuperseded;this.warmupStartedAt=null;this.warmupExpired=false;fs.writeFileSync(fd,String(process.pid));return await this.run(mode);
    }catch(error){
     if(error.code==='IO_CANCELLED'&&this.runMode==='preview'&&this.isSuperseded?.())return {status:'superseded',backend:'texyon',reason:'newer-request',stage:'during-'+error.op};
     if(error.code==='IO_CANCELLED'&&mode==='warmup'&&this.warmupCancelled)return {status:'warmup-cancelled'};
+    if(mode==='warmup'&&this.warmupExpired){
+     await this.ioTask?.close();
+     if(this.warmupCancelled)return {status:'warmup-cancelled'};
+     return this.performancePolicy.scanTimedOut(Date.now()-this.warmupStartedAt);
+    }
     throw error;
    }finally{
+    clearTimeout(this.warmupTimer);this.warmupDeadline=undefined;
     try{if(mode==='warmup'&&this.warmupStartedAt!==null){this.performancePolicy.finishPreparation(Date.now()-this.warmupStartedAt);this.saveProfile();}}
     finally{this.runMode=null;this.isSuperseded=null;fs.closeSync(fd);fs.unlinkSync(lock);}
    }
@@ -260,10 +272,14 @@ class SmartBuild {
    if(this.warmupCancelled)return {status:'warmup-cancelled'};
    const gate=this.warmupPreflight();if(gate)return gate;
    const admission=this.performancePolicy.beginScan(this.previewBudgetMs);if(!admission.allowed)return {status:'warmup-disabled',reason:admission.reason,retryAfterMs:admission.retryAfterMs};
-   this.warmupStartedAt=Date.now();this.saveProfile();
+   this.warmupStartedAt=Date.now();this.warmupDeadline=performance.now()+this.previewBudgetMs;
+   this.warmupTimer=setTimeout(()=>{
+    this.warmupExpired=true;if(this.warming)this.engine?.process.kill();
+    void this.ioTask?.close(Object.assign(Error('Warmup deadline exceeded'),{code:'WARMUP_TIMEOUT'}));
+   },this.previewBudgetMs);this.saveProfile();
   }
   const start=prepared?.start??Date.now(),snapshotStart=performance.now(),reads=prepared?.reads||new ContentReads();
-  let s=prepared?.snapshot||await this.snapshotAsync();const timings=prepared?.timings||{snapshotMs:performance.now()-snapshotStart};
+  let s=prepared?.snapshot||await this.snapshotAsync({contents:mode==='warmup'?true:'cache-aware'});const timings=prepared?.timings||{snapshotMs:performance.now()-snapshotStart};
   if(obsolete())return superseded('after-snapshot');
   if(mode==='warmup'&&this.warmupCancelled)return {status:'warmup-cancelled'};
   if(this.adaptive&&this.warmupGate?.scopeKey!==this.policyKey(s))this.warmupGate=null;
@@ -274,7 +290,8 @@ class SmartBuild {
   const bblFile=path.join(this.state,'final',path.basename(this.primary,'.tex')+'.bbl');
   const bibliographyReady=()=>this.cache.bibliographyKey===s.bibliographyKey&&this.cache.bibliographyContextKey===s.bibliographyContextKey&&reads.matches(bblFile,this.cache.bblHash);
   if(mode==='warmup'){
-   if(!this.validCache(s,reads))return {status:'warmup-deferred'};
+   const valid=this.validCache(s,reads);this.checkWarmupDeadline();
+   if(!valid)return {status:'warmup-deferred'};
    if(this.cache.previewPolicy?.key===this.policyKey(s))return {status:'warmup-disabled',reason:this.cache.previewPolicy.reason};
    if(this.engine&&this.previewReady&&this.last?.key===s.key)return {status:'warmup-ready'};
    const decision=this.performancePolicy.preparation(this.policyKey(s),this.previewBudgetMs);this.saveProfile();
@@ -284,10 +301,16 @@ class SmartBuild {
    const changed=this.last?Object.keys({...this.last.manifest,...s.manifest}).filter(n=>this.last.manifest[n]!==s.manifest[n]):[];
    const decision=this.performancePolicy.decision(this.policyKey(s));
    if(!decision.allowed&&this.engine){await this.close();return {...await this.run('final'),requestedMode:'preview',reason:decision.reason};}
-   const reason=this.validCache(s,reads)?'native-cache':s.bibliography&&!bibliographyReady()?'bibliography-changed':!decision.allowed?decision.reason:!this.engine||!this.previewReady?'preview-not-ready':changed.some(n=>!s.files[n]||!n.endsWith('.tex'))||this.last.contextKey!==s.contextKey?'preview-inputs-changed':null;
+   const reason=this.validCache(s,reads)?'native-cache':s.bibliography&&!bibliographyReady()?'bibliography-changed':!decision.allowed?decision.reason:!this.engine||!this.previewReady?'preview-not-ready':changed.some(n=>!s.manifest[n]||!n.endsWith('.tex'))||this.last.contextKey!==s.contextKey?'preview-inputs-changed':null;
    if(reason)return {...await redirect(),requestedMode:'preview',reason};
   }
   if(mode==='preview'&&s.bibliography&&!this.config.pureTeXyoN&&!bibliographyReady())return {...await redirect(),requestedMode:'preview',reason:'bibliography-changed'};
+  if(!s.files){
+   const loadStart=performance.now(),loaded=await this.snapshotAsync();
+   if(loaded.key!==s.key)throw Error('Inputs changed while loading; save again');
+   s=loaded;reads.entries.clear();timings.contentLoadMs=performance.now()-loadStart;
+   if(obsolete())return superseded('after-content-load');
+  }
   if(mode==='final'&&(s.bibliography||this.config.route!=='texyon')){
    const replacesPreview=this.previewKey===s.key;
    // Persistent isolated workspace lets latexmk skip Biber/TeX when appropriate.
@@ -344,8 +367,9 @@ class SmartBuild {
   let budgetExpired=false;
   reads.entries.clear();
   const warming=mode==='warmup';this.warming=warming;
-  const budgetTimer=!this.config.pureTeXyoN&&(warming||(this.config.route||'auto')==='auto')?setTimeout(()=>{budgetExpired=true;this.engine?.process.kill();void this.ioTask?.close(Error('Preview budget exceeded'));},this.previewBudgetMs):null;
+  const budgetTimer=!warming&&!this.config.pureTeXyoN&&(this.config.route||'auto')==='auto'?setTimeout(()=>{budgetExpired=true;this.engine?.process.kill();void this.ioTask?.close(Error('Preview budget exceeded'));},this.previewBudgetMs):null;
   try{
+  this.checkWarmupDeadline();
   const changed=this.last?Object.keys({...this.last.manifest,...s.manifest}).filter(n=>this.last.manifest[n]!==s.manifest[n]):[];
   const restartReasons=[];
   if(!this.engine)restartReasons.push('no-resident-engine');
@@ -430,7 +454,7 @@ class SmartBuild {
    if(warming&&this.warmupCancelled){if(this.adaptive){this.performancePolicy.cancelled(this.policyKey(s),Date.now()-start);this.saveProfile();}return {status:'warmup-cancelled'};}
    if(!this.config.pureTeXyoN&&(this.config.route||'auto')==='auto'){
     let reason=e.message,recovery;
-    if(budgetExpired){
+    if(budgetExpired||(warming&&this.warmupExpired)){
      recovery=this.performancePolicy.timedOut(this.policyKey(s),Date.now()-start);reason=recovery.reason;this.saveProfile();
      if(!recovery.temporary)this.disablePreview(s,reason);
     }else this.disablePreview(s,reason);

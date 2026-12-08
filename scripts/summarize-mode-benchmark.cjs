@@ -20,8 +20,16 @@ for(const sample of ['short-pdflatex','short-xelatex','thesis-xelatex'])for(cons
  const dir=candidates.find(p=>fs.existsSync(path.join(p,'measurements.json'))&&fs.existsSync(path.join(p+'-monitor','result.json')));if(!dir)continue;
  const measurements=path.join(dir,'measurements.json');
  const raw=JSON.parse(fs.readFileSync(measurements)),r=resources(dir+'-monitor');
+ let failureEvidence;
+ if(raw.error){
+  const state=path.join(dir,'.smart-build-result'),messages=[];
+  if(fs.existsSync(state))for(const name of fs.readdirSync(state).filter(n=>n.startsWith('session-'))){
+   const log=path.join(state,name,'engine.log');if(fs.existsSync(log))for(const line of fs.readFileSync(log,'utf8').split(/\r?\n/))if(/memory allocation of \d+ bytes failed/.test(line))messages.push(line);
+  }
+  if(messages.length)failureEvidence={source:'engine.log',messages:[...new Set(messages)],meaning:'Engine reported an allocation failure; observed Job peak alone does not establish a specific Windows allocation-limit cause.'};
+ }
  runs.push({sample,mode,engine:raw.engine,sourceSha256:raw.sourceSha256,bibliographyRounds:raw.bibliographyRounds||2,idleMs:raw.idleMs||3000,warmups:raw.warmups,completed:raw.completed||false,error:cleanError(raw.error),monitor:r.monitor,
-  idle:raw.idle.map(i=>({...i,resources:r.interval(i.startEpochMs,i.endEpochMs)})),
+  failureEvidence,idle:raw.idle.map(i=>({...i,resources:r.interval(i.startEpochMs,i.endEpochMs)})),
   fullPassCheck:raw.fullPassCheck?{...raw.fullPassCheck,resources:r.interval(raw.fullPassCheck.startEpochMs,raw.fullPassCheck.endEpochMs)}:undefined,
   rows:raw.rows.map((row,index)=>({label:row.label,totalMs:row.totalMs,status:row.status,backend:row.backend,error:cleanError(row.error),verificationError:cleanError(row.verificationError),referenceStatus:row.referenceStatus,requiresFinal:row.requiresFinal,synctex:row.synctex,warnings:row.warnings,reason:row.reason,passes:row.passes,publication:row.publication,timings:row.timings,latexmkRuns:row.latexmkRuns,biberRan:mode==='latexmk'?!!row.directBiberLogMtimeMs&&row.directBiberLogMtimeMs!==raw.rows[index-1]?.directBiberLogMtimeMs:row.latexmkRuns.some(n=>n.startsWith('biber ')),trace:row.trace.map(cleanTrace),verification:row.verification,resources:r.interval(row.startEpochMs,row.endEpochMs)}))});
 }

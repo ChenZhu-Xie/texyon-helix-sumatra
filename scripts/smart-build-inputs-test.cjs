@@ -13,7 +13,7 @@ function rewrite(file,bytes){const times=fs.statSync(file);fs.writeFileSync(file
  b.snapshotAsync=async function(...args){const result=await originalSnapshot.apply(this,args);phases.push(result);return result;};
  let cached;try{cached=await b.build('preview');}finally{b.snapshotAsync=originalSnapshot;}
  assert.equal(cached.status,'skipped');assert.equal(phases.length,2,'Entry and fresh publication checks only');
- for(const phase of phases)assert.equal(phase.io.reads,3+b.cache.dependencies.length,'Two sources and one external dependency, deduplicated');
+ for(const phase of phases){assert.equal(phase.io.reads,3+b.cache.dependencies.length,'Two sources and one external dependency, deduplicated');assert.equal(phase.files,undefined,'Unchanged native output must not load source buffers');assert.equal(phase.io.contentBytes,0);}
  const baseline=b.snapshot();rewrite(main,source('BodyBBBB'));assert.notEqual(b.snapshot().key,baseline.key);assert.equal((await b.build('preview')).status,'built');assert.match(text(),/BodyBBBB/);
  // Failed preparation retry advice must not keep re-reading a dirty project
  // every second. Memory deferral uses a whole cooldown before another check.

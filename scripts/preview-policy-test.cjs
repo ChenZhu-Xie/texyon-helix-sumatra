@@ -72,4 +72,10 @@ scans.native('new-scope',2000,1);scans.beginScan(5000);assert.equal(scans.prepar
 scans.finishPreparation(450);assert.equal(scans.state.project.spentMs,700);assert.equal(scans.state.project.scans,2);assert.equal(scans.state.project.attempts,1);
 scans.beginScan(5000);const scanCrash=new PreviewPolicy(scans.options,JSON.parse(JSON.stringify(scans.state)),()=>now);
 assert.equal(scanCrash.state.project.spentMs,5700);assert.equal(scanCrash.beginScan(5000).reason,'preview-project-budget','Interrupted scans retain their reservation');
+const scanRetry=new PreviewPolicy({cooldownMs:100},{},()=>now);
+scanRetry.native('healthy-resident',2000,1);scanRetry.beginScan(5000);assert.equal(scanRetry.scanTimedOut(5001).reason,'preview-scan-timeout-cooldown');
+assert.equal(scanRetry.projectDecision(5000).reason,'preview-scan-cooldown');assert.equal(scanRetry.decision('healthy-resident').allowed,true,'A slow scan does not poison a healthy resident engine');
+now+=101;scanRetry.beginScan(5000);assert.equal(scanRetry.scanTimedOut(5001).reason,'preview-project-scan-budget');
+const scanRestored=new PreviewPolicy(scanRetry.options,JSON.parse(JSON.stringify(scanRetry.state)),()=>now);scanRestored.native('new-preamble',2000,1);
+assert.equal(scanRestored.projectDecision(5000).reason,'preview-project-scan-budget');now+=scanRetry.options.projectWindowMs;assert.equal(scanRestored.projectDecision(5000).allowed,true);
 console.log('PASS measured preview policy');

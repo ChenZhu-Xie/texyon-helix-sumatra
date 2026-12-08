@@ -12,12 +12,31 @@ parentPort.on('message',({id,op,args,cancelBuffer})=>{
     if(args.environment[name]===undefined)delete process.env[name];else process.env[name]=args.environment[name];
    }
    const host=Object.assign(Object.create(SmartBuild.prototype),{config:args.config,root:args.root,primary:args.primary,cache:{dependencies:args.dependencies}});reads=new ContentReads({streaming:true,check});
-   result=host.snapshot(undefined,reads,{contents:args.contents});
+   let lazy=args.contents==='cache-aware'&&args.cacheKeys.length>0;
+   if(lazy&&args.primaryHashes.every(Boolean)){
+    const primary=require('node:path').join(host.root,host.primary);reads.read(primary);
+    // The usual main-file edit already disproves all candidate snapshots.
+    // Go straight to full contents rather than scanning assets twice.
+    if(!args.primaryHashes.includes(reads.digest(primary)))lazy=false;
+   }
+   result=host.snapshot(undefined,reads,{contents:args.contents!==false&&!lazy});
+   if(lazy&&!args.cacheKeys.includes(result.key)){
+    result.files={};
+    for(const [name,digest] of Object.entries(result.manifest)){
+     check();const file=require('node:path').join(host.root,name),bytes=reads.read(file);
+     // Re-reading released content must validate its actual bytes, never reuse
+     // the earlier digest for a potentially changed buffer.
+     reads.entries.get(reads.key(file)).digest=undefined;
+     if(!bytes||reads.digest(file)!==digest)throw Error('Inputs changed while loading; save again');
+     result.files[name]=bytes;
+    }
+   }
    if(args.settleDependencies)result.settled=host.contextualize({...result},reads,args.settleDependencies);
    if(result.settled)delete result.settled.files;
-   if(args.contents){
+   reads.stats.contentBytes=0;
+   if(result.files){
     // Exact-sized transfer buffers avoid cloning a pooled Buffer's whole slab.
-    for(const [name,bytes] of Object.entries(result.files)){check();const data=Uint8Array.from(bytes);result.files[name]=data;transfer.push(data.buffer);}
+    for(const [name,bytes] of Object.entries(result.files)){check();reads.stats.contentBytes+=bytes.length;const data=Uint8Array.from(bytes);result.files[name]=data;transfer.push(data.buffer);}
    }else delete result.files;
    result.io=reads.stats;
   }else if(op==='synctex'){

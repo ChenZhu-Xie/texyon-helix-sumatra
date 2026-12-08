@@ -1,0 +1,1589 @@
+{
+  "date": "2026-12-09",
+  "baseline": "0958a81",
+  "helixDefault": "latexmk",
+  "officialEngineUnmodified": true,
+  "source": [
+    {
+      "name": "scripts/smart-build.cjs",
+      "sha256": "d45971ab6cbe4b4066e3717f8cd49b8eaac1229c37191dffe84c33764630cb6b"
+    },
+    {
+      "name": "scripts/io-worker.cjs",
+      "sha256": "09a0ea0903626b82aa17434acf7faad99eaaa6b0ad4c8e20c89da98d762ec32e"
+    },
+    {
+      "name": "scripts/preview-policy.cjs",
+      "sha256": "b0b21471d9deb21c436b2b42996840728cbaa881ea0d6759d5ca142e5183895e"
+    }
+  ],
+  "summary": [
+    {
+      "name": "assets-before",
+      "count": 5,
+      "coldMs": 154.2465,
+      "meanMs": 110.54008000000002,
+      "meanCpuMs": 134.4,
+      "maxTimerDelayMs": 14.796699999999987,
+      "peakJobMiB": 238.73828125,
+      "sampledPeakRSSMiB": 226.7578125
+    },
+    {
+      "name": "assets-after",
+      "count": 5,
+      "coldMs": 134.5109,
+      "meanMs": 84.75317999999999,
+      "meanCpuMs": 87.6,
+      "maxTimerDelayMs": 15.067700000000002,
+      "peakJobMiB": 51.16015625,
+      "sampledPeakRSSMiB": 63.125
+    },
+    {
+      "name": "assets-edits-before",
+      "count": 3,
+      "coldMs": 1651.2061,
+      "meanMs": 1714.2088666666666,
+      "meanCpuMs": 218.33333333333334,
+      "maxTimerDelayMs": 22.06029999999987,
+      "peakJobMiB": 562.11328125,
+      "sampledPeakRSSMiB": 445.84765625
+    },
+    {
+      "name": "assets-edits-after",
+      "count": 3,
+      "coldMs": 1841.3993,
+      "meanMs": 1718.1291,
+      "meanCpuMs": 250.33333333333334,
+      "maxTimerDelayMs": 14.868000000000393,
+      "peakJobMiB": 562.36328125,
+      "sampledPeakRSSMiB": 437.359375
+    },
+    {
+      "name": "thesis-before",
+      "count": 5,
+      "coldMs": 237.77370000000002,
+      "meanMs": 219.0780599999999,
+      "meanCpuMs": 228,
+      "maxTimerDelayMs": 70.1234999999997,
+      "peakJobMiB": 283.66796875,
+      "sampledPeakRSSMiB": 294.5
+    },
+    {
+      "name": "thesis-after",
+      "count": 5,
+      "coldMs": 225.44989999999996,
+      "meanMs": 189.1254800000001,
+      "meanCpuMs": 203.2,
+      "maxTimerDelayMs": 60.525699999999915,
+      "peakJobMiB": 220.41796875,
+      "sampledPeakRSSMiB": 229.13671875
+    }
+  ],
+  "probes": {
+    "assets-before": {
+      "action": "cached",
+      "module": ".runtime/lazy-before/smart-build.cjs",
+      "environmentKey": "07f648d9dcfc1d48668d28c60efdf17ecadce14a97d81af0f5fe28733ea42d7c",
+      "rows": [
+        {
+          "label": "cold",
+          "wallMs": 154.2465,
+          "cpuMs": 172,
+          "maxDelayMs": 13.954100000000011,
+          "status": "skipped",
+          "phases": [
+            {
+              "hasFiles": true,
+              "key": "8d04a628a452bb484b8b706df60a3e5dae981a22c6b4dedd7e6e50195a5cd866",
+              "inputCount": 2,
+              "dependencyCount": 7,
+              "io": {
+                "reads": 9,
+                "bytes": 78067174,
+                "hashes": 9,
+                "maxReadBufferBytes": 67108864,
+                "streamedFiles": 7
+              }
+            },
+            {
+              "requestedContents": false,
+              "hasFiles": false,
+              "key": "8d04a628a452bb484b8b706df60a3e5dae981a22c6b4dedd7e6e50195a5cd866",
+              "inputCount": 2,
+              "dependencyCount": 7,
+              "io": {
+                "reads": 9,
+                "bytes": 78067174,
+                "hashes": 9,
+                "maxReadBufferBytes": 262144,
+                "streamedFiles": 8
+              }
+            }
+          ],
+          "normalizedTextSha256": "68bf3cddeb8e5b020dcc32959b96a27681b0935f79bae67c634c29ab17e80f12"
+        },
+        {
+          "label": "warm",
+          "wallMs": 117.45309999999995,
+          "cpuMs": 188,
+          "maxDelayMs": 14.796699999999987,
+          "status": "skipped",
+          "phases": [
+            {
+              "hasFiles": true,
+              "key": "8d04a628a452bb484b8b706df60a3e5dae981a22c6b4dedd7e6e50195a5cd866",
+              "inputCount": 2,
+              "dependencyCount": 7,
+              "io": {
+                "reads": 9,
+                "bytes": 78067174,
+                "hashes": 9,
+                "maxReadBufferBytes": 67108864,
+                "streamedFiles": 7
+              }
+            },
+            {
+              "requestedContents": false,
+              "hasFiles": false,
+              "key": "8d04a628a452bb484b8b706df60a3e5dae981a22c6b4dedd7e6e50195a5cd866",
+              "inputCount": 2,
+              "dependencyCount": 7,
+              "io": {
+                "reads": 9,
+                "bytes": 78067174,
+                "hashes": 9,
+                "maxReadBufferBytes": 262144,
+                "streamedFiles": 8
+              }
+            }
+          ],
+          "normalizedTextSha256": "68bf3cddeb8e5b020dcc32959b96a27681b0935f79bae67c634c29ab17e80f12"
+        },
+        {
+          "label": "warm",
+          "wallMs": 108.66499999999996,
+          "cpuMs": 171,
+          "maxDelayMs": 14.218700000000013,
+          "status": "skipped",
+          "phases": [
+            {
+              "hasFiles": true,
+              "key": "8d04a628a452bb484b8b706df60a3e5dae981a22c6b4dedd7e6e50195a5cd866",
+              "inputCount": 2,
+              "dependencyCount": 7,
+              "io": {
+                "reads": 9,
+                "bytes": 78067174,
+                "hashes": 9,
+                "maxReadBufferBytes": 67108864,
+                "streamedFiles": 7
+              }
+            },
+            {
+              "requestedContents": false,
+              "hasFiles": false,
+              "key": "8d04a628a452bb484b8b706df60a3e5dae981a22c6b4dedd7e6e50195a5cd866",
+              "inputCount": 2,
+              "dependencyCount": 7,
+              "io": {
+                "reads": 9,
+                "bytes": 78067174,
+                "hashes": 9,
+                "maxReadBufferBytes": 262144,
+                "streamedFiles": 8
+              }
+            }
+          ],
+          "normalizedTextSha256": "68bf3cddeb8e5b020dcc32959b96a27681b0935f79bae67c634c29ab17e80f12"
+        },
+        {
+          "label": "warm",
+          "wallMs": 108.80719999999997,
+          "cpuMs": 125,
+          "maxDelayMs": 13.859500000000025,
+          "status": "skipped",
+          "phases": [
+            {
+              "hasFiles": true,
+              "key": "8d04a628a452bb484b8b706df60a3e5dae981a22c6b4dedd7e6e50195a5cd866",
+              "inputCount": 2,
+              "dependencyCount": 7,
+              "io": {
+                "reads": 9,
+                "bytes": 78067174,
+                "hashes": 9,
+                "maxReadBufferBytes": 67108864,
+                "streamedFiles": 7
+              }
+            },
+            {
+              "requestedContents": false,
+              "hasFiles": false,
+              "key": "8d04a628a452bb484b8b706df60a3e5dae981a22c6b4dedd7e6e50195a5cd866",
+              "inputCount": 2,
+              "dependencyCount": 7,
+              "io": {
+                "reads": 9,
+                "bytes": 78067174,
+                "hashes": 9,
+                "maxReadBufferBytes": 262144,
+                "streamedFiles": 8
+              }
+            }
+          ],
+          "normalizedTextSha256": "68bf3cddeb8e5b020dcc32959b96a27681b0935f79bae67c634c29ab17e80f12"
+        },
+        {
+          "label": "warm",
+          "wallMs": 104.43220000000008,
+          "cpuMs": 94,
+          "maxDelayMs": 14.458500000000072,
+          "status": "skipped",
+          "phases": [
+            {
+              "hasFiles": true,
+              "key": "8d04a628a452bb484b8b706df60a3e5dae981a22c6b4dedd7e6e50195a5cd866",
+              "inputCount": 2,
+              "dependencyCount": 7,
+              "io": {
+                "reads": 9,
+                "bytes": 78067174,
+                "hashes": 9,
+                "maxReadBufferBytes": 67108864,
+                "streamedFiles": 7
+              }
+            },
+            {
+              "requestedContents": false,
+              "hasFiles": false,
+              "key": "8d04a628a452bb484b8b706df60a3e5dae981a22c6b4dedd7e6e50195a5cd866",
+              "inputCount": 2,
+              "dependencyCount": 7,
+              "io": {
+                "reads": 9,
+                "bytes": 78067174,
+                "hashes": 9,
+                "maxReadBufferBytes": 262144,
+                "streamedFiles": 8
+              }
+            }
+          ],
+          "normalizedTextSha256": "68bf3cddeb8e5b020dcc32959b96a27681b0935f79bae67c634c29ab17e80f12"
+        },
+        {
+          "label": "warm",
+          "wallMs": 113.3429000000001,
+          "cpuMs": 94,
+          "maxDelayMs": 14.434400000000096,
+          "status": "skipped",
+          "phases": [
+            {
+              "hasFiles": true,
+              "key": "8d04a628a452bb484b8b706df60a3e5dae981a22c6b4dedd7e6e50195a5cd866",
+              "inputCount": 2,
+              "dependencyCount": 7,
+              "io": {
+                "reads": 9,
+                "bytes": 78067174,
+                "hashes": 9,
+                "maxReadBufferBytes": 67108864,
+                "streamedFiles": 7
+              }
+            },
+            {
+              "requestedContents": false,
+              "hasFiles": false,
+              "key": "8d04a628a452bb484b8b706df60a3e5dae981a22c6b4dedd7e6e50195a5cd866",
+              "inputCount": 2,
+              "dependencyCount": 7,
+              "io": {
+                "reads": 9,
+                "bytes": 78067174,
+                "hashes": 9,
+                "maxReadBufferBytes": 262144,
+                "streamedFiles": 8
+              }
+            }
+          ],
+          "normalizedTextSha256": "68bf3cddeb8e5b020dcc32959b96a27681b0935f79bae67c634c29ab17e80f12"
+        }
+      ],
+      "completed": true,
+      "resource": {
+        "memoryLimitMiB": 3072,
+        "reserveMiB": 4096,
+        "verifiedLimitFlags": 8704,
+        "exitCode": 0,
+        "elapsedSeconds": 1.2591778999999999,
+        "cpuSeconds": 1.015625,
+        "sampledPeakWorkingSetMiB": 226.7578125,
+        "sampledPeakPrivateMiB": 233.3359375,
+        "logicalProcessors": 32,
+        "peakJobMiB": 238.73828125,
+        "reason": "completed"
+      }
+    },
+    "assets-after": {
+      "action": "cached",
+      "module": "scripts/smart-build.cjs",
+      "environmentKey": "07f648d9dcfc1d48668d28c60efdf17ecadce14a97d81af0f5fe28733ea42d7c",
+      "rows": [
+        {
+          "label": "cold",
+          "wallMs": 134.5109,
+          "cpuMs": 171,
+          "maxDelayMs": 13.793500000000002,
+          "status": "skipped",
+          "phases": [
+            {
+              "requestedContents": "cache-aware",
+              "hasFiles": false,
+              "key": "8d04a628a452bb484b8b706df60a3e5dae981a22c6b4dedd7e6e50195a5cd866",
+              "inputCount": 2,
+              "dependencyCount": 7,
+              "io": {
+                "reads": 9,
+                "bytes": 78067174,
+                "hashes": 9,
+                "maxReadBufferBytes": 262144,
+                "streamedFiles": 8,
+                "contentBytes": 0
+              }
+            },
+            {
+              "requestedContents": false,
+              "hasFiles": false,
+              "key": "8d04a628a452bb484b8b706df60a3e5dae981a22c6b4dedd7e6e50195a5cd866",
+              "inputCount": 2,
+              "dependencyCount": 7,
+              "io": {
+                "reads": 9,
+                "bytes": 78067174,
+                "hashes": 9,
+                "maxReadBufferBytes": 262144,
+                "streamedFiles": 8,
+                "contentBytes": 0
+              }
+            }
+          ],
+          "normalizedTextSha256": "68bf3cddeb8e5b020dcc32959b96a27681b0935f79bae67c634c29ab17e80f12"
+        },
+        {
+          "label": "warm",
+          "wallMs": 84.54290000000003,
+          "cpuMs": 79,
+          "maxDelayMs": 13.982799999999997,
+          "status": "skipped",
+          "phases": [
+            {
+              "requestedContents": "cache-aware",
+              "hasFiles": false,
+              "key": "8d04a628a452bb484b8b706df60a3e5dae981a22c6b4dedd7e6e50195a5cd866",
+              "inputCount": 2,
+              "dependencyCount": 7,
+              "io": {
+                "reads": 9,
+                "bytes": 78067174,
+                "hashes": 9,
+                "maxReadBufferBytes": 262144,
+                "streamedFiles": 8,
+                "contentBytes": 0
+              }
+            },
+            {
+              "requestedContents": false,
+              "hasFiles": false,
+              "key": "8d04a628a452bb484b8b706df60a3e5dae981a22c6b4dedd7e6e50195a5cd866",
+              "inputCount": 2,
+              "dependencyCount": 7,
+              "io": {
+                "reads": 9,
+                "bytes": 78067174,
+                "hashes": 9,
+                "maxReadBufferBytes": 262144,
+                "streamedFiles": 8,
+                "contentBytes": 0
+              }
+            }
+          ],
+          "normalizedTextSha256": "68bf3cddeb8e5b020dcc32959b96a27681b0935f79bae67c634c29ab17e80f12"
+        },
+        {
+          "label": "warm",
+          "wallMs": 87.78579999999994,
+          "cpuMs": 78,
+          "maxDelayMs": 15.067700000000002,
+          "status": "skipped",
+          "phases": [
+            {
+              "requestedContents": "cache-aware",
+              "hasFiles": false,
+              "key": "8d04a628a452bb484b8b706df60a3e5dae981a22c6b4dedd7e6e50195a5cd866",
+              "inputCount": 2,
+              "dependencyCount": 7,
+              "io": {
+                "reads": 9,
+                "bytes": 78067174,
+                "hashes": 9,
+                "maxReadBufferBytes": 262144,
+                "streamedFiles": 8,
+                "contentBytes": 0
+              }
+            },
+            {
+              "requestedContents": false,
+              "hasFiles": false,
+              "key": "8d04a628a452bb484b8b706df60a3e5dae981a22c6b4dedd7e6e50195a5cd866",
+              "inputCount": 2,
+              "dependencyCount": 7,
+              "io": {
+                "reads": 9,
+                "bytes": 78067174,
+                "hashes": 9,
+                "maxReadBufferBytes": 262144,
+                "streamedFiles": 8,
+                "contentBytes": 0
+              }
+            }
+          ],
+          "normalizedTextSha256": "68bf3cddeb8e5b020dcc32959b96a27681b0935f79bae67c634c29ab17e80f12"
+        },
+        {
+          "label": "warm",
+          "wallMs": 83.93579999999997,
+          "cpuMs": 93,
+          "maxDelayMs": 13.44029999999998,
+          "status": "skipped",
+          "phases": [
+            {
+              "requestedContents": "cache-aware",
+              "hasFiles": false,
+              "key": "8d04a628a452bb484b8b706df60a3e5dae981a22c6b4dedd7e6e50195a5cd866",
+              "inputCount": 2,
+              "dependencyCount": 7,
+              "io": {
+                "reads": 9,
+                "bytes": 78067174,
+                "hashes": 9,
+                "maxReadBufferBytes": 262144,
+                "streamedFiles": 8,
+                "contentBytes": 0
+              }
+            },
+            {
+              "requestedContents": false,
+              "hasFiles": false,
+              "key": "8d04a628a452bb484b8b706df60a3e5dae981a22c6b4dedd7e6e50195a5cd866",
+              "inputCount": 2,
+              "dependencyCount": 7,
+              "io": {
+                "reads": 9,
+                "bytes": 78067174,
+                "hashes": 9,
+                "maxReadBufferBytes": 262144,
+                "streamedFiles": 8,
+                "contentBytes": 0
+              }
+            }
+          ],
+          "normalizedTextSha256": "68bf3cddeb8e5b020dcc32959b96a27681b0935f79bae67c634c29ab17e80f12"
+        },
+        {
+          "label": "warm",
+          "wallMs": 85.197,
+          "cpuMs": 94,
+          "maxDelayMs": 14.091599999999971,
+          "status": "skipped",
+          "phases": [
+            {
+              "requestedContents": "cache-aware",
+              "hasFiles": false,
+              "key": "8d04a628a452bb484b8b706df60a3e5dae981a22c6b4dedd7e6e50195a5cd866",
+              "inputCount": 2,
+              "dependencyCount": 7,
+              "io": {
+                "reads": 9,
+                "bytes": 78067174,
+                "hashes": 9,
+                "maxReadBufferBytes": 262144,
+                "streamedFiles": 8,
+                "contentBytes": 0
+              }
+            },
+            {
+              "requestedContents": false,
+              "hasFiles": false,
+              "key": "8d04a628a452bb484b8b706df60a3e5dae981a22c6b4dedd7e6e50195a5cd866",
+              "inputCount": 2,
+              "dependencyCount": 7,
+              "io": {
+                "reads": 9,
+                "bytes": 78067174,
+                "hashes": 9,
+                "maxReadBufferBytes": 262144,
+                "streamedFiles": 8,
+                "contentBytes": 0
+              }
+            }
+          ],
+          "normalizedTextSha256": "68bf3cddeb8e5b020dcc32959b96a27681b0935f79bae67c634c29ab17e80f12"
+        },
+        {
+          "label": "warm",
+          "wallMs": 82.30439999999999,
+          "cpuMs": 94,
+          "maxDelayMs": 14.070299999999975,
+          "status": "skipped",
+          "phases": [
+            {
+              "requestedContents": "cache-aware",
+              "hasFiles": false,
+              "key": "8d04a628a452bb484b8b706df60a3e5dae981a22c6b4dedd7e6e50195a5cd866",
+              "inputCount": 2,
+              "dependencyCount": 7,
+              "io": {
+                "reads": 9,
+                "bytes": 78067174,
+                "hashes": 9,
+                "maxReadBufferBytes": 262144,
+                "streamedFiles": 8,
+                "contentBytes": 0
+              }
+            },
+            {
+              "requestedContents": false,
+              "hasFiles": false,
+              "key": "8d04a628a452bb484b8b706df60a3e5dae981a22c6b4dedd7e6e50195a5cd866",
+              "inputCount": 2,
+              "dependencyCount": 7,
+              "io": {
+                "reads": 9,
+                "bytes": 78067174,
+                "hashes": 9,
+                "maxReadBufferBytes": 262144,
+                "streamedFiles": 8,
+                "contentBytes": 0
+              }
+            }
+          ],
+          "normalizedTextSha256": "68bf3cddeb8e5b020dcc32959b96a27681b0935f79bae67c634c29ab17e80f12"
+        }
+      ],
+      "completed": true,
+      "resource": {
+        "memoryLimitMiB": 3072,
+        "reserveMiB": 4096,
+        "verifiedLimitFlags": 8704,
+        "exitCode": 0,
+        "elapsedSeconds": 1.0727463,
+        "cpuSeconds": 0.8125,
+        "sampledPeakWorkingSetMiB": 63.125,
+        "sampledPeakPrivateMiB": 46.77734375,
+        "logicalProcessors": 32,
+        "peakJobMiB": 51.16015625,
+        "reason": "completed"
+      }
+    },
+    "assets-edits-before": {
+      "action": "edits",
+      "module": ".runtime/lazy-before/smart-build.cjs",
+      "environmentKey": "07f648d9dcfc1d48668d28c60efdf17ecadce14a97d81af0f5fe28733ea42d7c",
+      "rows": [
+        {
+          "label": "cold",
+          "wallMs": 1651.2061,
+          "cpuMs": 233,
+          "maxDelayMs": 22.06029999999987,
+          "status": "built",
+          "timings": {
+            "snapshotMs": 95.80520000000001,
+            "stageInputsMs": 49.55329999999998,
+            "latexmkMs": 1446.7372
+          },
+          "phases": [
+            {
+              "hasFiles": true,
+              "key": "97778a69e9dc1ffd81cd6e7d648a227d26dcdb404ea8ca2fd5aa576e70692677",
+              "inputCount": 2,
+              "dependencyCount": 7,
+              "io": {
+                "reads": 9,
+                "bytes": 78067174,
+                "hashes": 9,
+                "maxReadBufferBytes": 67108864,
+                "streamedFiles": 7
+              }
+            },
+            {
+              "requestedContents": false,
+              "hasFiles": false,
+              "key": "97778a69e9dc1ffd81cd6e7d648a227d26dcdb404ea8ca2fd5aa576e70692677",
+              "inputCount": 2,
+              "dependencyCount": 7,
+              "io": {
+                "reads": 9,
+                "bytes": 78067174,
+                "hashes": 9,
+                "maxReadBufferBytes": 262144,
+                "streamedFiles": 8
+              }
+            }
+          ],
+          "normalizedTextSha256": "68bf3cddeb8e5b020dcc32959b96a27681b0935f79bae67c634c29ab17e80f12"
+        },
+        {
+          "label": "warm",
+          "wallMs": 1699.0059999999999,
+          "cpuMs": 203,
+          "maxDelayMs": 15.189499999999953,
+          "status": "built",
+          "timings": {
+            "snapshotMs": 69.44499999999994,
+            "stageInputsMs": 53.591899999999896,
+            "latexmkMs": 1515.9045
+          },
+          "phases": [
+            {
+              "hasFiles": true,
+              "key": "8d04a628a452bb484b8b706df60a3e5dae981a22c6b4dedd7e6e50195a5cd866",
+              "inputCount": 2,
+              "dependencyCount": 7,
+              "io": {
+                "reads": 9,
+                "bytes": 78067174,
+                "hashes": 9,
+                "maxReadBufferBytes": 67108864,
+                "streamedFiles": 7
+              }
+            },
+            {
+              "requestedContents": false,
+              "hasFiles": false,
+              "key": "8d04a628a452bb484b8b706df60a3e5dae981a22c6b4dedd7e6e50195a5cd866",
+              "inputCount": 2,
+              "dependencyCount": 7,
+              "io": {
+                "reads": 9,
+                "bytes": 78067174,
+                "hashes": 9,
+                "maxReadBufferBytes": 262144,
+                "streamedFiles": 8
+              }
+            }
+          ],
+          "normalizedTextSha256": "68bf3cddeb8e5b020dcc32959b96a27681b0935f79bae67c634c29ab17e80f12"
+        },
+        {
+          "label": "warm",
+          "wallMs": 1792.4145000000003,
+          "cpuMs": 219,
+          "maxDelayMs": 14.145899999999529,
+          "status": "built",
+          "timings": {
+            "snapshotMs": 80.8742000000002,
+            "stageInputsMs": 65.03049999999985,
+            "latexmkMs": 1587.6087999999995
+          },
+          "phases": [
+            {
+              "hasFiles": true,
+              "key": "97778a69e9dc1ffd81cd6e7d648a227d26dcdb404ea8ca2fd5aa576e70692677",
+              "inputCount": 2,
+              "dependencyCount": 7,
+              "io": {
+                "reads": 9,
+                "bytes": 78067174,
+                "hashes": 9,
+                "maxReadBufferBytes": 67108864,
+                "streamedFiles": 7
+              }
+            },
+            {
+              "requestedContents": false,
+              "hasFiles": false,
+              "key": "97778a69e9dc1ffd81cd6e7d648a227d26dcdb404ea8ca2fd5aa576e70692677",
+              "inputCount": 2,
+              "dependencyCount": 7,
+              "io": {
+                "reads": 9,
+                "bytes": 78067174,
+                "hashes": 9,
+                "maxReadBufferBytes": 262144,
+                "streamedFiles": 8
+              }
+            }
+          ],
+          "normalizedTextSha256": "68bf3cddeb8e5b020dcc32959b96a27681b0935f79bae67c634c29ab17e80f12"
+        }
+      ],
+      "completed": true,
+      "resource": {
+        "memoryLimitMiB": 3072,
+        "reserveMiB": 4096,
+        "verifiedLimitFlags": 8704,
+        "exitCode": 0,
+        "elapsedSeconds": 5.471277,
+        "cpuSeconds": 5.140625,
+        "sampledPeakWorkingSetMiB": 445.84765625,
+        "sampledPeakPrivateMiB": 557.46875,
+        "logicalProcessors": 32,
+        "peakJobMiB": 562.11328125,
+        "reason": "completed"
+      }
+    },
+    "assets-edits-after": {
+      "action": "edits",
+      "module": "scripts/smart-build.cjs",
+      "environmentKey": "07f648d9dcfc1d48668d28c60efdf17ecadce14a97d81af0f5fe28733ea42d7c",
+      "rows": [
+        {
+          "label": "cold",
+          "wallMs": 1841.3993,
+          "cpuMs": 297,
+          "maxDelayMs": 14.217199999999934,
+          "status": "built",
+          "timings": {
+            "snapshotMs": 111.6816,
+            "stageInputsMs": 53.542,
+            "latexmkMs": 1613.6999
+          },
+          "phases": [
+            {
+              "requestedContents": "cache-aware",
+              "hasFiles": true,
+              "key": "8d04a628a452bb484b8b706df60a3e5dae981a22c6b4dedd7e6e50195a5cd866",
+              "inputCount": 2,
+              "dependencyCount": 7,
+              "io": {
+                "reads": 9,
+                "bytes": 78067174,
+                "hashes": 9,
+                "maxReadBufferBytes": 67108864,
+                "streamedFiles": 7,
+                "contentBytes": 67108930
+              }
+            },
+            {
+              "requestedContents": false,
+              "hasFiles": false,
+              "key": "8d04a628a452bb484b8b706df60a3e5dae981a22c6b4dedd7e6e50195a5cd866",
+              "inputCount": 2,
+              "dependencyCount": 7,
+              "io": {
+                "reads": 9,
+                "bytes": 78067174,
+                "hashes": 9,
+                "maxReadBufferBytes": 262144,
+                "streamedFiles": 8,
+                "contentBytes": 0
+              }
+            }
+          ],
+          "normalizedTextSha256": "68bf3cddeb8e5b020dcc32959b96a27681b0935f79bae67c634c29ab17e80f12"
+        },
+        {
+          "label": "warm",
+          "wallMs": 1677.4983,
+          "cpuMs": 219,
+          "maxDelayMs": 14.868000000000393,
+          "status": "built",
+          "timings": {
+            "snapshotMs": 67.35439999999994,
+            "stageInputsMs": 62.55800000000022,
+            "latexmkMs": 1491.4259000000002
+          },
+          "phases": [
+            {
+              "requestedContents": "cache-aware",
+              "hasFiles": true,
+              "key": "97778a69e9dc1ffd81cd6e7d648a227d26dcdb404ea8ca2fd5aa576e70692677",
+              "inputCount": 2,
+              "dependencyCount": 7,
+              "io": {
+                "reads": 9,
+                "bytes": 78067174,
+                "hashes": 9,
+                "maxReadBufferBytes": 67108864,
+                "streamedFiles": 7,
+                "contentBytes": 67108930
+              }
+            },
+            {
+              "requestedContents": false,
+              "hasFiles": false,
+              "key": "97778a69e9dc1ffd81cd6e7d648a227d26dcdb404ea8ca2fd5aa576e70692677",
+              "inputCount": 2,
+              "dependencyCount": 7,
+              "io": {
+                "reads": 9,
+                "bytes": 78067174,
+                "hashes": 9,
+                "maxReadBufferBytes": 262144,
+                "streamedFiles": 8,
+                "contentBytes": 0
+              }
+            }
+          ],
+          "normalizedTextSha256": "68bf3cddeb8e5b020dcc32959b96a27681b0935f79bae67c634c29ab17e80f12"
+        },
+        {
+          "label": "warm",
+          "wallMs": 1635.4897,
+          "cpuMs": 235,
+          "maxDelayMs": 14.540900000000875,
+          "status": "built",
+          "timings": {
+            "snapshotMs": 66.09709999999995,
+            "stageInputsMs": 51.021400000000085,
+            "latexmkMs": 1466.3828000000003
+          },
+          "phases": [
+            {
+              "requestedContents": "cache-aware",
+              "hasFiles": true,
+              "key": "8d04a628a452bb484b8b706df60a3e5dae981a22c6b4dedd7e6e50195a5cd866",
+              "inputCount": 2,
+              "dependencyCount": 7,
+              "io": {
+                "reads": 9,
+                "bytes": 78067174,
+                "hashes": 9,
+                "maxReadBufferBytes": 67108864,
+                "streamedFiles": 7,
+                "contentBytes": 67108930
+              }
+            },
+            {
+              "requestedContents": false,
+              "hasFiles": false,
+              "key": "8d04a628a452bb484b8b706df60a3e5dae981a22c6b4dedd7e6e50195a5cd866",
+              "inputCount": 2,
+              "dependencyCount": 7,
+              "io": {
+                "reads": 9,
+                "bytes": 78067174,
+                "hashes": 9,
+                "maxReadBufferBytes": 262144,
+                "streamedFiles": 8,
+                "contentBytes": 0
+              }
+            }
+          ],
+          "normalizedTextSha256": "68bf3cddeb8e5b020dcc32959b96a27681b0935f79bae67c634c29ab17e80f12"
+        }
+      ],
+      "completed": true,
+      "resource": {
+        "memoryLimitMiB": 3072,
+        "reserveMiB": 4096,
+        "verifiedLimitFlags": 8704,
+        "exitCode": 0,
+        "elapsedSeconds": 5.4497732999999995,
+        "cpuSeconds": 5.328125,
+        "sampledPeakWorkingSetMiB": 437.359375,
+        "sampledPeakPrivateMiB": 552.15234375,
+        "logicalProcessors": 32,
+        "peakJobMiB": 562.36328125,
+        "reason": "completed"
+      }
+    },
+    "thesis-before": {
+      "action": "cached",
+      "module": ".runtime/lazy-before/smart-build.cjs",
+      "environmentKey": "07f648d9dcfc1d48668d28c60efdf17ecadce14a97d81af0f5fe28733ea42d7c",
+      "rows": [
+        {
+          "label": "cold",
+          "wallMs": 237.77370000000002,
+          "cpuMs": 312,
+          "maxDelayMs": 51.6105,
+          "status": "skipped",
+          "phases": [
+            {
+              "hasFiles": true,
+              "key": "37bd075514a4d17d795d62102eaf87e713389063a66e2303abb5d888a94b4094",
+              "inputCount": 37,
+              "dependencyCount": 245,
+              "io": {
+                "reads": 282,
+                "bytes": 52669322,
+                "hashes": 282,
+                "maxReadBufferBytes": 5990742,
+                "streamedFiles": 245
+              }
+            },
+            {
+              "requestedContents": false,
+              "hasFiles": false,
+              "key": "37bd075514a4d17d795d62102eaf87e713389063a66e2303abb5d888a94b4094",
+              "inputCount": 37,
+              "dependencyCount": 245,
+              "io": {
+                "reads": 282,
+                "bytes": 52669322,
+                "hashes": 282,
+                "maxReadBufferBytes": 595049,
+                "streamedFiles": 266
+              }
+            }
+          ],
+          "normalizedTextSha256": "84a34c04bed8fa79e54b4bd007c5c1da6d2717e0e8d5dab9f36063b5b6513c5c"
+        },
+        {
+          "label": "warm",
+          "wallMs": 187.51040000000012,
+          "cpuMs": 187,
+          "maxDelayMs": 48.20270000000005,
+          "status": "skipped",
+          "phases": [
+            {
+              "hasFiles": true,
+              "key": "37bd075514a4d17d795d62102eaf87e713389063a66e2303abb5d888a94b4094",
+              "inputCount": 37,
+              "dependencyCount": 245,
+              "io": {
+                "reads": 282,
+                "bytes": 52669322,
+                "hashes": 282,
+                "maxReadBufferBytes": 5990742,
+                "streamedFiles": 245
+              }
+            },
+            {
+              "requestedContents": false,
+              "hasFiles": false,
+              "key": "37bd075514a4d17d795d62102eaf87e713389063a66e2303abb5d888a94b4094",
+              "inputCount": 37,
+              "dependencyCount": 245,
+              "io": {
+                "reads": 282,
+                "bytes": 52669322,
+                "hashes": 282,
+                "maxReadBufferBytes": 595049,
+                "streamedFiles": 266
+              }
+            }
+          ],
+          "normalizedTextSha256": "84a34c04bed8fa79e54b4bd007c5c1da6d2717e0e8d5dab9f36063b5b6513c5c"
+        },
+        {
+          "label": "warm",
+          "wallMs": 188.8427999999999,
+          "cpuMs": 203,
+          "maxDelayMs": 49.1237000000001,
+          "status": "skipped",
+          "phases": [
+            {
+              "hasFiles": true,
+              "key": "37bd075514a4d17d795d62102eaf87e713389063a66e2303abb5d888a94b4094",
+              "inputCount": 37,
+              "dependencyCount": 245,
+              "io": {
+                "reads": 282,
+                "bytes": 52669322,
+                "hashes": 282,
+                "maxReadBufferBytes": 5990742,
+                "streamedFiles": 245
+              }
+            },
+            {
+              "requestedContents": false,
+              "hasFiles": false,
+              "key": "37bd075514a4d17d795d62102eaf87e713389063a66e2303abb5d888a94b4094",
+              "inputCount": 37,
+              "dependencyCount": 245,
+              "io": {
+                "reads": 282,
+                "bytes": 52669322,
+                "hashes": 282,
+                "maxReadBufferBytes": 595049,
+                "streamedFiles": 266
+              }
+            }
+          ],
+          "normalizedTextSha256": "84a34c04bed8fa79e54b4bd007c5c1da6d2717e0e8d5dab9f36063b5b6513c5c"
+        },
+        {
+          "label": "warm",
+          "wallMs": 241.36009999999987,
+          "cpuMs": 234,
+          "maxDelayMs": 70.1234999999997,
+          "status": "skipped",
+          "phases": [
+            {
+              "hasFiles": true,
+              "key": "37bd075514a4d17d795d62102eaf87e713389063a66e2303abb5d888a94b4094",
+              "inputCount": 37,
+              "dependencyCount": 245,
+              "io": {
+                "reads": 282,
+                "bytes": 52669322,
+                "hashes": 282,
+                "maxReadBufferBytes": 5990742,
+                "streamedFiles": 245
+              }
+            },
+            {
+              "requestedContents": false,
+              "hasFiles": false,
+              "key": "37bd075514a4d17d795d62102eaf87e713389063a66e2303abb5d888a94b4094",
+              "inputCount": 37,
+              "dependencyCount": 245,
+              "io": {
+                "reads": 282,
+                "bytes": 52669322,
+                "hashes": 282,
+                "maxReadBufferBytes": 595049,
+                "streamedFiles": 266
+              }
+            }
+          ],
+          "normalizedTextSha256": "84a34c04bed8fa79e54b4bd007c5c1da6d2717e0e8d5dab9f36063b5b6513c5c"
+        },
+        {
+          "label": "warm",
+          "wallMs": 207.29739999999947,
+          "cpuMs": 250,
+          "maxDelayMs": 51.14379999999983,
+          "status": "skipped",
+          "phases": [
+            {
+              "hasFiles": true,
+              "key": "37bd075514a4d17d795d62102eaf87e713389063a66e2303abb5d888a94b4094",
+              "inputCount": 37,
+              "dependencyCount": 245,
+              "io": {
+                "reads": 282,
+                "bytes": 52669322,
+                "hashes": 282,
+                "maxReadBufferBytes": 5990742,
+                "streamedFiles": 245
+              }
+            },
+            {
+              "requestedContents": false,
+              "hasFiles": false,
+              "key": "37bd075514a4d17d795d62102eaf87e713389063a66e2303abb5d888a94b4094",
+              "inputCount": 37,
+              "dependencyCount": 245,
+              "io": {
+                "reads": 282,
+                "bytes": 52669322,
+                "hashes": 282,
+                "maxReadBufferBytes": 595049,
+                "streamedFiles": 266
+              }
+            }
+          ],
+          "normalizedTextSha256": "84a34c04bed8fa79e54b4bd007c5c1da6d2717e0e8d5dab9f36063b5b6513c5c"
+        },
+        {
+          "label": "warm",
+          "wallMs": 270.3796000000002,
+          "cpuMs": 266,
+          "maxDelayMs": 68.97839999999997,
+          "status": "skipped",
+          "phases": [
+            {
+              "hasFiles": true,
+              "key": "37bd075514a4d17d795d62102eaf87e713389063a66e2303abb5d888a94b4094",
+              "inputCount": 37,
+              "dependencyCount": 245,
+              "io": {
+                "reads": 282,
+                "bytes": 52669322,
+                "hashes": 282,
+                "maxReadBufferBytes": 5990742,
+                "streamedFiles": 245
+              }
+            },
+            {
+              "requestedContents": false,
+              "hasFiles": false,
+              "key": "37bd075514a4d17d795d62102eaf87e713389063a66e2303abb5d888a94b4094",
+              "inputCount": 37,
+              "dependencyCount": 245,
+              "io": {
+                "reads": 282,
+                "bytes": 52669322,
+                "hashes": 282,
+                "maxReadBufferBytes": 595049,
+                "streamedFiles": 266
+              }
+            }
+          ],
+          "normalizedTextSha256": "84a34c04bed8fa79e54b4bd007c5c1da6d2717e0e8d5dab9f36063b5b6513c5c"
+        }
+      ],
+      "completed": true,
+      "resource": {
+        "memoryLimitMiB": 3072,
+        "reserveMiB": 4096,
+        "verifiedLimitFlags": 8704,
+        "exitCode": 0,
+        "elapsedSeconds": 9.5600431,
+        "cpuSeconds": 9.390625,
+        "sampledPeakWorkingSetMiB": 294.5,
+        "sampledPeakPrivateMiB": 274.79296875,
+        "logicalProcessors": 32,
+        "peakJobMiB": 283.66796875,
+        "reason": "completed"
+      }
+    },
+    "thesis-after": {
+      "action": "cached",
+      "module": "scripts/smart-build.cjs",
+      "environmentKey": "07f648d9dcfc1d48668d28c60efdf17ecadce14a97d81af0f5fe28733ea42d7c",
+      "rows": [
+        {
+          "label": "cold",
+          "wallMs": 225.44989999999996,
+          "cpuMs": 297,
+          "maxDelayMs": 53.71389999999997,
+          "status": "skipped",
+          "phases": [
+            {
+              "requestedContents": "cache-aware",
+              "hasFiles": false,
+              "key": "37bd075514a4d17d795d62102eaf87e713389063a66e2303abb5d888a94b4094",
+              "inputCount": 37,
+              "dependencyCount": 245,
+              "io": {
+                "reads": 282,
+                "bytes": 52669322,
+                "hashes": 282,
+                "maxReadBufferBytes": 595049,
+                "streamedFiles": 266,
+                "contentBytes": 0
+              }
+            },
+            {
+              "requestedContents": false,
+              "hasFiles": false,
+              "key": "37bd075514a4d17d795d62102eaf87e713389063a66e2303abb5d888a94b4094",
+              "inputCount": 37,
+              "dependencyCount": 245,
+              "io": {
+                "reads": 282,
+                "bytes": 52669322,
+                "hashes": 282,
+                "maxReadBufferBytes": 595049,
+                "streamedFiles": 266,
+                "contentBytes": 0
+              }
+            }
+          ],
+          "normalizedTextSha256": "84a34c04bed8fa79e54b4bd007c5c1da6d2717e0e8d5dab9f36063b5b6513c5c"
+        },
+        {
+          "label": "warm",
+          "wallMs": 169.00279999999998,
+          "cpuMs": 172,
+          "maxDelayMs": 60.525699999999915,
+          "status": "skipped",
+          "phases": [
+            {
+              "requestedContents": "cache-aware",
+              "hasFiles": false,
+              "key": "37bd075514a4d17d795d62102eaf87e713389063a66e2303abb5d888a94b4094",
+              "inputCount": 37,
+              "dependencyCount": 245,
+              "io": {
+                "reads": 282,
+                "bytes": 52669322,
+                "hashes": 282,
+                "maxReadBufferBytes": 595049,
+                "streamedFiles": 266,
+                "contentBytes": 0
+              }
+            },
+            {
+              "requestedContents": false,
+              "hasFiles": false,
+              "key": "37bd075514a4d17d795d62102eaf87e713389063a66e2303abb5d888a94b4094",
+              "inputCount": 37,
+              "dependencyCount": 245,
+              "io": {
+                "reads": 282,
+                "bytes": 52669322,
+                "hashes": 282,
+                "maxReadBufferBytes": 595049,
+                "streamedFiles": 266,
+                "contentBytes": 0
+              }
+            }
+          ],
+          "normalizedTextSha256": "84a34c04bed8fa79e54b4bd007c5c1da6d2717e0e8d5dab9f36063b5b6513c5c"
+        },
+        {
+          "label": "warm",
+          "wallMs": 182.44090000000006,
+          "cpuMs": 172,
+          "maxDelayMs": 43.303499999999985,
+          "status": "skipped",
+          "phases": [
+            {
+              "requestedContents": "cache-aware",
+              "hasFiles": false,
+              "key": "37bd075514a4d17d795d62102eaf87e713389063a66e2303abb5d888a94b4094",
+              "inputCount": 37,
+              "dependencyCount": 245,
+              "io": {
+                "reads": 282,
+                "bytes": 52669322,
+                "hashes": 282,
+                "maxReadBufferBytes": 595049,
+                "streamedFiles": 266,
+                "contentBytes": 0
+              }
+            },
+            {
+              "requestedContents": false,
+              "hasFiles": false,
+              "key": "37bd075514a4d17d795d62102eaf87e713389063a66e2303abb5d888a94b4094",
+              "inputCount": 37,
+              "dependencyCount": 245,
+              "io": {
+                "reads": 282,
+                "bytes": 52669322,
+                "hashes": 282,
+                "maxReadBufferBytes": 595049,
+                "streamedFiles": 266,
+                "contentBytes": 0
+              }
+            }
+          ],
+          "normalizedTextSha256": "84a34c04bed8fa79e54b4bd007c5c1da6d2717e0e8d5dab9f36063b5b6513c5c"
+        },
+        {
+          "label": "warm",
+          "wallMs": 214.97779999999966,
+          "cpuMs": 173,
+          "maxDelayMs": 59.32269999999971,
+          "status": "skipped",
+          "phases": [
+            {
+              "requestedContents": "cache-aware",
+              "hasFiles": false,
+              "key": "37bd075514a4d17d795d62102eaf87e713389063a66e2303abb5d888a94b4094",
+              "inputCount": 37,
+              "dependencyCount": 245,
+              "io": {
+                "reads": 282,
+                "bytes": 52669322,
+                "hashes": 282,
+                "maxReadBufferBytes": 595049,
+                "streamedFiles": 266,
+                "contentBytes": 0
+              }
+            },
+            {
+              "requestedContents": false,
+              "hasFiles": false,
+              "key": "37bd075514a4d17d795d62102eaf87e713389063a66e2303abb5d888a94b4094",
+              "inputCount": 37,
+              "dependencyCount": 245,
+              "io": {
+                "reads": 282,
+                "bytes": 52669322,
+                "hashes": 282,
+                "maxReadBufferBytes": 595049,
+                "streamedFiles": 266,
+                "contentBytes": 0
+              }
+            }
+          ],
+          "normalizedTextSha256": "84a34c04bed8fa79e54b4bd007c5c1da6d2717e0e8d5dab9f36063b5b6513c5c"
+        },
+        {
+          "label": "warm",
+          "wallMs": 180.14710000000014,
+          "cpuMs": 250,
+          "maxDelayMs": 56.04179999999997,
+          "status": "skipped",
+          "phases": [
+            {
+              "requestedContents": "cache-aware",
+              "hasFiles": false,
+              "key": "37bd075514a4d17d795d62102eaf87e713389063a66e2303abb5d888a94b4094",
+              "inputCount": 37,
+              "dependencyCount": 245,
+              "io": {
+                "reads": 282,
+                "bytes": 52669322,
+                "hashes": 282,
+                "maxReadBufferBytes": 595049,
+                "streamedFiles": 266,
+                "contentBytes": 0
+              }
+            },
+            {
+              "requestedContents": false,
+              "hasFiles": false,
+              "key": "37bd075514a4d17d795d62102eaf87e713389063a66e2303abb5d888a94b4094",
+              "inputCount": 37,
+              "dependencyCount": 245,
+              "io": {
+                "reads": 282,
+                "bytes": 52669322,
+                "hashes": 282,
+                "maxReadBufferBytes": 595049,
+                "streamedFiles": 266,
+                "contentBytes": 0
+              }
+            }
+          ],
+          "normalizedTextSha256": "84a34c04bed8fa79e54b4bd007c5c1da6d2717e0e8d5dab9f36063b5b6513c5c"
+        },
+        {
+          "label": "warm",
+          "wallMs": 199.0588000000007,
+          "cpuMs": 249,
+          "maxDelayMs": 57.233400000000074,
+          "status": "skipped",
+          "phases": [
+            {
+              "requestedContents": "cache-aware",
+              "hasFiles": false,
+              "key": "37bd075514a4d17d795d62102eaf87e713389063a66e2303abb5d888a94b4094",
+              "inputCount": 37,
+              "dependencyCount": 245,
+              "io": {
+                "reads": 282,
+                "bytes": 52669322,
+                "hashes": 282,
+                "maxReadBufferBytes": 595049,
+                "streamedFiles": 266,
+                "contentBytes": 0
+              }
+            },
+            {
+              "requestedContents": false,
+              "hasFiles": false,
+              "key": "37bd075514a4d17d795d62102eaf87e713389063a66e2303abb5d888a94b4094",
+              "inputCount": 37,
+              "dependencyCount": 245,
+              "io": {
+                "reads": 282,
+                "bytes": 52669322,
+                "hashes": 282,
+                "maxReadBufferBytes": 595049,
+                "streamedFiles": 266,
+                "contentBytes": 0
+              }
+            }
+          ],
+          "normalizedTextSha256": "84a34c04bed8fa79e54b4bd007c5c1da6d2717e0e8d5dab9f36063b5b6513c5c"
+        }
+      ],
+      "completed": true,
+      "resource": {
+        "memoryLimitMiB": 3072,
+        "reserveMiB": 4096,
+        "verifiedLimitFlags": 8704,
+        "exitCode": 0,
+        "elapsedSeconds": 9.4630558,
+        "cpuSeconds": 9.046875,
+        "sampledPeakWorkingSetMiB": 229.13671875,
+        "sampledPeakPrivateMiB": 218.11328125,
+        "logicalProcessors": 32,
+        "peakJobMiB": 220.41796875,
+        "reason": "completed"
+      }
+    }
+  },
+  "deadline": {
+    "rows": [
+      {
+        "case": "actual-large-dependency-scan",
+        "elapsedMs": 118.3825,
+        "status": "warmup-disabled",
+        "reason": "preview-scan-timeout-cooldown",
+        "retryAfterMs": 300000,
+        "enginePreserved": true,
+        "project": {
+          "windowStart": 1796759254196,
+          "spentMs": 116,
+          "attempts": 0,
+          "scans": 1,
+          "scanTimeouts": 1,
+          "scanCooldownUntil": 1796759554312
+        }
+      },
+      {
+        "case": "scan-and-engine-share-deadline",
+        "totalMs": 305.4448,
+        "remainingAtCompileMs": 184.074,
+        "status": "warmup-disabled",
+        "reason": "preview-timeout-cooldown",
+        "retryAfterMs": 300000
+      }
+    ]
+  },
+  "checks": {
+    "four-inputs-job": {
+      "memoryLimitMiB": 3072,
+      "reserveMiB": 4096,
+      "verifiedLimitFlags": 8704,
+      "exitCode": 0,
+      "elapsedSeconds": 16.7619021,
+      "cpuSeconds": 10.546875,
+      "sampledPeakWorkingSetMiB": 346.8515625,
+      "sampledPeakPrivateMiB": 454.96484375,
+      "logicalProcessors": 32,
+      "peakJobMiB": 455.140625,
+      "reason": "completed"
+    },
+    "four-burst-job": {
+      "memoryLimitMiB": 3072,
+      "reserveMiB": 4096,
+      "verifiedLimitFlags": 8704,
+      "exitCode": 0,
+      "elapsedSeconds": 5.8189696,
+      "cpuSeconds": 5.109375,
+      "sampledPeakWorkingSetMiB": 332.05859375,
+      "sampledPeakPrivateMiB": 438.671875,
+      "logicalProcessors": 32,
+      "peakJobMiB": 438.69140625,
+      "reason": "completed"
+    },
+    "four-retry-job": {
+      "memoryLimitMiB": 3072,
+      "reserveMiB": 4096,
+      "verifiedLimitFlags": 8704,
+      "exitCode": 0,
+      "elapsedSeconds": 10.1738518,
+      "cpuSeconds": 2.890625,
+      "sampledPeakWorkingSetMiB": 213.53125,
+      "sampledPeakPrivateMiB": 241.21875,
+      "logicalProcessors": 32,
+      "peakJobMiB": 434.2578125,
+      "reason": "completed"
+    },
+    "stale-preview-job": {
+      "memoryLimitMiB": 3072,
+      "reserveMiB": 4096,
+      "verifiedLimitFlags": 8704,
+      "exitCode": 0,
+      "elapsedSeconds": 14.359123199999999,
+      "cpuSeconds": 13.734375,
+      "sampledPeakWorkingSetMiB": 330.88671875,
+      "sampledPeakPrivateMiB": 435.80078125,
+      "logicalProcessors": 32,
+      "peakJobMiB": 436.72265625,
+      "reason": "completed"
+    },
+    "project-preparation-job": {
+      "memoryLimitMiB": 3072,
+      "reserveMiB": 4096,
+      "verifiedLimitFlags": 8704,
+      "exitCode": 0,
+      "elapsedSeconds": 15.4364402,
+      "cpuSeconds": 14.9375,
+      "sampledPeakWorkingSetMiB": 331.2109375,
+      "sampledPeakPrivateMiB": 436.48046875,
+      "logicalProcessors": 32,
+      "peakJobMiB": 436.76953125,
+      "reason": "completed"
+    },
+    "io-worker-job": {
+      "memoryLimitMiB": 3072,
+      "reserveMiB": 4096,
+      "verifiedLimitFlags": 8704,
+      "exitCode": 0,
+      "elapsedSeconds": 2.7626532999999998,
+      "cpuSeconds": 0.640625,
+      "sampledPeakWorkingSetMiB": 220.421875,
+      "sampledPeakPrivateMiB": 205.265625,
+      "logicalProcessors": 32,
+      "peakJobMiB": 215.4921875,
+      "reason": "completed"
+    },
+    "warmup-preflight-job": {
+      "memoryLimitMiB": 3072,
+      "reserveMiB": 4096,
+      "verifiedLimitFlags": 8704,
+      "exitCode": 0,
+      "elapsedSeconds": 3.8089617,
+      "cpuSeconds": 3.78125,
+      "sampledPeakWorkingSetMiB": 312.98828125,
+      "sampledPeakPrivateMiB": 430.375,
+      "logicalProcessors": 32,
+      "peakJobMiB": 447.0078125,
+      "reason": "completed"
+    },
+    "warmup-deadline-job": {
+      "memoryLimitMiB": 3072,
+      "reserveMiB": 4096,
+      "verifiedLimitFlags": 8704,
+      "exitCode": 0,
+      "elapsedSeconds": 0.4823416,
+      "cpuSeconds": 0.234375,
+      "sampledPeakWorkingSetMiB": 55.1875,
+      "sampledPeakPrivateMiB": 33.13671875,
+      "logicalProcessors": 32,
+      "peakJobMiB": 43.046875,
+      "reason": "completed"
+    },
+    "io-pipe-job": {
+      "memoryLimitMiB": 3072,
+      "reserveMiB": 4096,
+      "verifiedLimitFlags": 8704,
+      "exitCode": 0,
+      "elapsedSeconds": 2.0287718,
+      "cpuSeconds": 1.90625,
+      "sampledPeakWorkingSetMiB": 205.29296875,
+      "sampledPeakPrivateMiB": 206.79296875,
+      "logicalProcessors": 32,
+      "peakJobMiB": 497.24609375,
+      "reason": "completed"
+    },
+    "test-build": {
+      "memoryLimitMiB": 4096,
+      "reserveMiB": 4096,
+      "verifiedLimitFlags": 8704,
+      "exitCode": 0,
+      "elapsedSeconds": 67.0862464,
+      "cpuSeconds": 65.953125,
+      "sampledPeakWorkingSetMiB": 505.26171875,
+      "sampledPeakPrivateMiB": 627.63671875,
+      "logicalProcessors": 32,
+      "peakJobMiB": 627.99609375,
+      "reason": "completed"
+    },
+    "test-service": {
+      "memoryLimitMiB": 4096,
+      "reserveMiB": 4096,
+      "verifiedLimitFlags": 8704,
+      "exitCode": 0,
+      "elapsedSeconds": 5.9456929999999995,
+      "cpuSeconds": 4.34375,
+      "sampledPeakWorkingSetMiB": 291.7890625,
+      "sampledPeakPrivateMiB": 356.31640625,
+      "logicalProcessors": 32,
+      "peakJobMiB": 434.7109375,
+      "reason": "completed"
+    },
+    "test-watch": {
+      "memoryLimitMiB": 4096,
+      "reserveMiB": 4096,
+      "verifiedLimitFlags": 8704,
+      "exitCode": 0,
+      "elapsedSeconds": 7.5219293,
+      "cpuSeconds": 4.140625,
+      "sampledPeakWorkingSetMiB": 326.6796875,
+      "sampledPeakPrivateMiB": 432.4375,
+      "logicalProcessors": 32,
+      "peakJobMiB": 436.296875,
+      "reason": "completed"
+    }
+  },
+  "notes": [
+    "Actual final-build requests with existing native cache and SyncTeX; separate old/new processes, frozen environment, one cold plus five warm cache-hit requests each. Three equal-length main-file edits each include real latexmk.",
+    "All requests validate content. Cache hits transfer zero source bytes, then repeat lean input validation before native publication. Corrupt/missing outputs still load content and rebuild.",
+    "Main-file mismatch bypasses the lean scan. Other cache misses can re-read input content after probing; this memory/throughput tradeoff is not a universal edit-speed improvement.",
+    "Job peak commitment is kernel recorded; RSS is sampled every 250 ms and includes PDF inspection/driver. System caches and desktop load are uncontrolled.",
+    "Warmup budget starts before initial snapshot and is shared with engine preparation. Synchronous syscalls and cleanup can overrun the nominal deadline; this is not a strict real-time guarantee.",
+    "Full three-mode matrix uses the frozen 0958a81 baseline before these two changes; do not attribute its results to the new cache/deadline implementation."
+  ]
+}

@@ -16,8 +16,15 @@ const modes=['hybrid','latexmk','texyon'],lines=['# 当前生产版三模式测�
 '所有预览发布前均由生产实现执行 fullPass，直到 rerun=false。纯 TeXyoN 的 bbl 由 hybrid 首次构建后提供，不计外部文献准备成本，此后不替它更新。表中“旧文献”是不可接受的输出，不是等价工作的低延迟；第二轮恢复初始文献后偶尔重新匹配，也不表示它支持文献更新。纯 TeXyoN 的跳转请求不生成 SyncTeX，不与另外两列的跳转能力等价。','',
 '短篇和长篇均使用 4096 MiB Job 进程树提交内存硬限，启动要求额外 4096 MiB 系统空闲物理内存，运行时低于该余量即终止。每 250 ms 采样资源。两次空闲窗口延长至七秒，覆盖默认一秒准备延迟和五秒预算；与旧测评三秒窗口不同。固定模式顺序、系统缓存已热、桌面负载未隔离，不能把单次差值当成保证的最坏延迟或全部归因于宿主开销。',''];
 const checks=data.runs.flatMap(r=>r.fullPassCheck?[r.fullPassCheck]:[]),matched=data.comparisons.filter(x=>x.textMatchesLatexmk&&x.paginationMatchesLatexmk).length;
+const expectedRequests=data.runs.reduce((n,r)=>n+new Set(data.runs.filter(x=>x.sample===r.sample).flatMap(x=>x.rows.map(y=>y.label)).filter(label=>label!=='clean-no-bbl'||r.mode==='texyon')).size,0);
 const summary=['## 本轮结论','',
 '共 '+data.runs.length+' 个组合、'+data.runs.reduce((n,r)=>n+r.rows.length,0)+' 次请求，其中 '+data.runs.flatMap(r=>r.rows).filter(x=>x.label==='clean-no-bbl'&&x.error).length+' 次为纯 TeXyoN 缺少 bbl 的预期拒绝。hybrid 与直接 latexmk 共 '+data.comparisons.length+' 对对应输出，其中 '+matched+' 对提取文本和页数一致。'+checks.length+' 次额外 fullPass 检查中，'+checks.filter(x=>x.rerun===false&&x.textMatchesIncremental).length+' 次返回 rerun=false 且提取文本相同。纯模式的辅助状态稳定不能证明其供应文献已随源文件更新。',''];
+const failed=data.runs.filter(r=>!r.completed||r.error);
+if(failed.length){
+ summary.push('**本轮未完整跑完**：'+(data.runs.length-failed.length)+' 个组合完成，'+failed.length+' 个组合失败；按同一场景矩阵共计划 '+expectedRequests+' 次请求，'+(expectedRequests-data.runs.reduce((n,r)=>n+r.rows.length,0))+' 次未执行。表中失败与未执行均不作为有效性能结果。','');
+ for(const r of failed){const last=r.rows.at(-1);summary.push(r.sample+' / '+r.mode+' 在 `'+last.label+'` 失败：'+(last.error||r.error)+'。Job 提交内存峰值 '+r.monitor.peakJobMiB.toFixed(1)+' MiB。'+(r.failureEvidence?r.failureEvidence.messages.join('；')+'。分配失败日志与 Job 峰值不足以单独判定具体的 Windows 内存限制原因。':'')+' 未提高内存上限、未重启后补测剩余行。','');}
+}
+summary.push('本表固定被测提交，后续缓存延迟加载与预热全流程截止时间的改动、回归和针对性对照另见 [宿主优化记录](hybrid-host-improvements.md)，不混入本矩阵计时。','');
 for(const sample of ['short-pdflatex','short-xelatex','thesis-xelatex']){
  const candidates=data.comparisons.filter(x=>x.sample===sample&&Number.isFinite(x.ratioToLatexmk));
  if(!candidates.length)continue;const worst=candidates.reduce((a,b)=>a.ratioToLatexmk>b.ratioToLatexmk?a:b);
@@ -26,7 +33,7 @@ for(const sample of ['short-pdflatex','short-xelatex','thesis-xelatex']){
 const hybridRows=data.runs.filter(r=>r.mode==='hybrid').flatMap(r=>r.rows),previewCount=hybridRows.filter(x=>x.backend==='texyon').length;
 summary.push('hybrid 计时请求中 '+previewCount+' 次交付 TeXyoN 结果，'+hybridRows.filter(x=>x.backend?.startsWith('latexmk')).length+' 次交付原生结果（包含缓存命中）。后台准备结果和累计成本在下表单列，不能把后台准备成功当成已经测得随后正文的增量收益。','',
 '需要同时比较位置、常驻状态、收敛工作及文献/SyncTeX 能力，不能仅凭原样保存的缓存延迟判断默认模式。不同辅助状态和系统负载还会影响原生阶段本身；附加阶段计时只能说明其量级，不能解释全部模式间差值。','');
-if(!previewCount)summary.push('本轮 hybrid 没有测得常驻 TeXyoN 预览的正文收益。短篇准备记录同时包含超预算和成功，博论准备包含超预算；文献上下文变化会重置评估。此前预热成功的短篇约 0.87 秒来自另一次针对性探测，不是这张矩阵的结果。','');
+if(!previewCount)summary.push('本轮 hybrid 没有测得常驻 TeXyoN 预览的正文收益。后台准备的成功、取消、停用与超预算结果见下表；准备成功不代表下一次请求使用了 TeXyoN。配置作用域变化可以重新评估，项目累计账本是否保留以被测提交实现为准。','');
 lines.splice(4,0,...summary);
 for(const sample of ['short-pdflatex','short-xelatex','thesis-xelatex']){
  const runs=data.runs.filter(r=>r.sample===sample);if(!runs.length)continue;
@@ -35,7 +42,7 @@ for(const sample of ['short-pdflatex','short-xelatex','thesis-xelatex']){
  if(labels.includes('clean-no-bbl')){labels.splice(labels.indexOf('clean-no-bbl'),1);labels.unshift('clean-no-bbl');}
  for(const label of labels){const cells=modes.map(mode=>{
   const row=runs.find(r=>r.mode===mode)?.rows.find(x=>x.label===label);if(!row)return sample==='short-pdflatex'&&mode==='texyon'?'不支持，跳过':'—';
-  const time=(row.totalMs/1000).toFixed(3);if(row.error)return '拒绝（'+time+'）';
+  const time=(row.totalMs/1000).toFixed(3);if(row.error)return (label==='clean-no-bbl'?'拒绝':'失败')+'（'+time+'）';
   if(row.verificationError)return '检查失败（'+time+'）';
   if(mode==='texyon'){
    if(!row.verification?.referencesCurrent)return '旧文献（'+time+'）';
