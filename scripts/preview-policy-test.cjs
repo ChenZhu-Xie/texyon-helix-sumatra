@@ -65,4 +65,11 @@ const crash=new PreviewPolicy({projectPreparationLimitMs:6000},{},()=>now);crash
 const reboot=new PreviewPolicy(crash.options,JSON.parse(JSON.stringify(crash.state)),()=>now);reboot.native('b',2000,1);
 assert.equal(reboot.state.project.active,undefined);assert.equal(reboot.state.project.spentMs,5000);assert.equal(reboot.preparation('b',5000).reason,'preview-project-budget');
 assert.equal(successes.decision('C').allowed,true,'Project budget only blocks new preparation, not a resident preview');
+const scans=new PreviewPolicy({projectPreparationLimitMs:6000},{},()=>now);
+scans.beginScan(5000);assert.equal(scans.state.project.spentMs,5000);scans.finishPreparation(250);
+assert.equal(scans.state.project.spentMs,250);assert.equal(scans.state.project.attempts,0,'A cancelled precheck is time cost, not an engine attempt');
+scans.native('new-scope',2000,1);scans.beginScan(5000);assert.equal(scans.preparation('new-scope',5000).allowed,true,'Do not charge the same reservation twice');
+scans.finishPreparation(450);assert.equal(scans.state.project.spentMs,700);assert.equal(scans.state.project.scans,2);assert.equal(scans.state.project.attempts,1);
+scans.beginScan(5000);const scanCrash=new PreviewPolicy(scans.options,JSON.parse(JSON.stringify(scans.state)),()=>now);
+assert.equal(scanCrash.state.project.spentMs,5700);assert.equal(scanCrash.beginScan(5000).reason,'preview-project-budget','Interrupted scans retain their reservation');
 console.log('PASS measured preview policy');

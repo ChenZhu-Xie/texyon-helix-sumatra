@@ -28,23 +28,32 @@ class SmartBuild {
   this.profileFile=path.join(this.state,'preview-profile.json');let profile={};try{profile=JSON.parse(fs.readFileSync(this.profileFile));}catch{}
   this.performancePolicy=new (require('./preview-policy.cjs').PreviewPolicy)(config.previewPolicy,profile);
  }
- snapshot(knownFiles,reads=new ContentReads()){
-  const files=knownFiles||{},manifest={};
+ snapshot(knownFiles,reads=new ContentReads(),{contents=true}={}){
+  const files=knownFiles||{},manifest={},hints={};let bibliography=false;
+  const accept=(name,file,known)=>{
+   const textual=/\.(tex|sty|cls|def)$/i.test(name),bytes=known||(contents||textual?reads.read(file):undefined);
+   const digest=known?hash(known):reads.digest(file);if(digest===null)throw Error('Input disappeared: '+file);
+   if(contents)files[name]=bytes;manifest[name]=digest;
+   bibliography||=/\.bib$/i.test(name)||(textual&&/biblatex|\\bibliography\b/.test(bytes.toString()));
+   // Preserve the full-text routing hint exactly; release each text file after
+   // parsing it. Binary assets and external dependencies need only chunk hashes.
+   if(!renderAsset(name))hints[name]=name.endsWith('.tex')?[...bytes.toString().matchAll(/\\[a-zA-Z@]*(?:cite|bibliography|bibresource)[a-zA-Z@]*\*?(?:\s*\[[^\]]*\])*(?:\s*\{[^}]*\})?/gi)].map(m=>m[0]):digest;
+   if(!contents&&!known)reads.release(file);
+  };
   const visit=(dir,prefix='')=>{for(const entry of fs.readdirSync(dir,{withFileTypes:true}).sort((a,b)=>a.name.localeCompare(b.name))){
-   if(entry.isSymbolicLink())throw Error('Symlinks require an explicit staged copy');
+   reads.check();if(entry.isSymbolicLink())throw Error('Symlinks require an explicit staged copy');
    if(entry.name.startsWith('.')||['node_modules','tmp','build','LOCAL_APPDATA_FONTCONFIG_CACHE'].includes(entry.name))continue;
    const rel=prefix+entry.name;
    if(entry.isDirectory())visit(path.join(dir,entry.name),rel+'/');
    else if(rel!==this.primary.replace(/\.tex$/,'.pdf')&&!/\.(aux|bcf|blg|log|fls|fdb_latexmk|xdv|synctex(?:\.gz)?|toc|out|lof|lot|thm|run\.xml)$/i.test(rel)){
-    const file=path.join(dir,entry.name);files[rel]=reads.read(file);if(!files[rel])throw Error('Input disappeared: '+file);manifest[rel]=reads.digest(file);
+    accept(rel,path.join(dir,entry.name));
    }
   }};if(!knownFiles)visit(this.root);
-  if(!files[this.primary])throw Error('Primary source missing');
-  if(knownFiles)for(const [name,bytes] of Object.entries(files))manifest[name]=hash(bytes);
-  const bibliography=Object.keys(files).some(n=>/\.bib$/i.test(n))||Object.entries(files).some(([n,b])=>/\.(tex|sty|cls|def)$/i.test(n)&&/biblatex|\\bibliography\b/.test(b.toString()));
+  if(knownFiles)for(const [name,bytes] of Object.entries(knownFiles))accept(name,path.join(this.root,name),bytes);
+  if(!Object.hasOwn(manifest,this.primary))throw Error('Primary source missing');
   // A routing hint, not a TeX parser. Custom citation macros still require final.
-  const bibliographyKey=hash(JSON.stringify(Object.entries(files).filter(([n])=>!renderAsset(n)).map(([n,b])=>[n,n.endsWith('.tex')?[...b.toString().matchAll(/\\[a-zA-Z@]*(?:cite|bibliography|bibresource)[a-zA-Z@]*\*?(?:\s*\[[^\]]*\])*(?:\s*\{[^}]*\})?/gi)].map(m=>m[0]):manifest[n]])));
-  return this.contextualize({files,manifest,bibliography,bibliographyKey},reads);
+  const bibliographyKey=hash(JSON.stringify(Object.entries(hints)));
+  return this.contextualize({...(contents?{files}:{}),manifest,bibliography,bibliographyKey},reads);
  }
  contextualize(source,reads,dependencies=this.cache.dependencies||[]){
   const external={};for(const dep of new Set([...dependencies,...(this.config.extraDependencies||[])]))external[dep]=reads.digest(dep);
@@ -53,16 +62,16 @@ class SmartBuild {
   const bibliographyContextKey=hash(JSON.stringify({...context,external:Object.fromEntries(Object.entries(external).filter(([n])=>!renderAsset(n)))}));
   return {...source,key:hash(JSON.stringify({manifest:source.manifest,contextKey})),contextKey,bibliographyContextKey};
  }
- async snapshotAsync({contents=true,settleDependencies}={}){
+ async snapshotAsync({contents=true,settleDependencies,cancellable=['preview','warmup'].includes(this.runMode)}={}){
   this.ioTask??=new(require('./io-task.cjs').IOTask)();
   const environment=Object.fromEntries(['PATH','FONTCONFIG_FILE','TEXINPUTS','BIBINPUTS'].map(name=>[name,process.env[name]]));
-  const result=await this.ioTask.run('snapshot',{config:this.config,root:this.root,primary:this.primary,dependencies:this.cache.dependencies||[],settleDependencies,contents,environment});
+  const result=await this.ioTask.run('snapshot',{config:this.config,root:this.root,primary:this.primary,dependencies:this.cache.dependencies||[],settleDependencies,contents,environment},{cancellable});
   if(result.files)for(const [name,bytes] of Object.entries(result.files))result.files[name]=Buffer.from(bytes.buffer,bytes.byteOffset,bytes.byteLength);
   return result;
  }
  async mapSyncTeXAsync(raw,inputs){
   this.ioTask??=new(require('./io-task.cjs').IOTask)();
-  const bytes=await this.ioTask.run('synctex',{bytes:raw,work:this.nativeWork,root:this.root,inputs});
+  const bytes=await this.ioTask.run('synctex',{bytes:raw,work:this.nativeWork,root:this.root,inputs},{cancellable:['preview','warmup'].includes(this.runMode)});
   return Buffer.from(bytes.buffer,bytes.byteOffset,bytes.byteLength);
  }
  async request(message){let timer;try{return await Promise.race([this.engine.request(message),new Promise((_,reject)=>{timer=setTimeout(()=>{this.engine.process.kill();reject(Error(`Timeout ${message.op}`));},180000);})]);}finally{clearTimeout(timer);}}
@@ -105,7 +114,8 @@ class SmartBuild {
   }catch{return null;}
  }
  disablePreview(s,reason){this.cache.previewPolicy={key:this.policyKey(s),reason};fs.writeFileSync(this.cacheFile,JSON.stringify(this.cache,null,2));}
- cancelWarmup(){if(this.preparing||this.warming){this.warmupCancelled=true;if(this.warming){this.engine?.process.kill();void this.ioTask?.close(Error('Preview preparation cancelled'));}}}
+ cancelObsoleteIO(){if(this.runMode==='preview'&&this.isSuperseded?.())return this.ioTask?.cancel()||false;return false;}
+ cancelWarmup(){if(this.preparing||this.warming){this.warmupCancelled=true;this.ioTask?.cancel();if(this.warming){this.engine?.process.kill();void this.ioTask?.close(Error('Preview preparation cancelled'));}}}
  async warmup(){
   this.warmupCancelled=false;this.preparing=true;
   try{
@@ -128,6 +138,44 @@ class SmartBuild {
   this.engine=new NativeEngine(path.join(ext,'bin/texyon.exe'),{cwd:this.work,pack:path.join(ext,'pack'),checkpointMib:256,onExit:()=>{},onStderr:t=>fs.appendFileSync(path.join(this.work,'engine.log'),t)});
   const opened=await this.request({op:'open',format:'latex',primary:this.primary,root:this.work,raster:true,buildDate:Math.floor(Date.now()/1000)});
   if(opened.status!=='ok')throw Error('Open failed');this.last=null;
+ }
+ stageNativeInputs(s,reads=new ContentReads()){
+  const work=this.nativeWork;fs.mkdirSync(work,{recursive:true});
+  const manifestFile=path.join(work,'.source-manifest.json');let old={};
+  try{old=JSON.parse(fs.readFileSync(manifestFile));}catch{}
+  for(const name of Object.keys(old))if(!s.files[name]){const dest=path.resolve(work,name);if(dest.startsWith(work+path.sep)&&fs.existsSync(dest))fs.unlinkSync(dest);}
+  const directories=new Set();for(const [name,bytes] of Object.entries(s.files)){
+   // Let Biber own generated bbl after its first run.
+   const dest=path.join(work,name);if(/\.bbl$/i.test(name)&&fs.existsSync(dest))continue;
+   const directory=path.dirname(dest);if(!directories.has(directory)){fs.mkdirSync(directory,{recursive:true});directories.add(directory);}
+   if(!reads.matches(dest,s.manifest[name]))fs.writeFileSync(dest,bytes);
+  }
+  const encodedManifest=JSON.stringify(s.manifest);if(!fs.existsSync(manifestFile)||fs.readFileSync(manifestFile,'utf8')!==encodedManifest)fs.writeFileSync(manifestFile,encodedManifest);
+ }
+ async stageNativeInputsAsync(s){
+  const io=fs.promises,work=this.nativeWork,manifestFile=path.join(work,'.source-manifest.json');await io.mkdir(work,{recursive:true});
+  let old={};try{old=JSON.parse(await io.readFile(manifestFile,'utf8'));}catch{}
+  for(const name of Object.keys(old))if(!s.files[name]){
+   const dest=path.resolve(work,name);if(dest.startsWith(work+path.sep))try{await io.unlink(dest);}catch(error){if(error.code!=='ENOENT')throw error;}
+  }
+  // One open input and one fixed-size hash buffer. Do not retain another copy
+  // of staged assets or queue writes for all files at once.
+  const chunk=Buffer.allocUnsafe(256*1024),directories=new Set();
+  const digest=async file=>{
+   let handle;try{handle=await io.open(file,'r');}catch(error){if(error.code==='ENOENT')return null;throw error;}
+   try{
+    const hash=crypto.createHash('sha256');let bytesRead;
+    while(({bytesRead}=await handle.read(chunk,0,chunk.length,null)),bytesRead)hash.update(chunk.subarray(0,bytesRead));
+    return hash.digest('hex');
+   }finally{await handle.close();}
+  };
+  for(const [name,bytes] of Object.entries(s.files)){
+   const dest=path.join(work,name);if(/\.bbl$/i.test(name)){try{await io.access(dest);continue;}catch(error){if(error.code!=='ENOENT')throw error;}}
+   const directory=path.dirname(dest);if(!directories.has(directory)){await io.mkdir(directory,{recursive:true});directories.add(directory);}
+   if(await digest(dest)!==s.manifest[name])await io.writeFile(dest,bytes);
+  }
+  const encoded=JSON.stringify(s.manifest);let current;try{current=await io.readFile(manifestFile,'utf8');}catch(error){if(error.code!=='ENOENT')throw error;}
+  if(current!==encoded)await io.writeFile(manifestFile,encoded);
  }
  publish(bytes,s,kind,checkedSnapshot){
   if((checkedSnapshot||this.snapshot()).key!==s.key)throw Error('Inputs changed while building; stale output not published');
@@ -189,12 +237,21 @@ class SmartBuild {
   const task=this.queue.then(async()=>{
    const lock=path.join(this.state,'build.lock');let fd;
    try{fd=fs.openSync(lock,'wx');}catch(e){if(e.code==='EEXIST')throw Error('Build locked: '+lock);throw e;}
-   try{this.isSuperseded=control.isSuperseded;fs.writeFileSync(fd,String(process.pid));return await this.run(mode);}
-   finally{this.isSuperseded=null;fs.closeSync(fd);fs.unlinkSync(lock);}
+   try{
+    this.isSuperseded=control.isSuperseded;this.warmupStartedAt=null;fs.writeFileSync(fd,String(process.pid));return await this.run(mode);
+   }catch(error){
+    if(error.code==='IO_CANCELLED'&&this.runMode==='preview'&&this.isSuperseded?.())return {status:'superseded',backend:'texyon',reason:'newer-request',stage:'during-'+error.op};
+    if(error.code==='IO_CANCELLED'&&mode==='warmup'&&this.warmupCancelled)return {status:'warmup-cancelled'};
+    throw error;
+   }finally{
+    try{if(mode==='warmup'&&this.warmupStartedAt!==null){this.performancePolicy.finishPreparation(Date.now()-this.warmupStartedAt);this.saveProfile();}}
+    finally{this.runMode=null;this.isSuperseded=null;fs.closeSync(fd);fs.unlinkSync(lock);}
+   }
   }).catch(async e=>{await this.close();this.last=null;this.previewKey=null;throw e;});this.queue=task.catch(()=>{});return task;
  }
  async run(mode,prepared){
   if(!['final','preview','warmup'].includes(mode))throw Error('mode must be final, preview or warmup');
+  this.runMode=mode;
   const obsolete=()=>mode==='preview'&&this.isSuperseded?.();
   const superseded=stage=>({status:'superseded',backend:'texyon',reason:'newer-request',stage});
   if(obsolete())return superseded('before-build');
@@ -202,6 +259,8 @@ class SmartBuild {
   if(mode==='warmup'){
    if(this.warmupCancelled)return {status:'warmup-cancelled'};
    const gate=this.warmupPreflight();if(gate)return gate;
+   const admission=this.performancePolicy.beginScan(this.previewBudgetMs);if(!admission.allowed)return {status:'warmup-disabled',reason:admission.reason,retryAfterMs:admission.retryAfterMs};
+   this.warmupStartedAt=Date.now();this.saveProfile();
   }
   const start=prepared?.start??Date.now(),snapshotStart=performance.now(),reads=prepared?.reads||new ContentReads();
   let s=prepared?.snapshot||await this.snapshotAsync();const timings=prepared?.timings||{snapshotMs:performance.now()-snapshotStart};
@@ -234,17 +293,7 @@ class SmartBuild {
    // Persistent isolated workspace lets latexmk skip Biber/TeX when appropriate.
    // Never claim that these are TeXyoN passes.
    if(this.engine&&(!bibliographyReady()||this.last?.contextKey!==s.contextKey)){await this.close();return this.run('final');}
-   const work=this.nativeWork;fs.mkdirSync(work,{recursive:true});
-   const manifestFile=path.join(work,'.source-manifest.json');let old={};
-   try{old=JSON.parse(fs.readFileSync(manifestFile));}catch{}
-   for(const name of Object.keys(old))if(!s.files[name]){const dest=path.resolve(work,name);if(dest.startsWith(work+path.sep)&&fs.existsSync(dest))fs.unlinkSync(dest);}
-   const directories=new Set();for(const [name,bytes] of Object.entries(s.files)){
-    // Let Biber own generated bbl after its first run.
-    const dest=path.join(work,name);if(/\.bbl$/i.test(name)&&fs.existsSync(dest))continue;
-    const directory=path.dirname(dest);if(!directories.has(directory)){fs.mkdirSync(directory,{recursive:true});directories.add(directory);}
-    if(!reads.matches(dest,s.manifest[name]))fs.writeFileSync(dest,bytes);
-   }
-   const encodedManifest=JSON.stringify(s.manifest);if(!fs.existsSync(manifestFile)||fs.readFileSync(manifestFile,'utf8')!==encodedManifest)fs.writeFileSync(manifestFile,encodedManifest);
+   const stageStart=performance.now(),work=this.nativeWork;await this.stageNativeInputsAsync(s);reads.entries.clear();timings.stageInputsMs=performance.now()-stageStart;
    const log=path.join(this.state,'latexmk-'+Date.now()+'.log'),fd=fs.openSync(log,'w');
    const buildStart=performance.now();
    try{await new Promise((resolve,reject)=>{
@@ -375,6 +424,7 @@ class SmartBuild {
   else{this.previewKey=s.key;this.previewOutput=output;this.previewHash=hash(pdf.data);}
   return {status:'built',backend:'texyon',mode,synctex:false,requiresFinal:mode==='preview'&&!this.validCache(s),referenceStatus:this.config.pureTeXyoN&&s.bibliography?'supplied-bibliography-not-validated':'converged',passes,reusedPrefix:report.reusedPrefix,pages:report.pageCount,elapsedMs:Date.now()-start,timings,syncedFiles:Object.keys(texts).length,syncedBytes,output};
   }catch(e){
+   if(e.code==='IO_CANCELLED'&&obsolete())return superseded('during-'+e.op);
    await this.close();this.previewKey=null;
    if(obsolete())return superseded('error');
    if(warming&&this.warmupCancelled){if(this.adaptive){this.performancePolicy.cancelled(this.policyKey(s),Date.now()-start);this.saveProfile();}return {status:'warmup-cancelled'};}
@@ -390,7 +440,6 @@ class SmartBuild {
    throw e;
   }finally{
    clearTimeout(budgetTimer);this.warming=false;
-   if(warming&&this.adaptive){this.performancePolicy.finishPreparation(Date.now()-start);this.saveProfile();}
   }
  }
  check(r){if(r.aborted||r.tailPending||r.outcome==='errors'||r.diagnostics?.append?.some(d=>d.severity==='error')||r.published===false)throw Error('TeXyoN compilation failed; PDF not published');}

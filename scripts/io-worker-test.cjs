@@ -7,14 +7,25 @@ const wait=ms=>new Promise(r=>setTimeout(r,ms));
 (async()=>{try{
  const original=b.snapshot(),asyncSnapshot=await b.snapshotAsync();assert.equal(asyncSnapshot.key,original.key);assert.deepEqual(asyncSnapshot.manifest,original.manifest);assert.deepEqual(asyncSnapshot.files,original.files);assert.equal(asyncSnapshot.io.reads,2);
  const lean=await b.snapshotAsync({contents:false});assert.equal(lean.files,undefined);assert.equal(lean.key,original.key);
- const env=process.env.TEXINPUTS;process.env.TEXINPUTS='worker-test-new-environment';
- try{const changed=await b.snapshotAsync();assert.equal(changed.key,b.snapshot().key);assert.notEqual(changed.key,original.key);}finally{if(env===undefined)delete process.env.TEXINPUTS;else process.env.TEXINPUTS=env;}
- const times=fs.statSync(main);fs.writeFileSync(main,'BBBB');fs.utimesSync(main,times.atime,times.mtime);assert.notEqual((await b.snapshotAsync()).key,original.key);
+ assert.equal(lean.bibliographyKey,original.bibliographyKey);assert.equal(lean.io.maxReadBufferBytes,256*1024);
+ fs.writeFileSync(path.join(root,'asset.dat'),Buffer.alloc(16*1024*1024,66));
+ fs.writeFileSync(path.join(root,'chapter.tex'),String.raw`中文 \autocite [页 2]{book} \bibliography{refs} \cite{a,b}`);
+ fs.writeFileSync(path.join(root,'refs.bib'),'@book{a,title={Title}}');fs.writeFileSync(path.join(root,'package.STY'),'biblatex');
+ const full=b.snapshot(),streamed=await b.snapshotAsync({contents:false});
+ for(const name of ['key','contextKey','bibliographyKey','bibliographyContextKey','bibliography'])assert.equal(streamed[name],full[name]);
+ assert.deepEqual(streamed.manifest,full.manifest);assert.equal(streamed.io.maxReadBufferBytes,256*1024);
+ const env=process.env.TEXINPUTS,priorEnvKey=b.snapshot().key;process.env.TEXINPUTS='worker-test-new-environment';
+ try{const changed=await b.snapshotAsync();assert.equal(changed.key,b.snapshot().key);assert.notEqual(changed.key,priorEnvKey);}finally{if(env===undefined)delete process.env.TEXINPUTS;else process.env.TEXINPUTS=env;}
+ const times=fs.statSync(main),beforeEdit=b.snapshot().key;fs.writeFileSync(main,'BBBB');fs.utimesSync(main,times.atime,times.mtime);assert.notEqual((await b.snapshotAsync()).key,beforeEdit);
  const bytes=zlib.gzipSync(Buffer.from('SyncTeX Version:1\nInput:1:'+path.join(b.nativeWork,'main.tex')+'\n!0\nContent:\n!0\n'));
  const expected=require('./synctex-map.cjs').mapSyncTeX(bytes,b.nativeWork,root,{'main.tex':null});assert.deepEqual(await b.mapSyncTeXAsync(bytes,['main.tex']),expected);
  await assert.rejects(b.mapSyncTeXAsync(Buffer.from('corrupt'),['main.tex']));
  assert.deepEqual(await b.mapSyncTeXAsync(bytes,['main.tex']),expected,'Worker remains usable after a task error');
  const first=b.snapshotAsync();await assert.rejects(b.snapshotAsync(),/Concurrent I\/O/);await first;
+ const worker=b.ioTask.worker,abort=b.snapshotAsync({contents:false,cancellable:true});const rejection=assert.rejects(abort,{code:'IO_CANCELLED'});
+ assert.equal(b.ioTask.cancel(),true);await rejection;assert.equal(b.ioTask.worker,worker,'Cooperative cancellation keeps the worker');
+ assert.equal((await b.snapshotAsync({contents:false})).key,b.snapshot().key,'Next task clears the cancellation flag');
+ const protectedTask=b.snapshotAsync({contents:false});assert.equal(b.ioTask.cancel(),false);await protectedTask;
  await wait(2200);assert.equal(b.ioTask.worker,null,'Idle worker released');
  const cancelled=b.snapshotAsync();const rejected=assert.rejects(cancelled,/closed/);await b.close();await rejected;
  assert.equal((await b.snapshotAsync()).key,b.snapshot().key,'A closed worker can restart');

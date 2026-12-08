@@ -17,8 +17,15 @@ class PreviewPolicy {
  }
  projectDecision(budgetMs=0){
   const p=this.project();
-  if(p.attempts>=this.options.projectPreparationLimit||p.spentMs>=this.options.projectPreparationLimitMs||p.spentMs+budgetMs>this.options.projectPreparationLimitMs)return {allowed:false,temporary:true,reason:'preview-project-budget',retryAfterMs:Math.max(1,p.windowStart+this.options.projectWindowMs-this.now())};
+  const spent=p.spentMs-(p.active?.phase==='scan'?p.active.reservedMs:0);
+  if(p.attempts>=this.options.projectPreparationLimit||spent>=this.options.projectPreparationLimitMs||spent+budgetMs>this.options.projectPreparationLimitMs)return {allowed:false,temporary:true,reason:'preview-project-budget',retryAfterMs:Math.max(1,p.windowStart+this.options.projectWindowMs-this.now())};
   return {allowed:true};
+ }
+ beginScan(budgetMs){
+  const decision=this.projectDecision(budgetMs);if(!decision.allowed)return decision;
+  const p=this.project();if(p.active)throw Error('Preparation already active');
+  p.spentMs+=budgetMs;p.scans=(p.scans||0)+1;p.active={reservedMs:budgetMs,phase:'scan'};
+  return decision;
  }
  finishPreparation(elapsedMs){
   const p=this.state.project;if(!p?.active)return;
@@ -46,7 +53,7 @@ class PreviewPolicy {
   const decision=this.decision(key);if(!decision.allowed)return decision;
   if(s.failedPreparationMs>0&&s.failedPreparationMs+budgetMs>this.options.failedPreparationLimitMs)return this.disable('preview-retry-cost');
   s.retryPending=false;
-  const ledger=this.project();ledger.attempts++;ledger.spentMs+=budgetMs;ledger.active={reservedMs:budgetMs};
+  const ledger=this.project();ledger.attempts++;ledger.spentMs+=budgetMs-(ledger.active?.phase==='scan'?ledger.active.reservedMs:0);ledger.active={reservedMs:budgetMs};
   return decision;
  }
  timedOut(key,elapsedMs){

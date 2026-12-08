@@ -21,7 +21,13 @@ const b=new SmartBuild({root,primary:'main.tex',output:path.join(out,'result.pdf
  fs.writeFileSync(main,source('BBBB'));await b.build('preview');assert.equal(b.warmupGate,null);
  const warm=await b.warmup();assert.equal(warm.status,'warmup-ready');assert.ok(b.engine);rows.push({case:'changed-preamble-recovers',status:warm.status});
  const resident=b.engine,saved=fs.readFileSync(b.output),scan=b.snapshotAsync;
+ const spentBefore=b.performancePolicy.state.project.spentMs,attemptsBefore=b.performancePolicy.state.project.attempts,scansBefore=b.performancePolicy.state.project.scans;
  b.snapshotAsync=async function(...args){const result=scan.apply(this,args);this.cancelWarmup();return result;};
- try{assert.equal((await b.warmup()).status,'warmup-cancelled');assert.equal(b.engine,resident);assert.deepEqual(fs.readFileSync(b.output),saved);rows.push({case:'cancel-during-snapshot',enginePreserved:true});}finally{b.snapshotAsync=scan;}
+ try{
+  assert.equal((await b.warmup()).status,'warmup-cancelled');assert.equal(b.engine,resident);assert.deepEqual(fs.readFileSync(b.output),saved);
+  const project=b.performancePolicy.state.project;assert.ok(project.spentMs>spentBefore);assert.equal(project.attempts,attemptsBefore);assert.equal(project.scans,scansBefore+1);assert.equal(project.active,undefined);
+  assert.deepEqual(JSON.parse(fs.readFileSync(b.profileFile)).project,project,'Cancelled scan cost is persisted');
+  rows.push({case:'cancel-during-snapshot',enginePreserved:true,scanCostMs:project.spentMs-spentBefore,scans:project.scans});
+ }finally{b.snapshotAsync=scan;}
  fs.writeFileSync(path.join(out,'results.json'),JSON.stringify({rows},null,2));console.log('PASS zero input scans for cheap gates, bounded hint lifetime and foreground config recovery '+out);
 }finally{await b.close();}})().catch(e=>{console.error(e);process.exitCode=1;});

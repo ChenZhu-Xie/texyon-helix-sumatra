@@ -71,6 +71,10 @@ test-warmup-preflight:
 test-io-pipe:
     .runtime/bounded-runner.exe 3072 120 .runtime/io-pipe-job node.exe scripts/io-pipe-test.cjs
 
+# Use disposable config/output, an exact baseline module and frozen environment.
+probe-stream kind config module output environment:
+    .runtime/bounded-runner.exe 3072 120 '{{output}}-job' node.exe scripts/stream-io-probe.cjs '{{kind}}' '{{config}}' '{{module}}' '{{output}}.json' '{{environment}}'
+
 # No parallel prerequisites: native engines stay serial and memory bounded.
 test-host: test-policy test-save-queue test-reads test-inputs test-burst test-retry test-stale test-project-budget test-io-worker test-warmup-preflight test-io-pipe test-build test-service test-watch
 

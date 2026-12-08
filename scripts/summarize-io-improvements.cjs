@@ -8,7 +8,7 @@ const checks={};for(const name of ['four-inputs-job','four-burst-job','four-retr
  checks[name]=result;
 }
 function detail(name){const log=fs.readFileSync(path.join(root,name,'stdout.log'),'utf8').trim();return JSON.parse(fs.readFileSync(path.join(log.match(/ ([A-Z]:[\\/].+)$/)[1],'results.json')));}
-const gates=detail('warmup-preflight-job'),pipe=detail('io-pipe-job');assert.ok(pipe.acceptedWhileSnapshot);assert.equal(pipe.obsoleteStage,'after-snapshot');
+const gates=detail('warmup-preflight-job'),pipe=detail('io-pipe-job');assert.ok(pipe.acceptedWhileSnapshot);assert.ok(['after-snapshot','during-snapshot'].includes(pipe.obsoleteStage));
 assert.ok(gates.rows.slice(0,3).every(x=>x.scans===0));assert.ok(gates.rows.some(x=>x.case==='changed-preamble-recovers'&&x.status==='warmup-ready'));assert.ok(gates.rows.some(x=>x.case==='cancel-during-snapshot'&&x.enginePreserved));
 const summary=[];for(const kind of ['cold-snapshot','snapshot','synctex','warmup-rejected'])for(const version of ['before','after']){
  const rows=probe.rows.filter(x=>x.kind===kind&&x.version===version);if(!rows.length)continue;

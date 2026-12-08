@@ -1,0 +1,1212 @@
+{
+  "date": "2026-12-09",
+  "baseline": "884383d",
+  "officialEngineUnmodified": true,
+  "helixDefault": "latexmk",
+  "source": [
+    {
+      "name": "scripts/smart-build.cjs",
+      "sha256": "c48ca39330b14a746915ab39c680f4c5dc1e4e25c5f40bb7a374714e45604c35"
+    },
+    {
+      "name": "scripts/content-reads.cjs",
+      "sha256": "a2ece99590a1a2da4069f65575b73ccfe38e4e81118d212403528cdd0f1045ff"
+    },
+    {
+      "name": "scripts/preview-policy.cjs",
+      "sha256": "7c42635661d49ff3b82fe2ce26b86dc7d7bb40ff9144b361d87fddc3fc746292"
+    },
+    {
+      "name": "scripts/io-task.cjs",
+      "sha256": "28af3fcc2795168b0cb17e99799939dde4a209fc7452dfbf5050736344a85d15"
+    },
+    {
+      "name": "scripts/io-worker.cjs",
+      "sha256": "0bc188f605082dbf237c047c462b75964da54d8c33e3236850ed9823e3080f91"
+    },
+    {
+      "name": "scripts/synctex-map.cjs",
+      "sha256": "1531bd866e2771781e914d60c29bc274123c12ea8c7f8200938bf76edac95de7"
+    },
+    {
+      "name": "scripts/helix-build-service.cjs",
+      "sha256": "a49a46f634b7c2a03ec94e5bc169c3fbc1d0a2c457b38479e3e15f3ff0f6d5d0"
+    },
+    {
+      "name": "scripts/smart-watch.cjs",
+      "sha256": "293fd4a40832e637a104d055035c4c4c71b16511dfddee5cedfaf454d92aac12"
+    }
+  ],
+  "bounds": {
+    "ioTasksPerBuilder": 1,
+    "streamChunkKiB": 256,
+    "workerOldGenerationMiB": 128,
+    "workerIdleMs": 2000,
+    "probeJobMiB": 3072,
+    "reserveMiB": 4096
+  },
+  "summaries": [
+    {
+      "name": "th-before",
+      "count": 5,
+      "coldOrFirstMs": 105.05239999999999,
+      "meanMs": 61.17371999999998,
+      "meanCpuMs": 65.8,
+      "maxTimerDelayMs": 14.073499999999996,
+      "peakJobMiB": 166.4765625,
+      "sampledPeakRSSMiB": 161.07421875
+    },
+    {
+      "name": "th-after",
+      "count": 5,
+      "coldOrFirstMs": 94.2611,
+      "meanMs": 51.12873999999998,
+      "meanCpuMs": 50.2,
+      "maxTimerDelayMs": 14.356500000000096,
+      "peakJobMiB": 66.04296875,
+      "sampledPeakRSSMiB": 73.65625
+    },
+    {
+      "name": "assets-before",
+      "count": 5,
+      "coldOrFirstMs": 183.3737,
+      "meanMs": 146.12249999999997,
+      "meanCpuMs": 143.8,
+      "maxTimerDelayMs": 15.49509999999998,
+      "peakJobMiB": 361.26171875,
+      "sampledPeakRSSMiB": 247.73046875
+    },
+    {
+      "name": "assets-after",
+      "count": 5,
+      "coldOrFirstMs": 165.1868,
+      "meanMs": 119.65692000000004,
+      "meanCpuMs": 115.6,
+      "maxTimerDelayMs": 14.548099999999977,
+      "peakJobMiB": 44.953125,
+      "sampledPeakRSSMiB": 61.44140625
+    },
+    {
+      "name": "stage-thesis",
+      "count": 5,
+      "coldOrFirstMs": 29.983800000000002,
+      "meanMs": 27.880619999999993,
+      "meanCpuMs": 31.2,
+      "maxTimerDelayMs": 27.800200000000018,
+      "peakJobMiB": 215.0234375,
+      "sampledPeakRSSMiB": 161.921875
+    },
+    {
+      "name": "stage-thesis-async",
+      "count": 5,
+      "coldOrFirstMs": 40.2561,
+      "meanMs": 34.67352000000001,
+      "meanCpuMs": 37.8,
+      "maxTimerDelayMs": 14.045999999999992,
+      "peakJobMiB": 117.296875,
+      "sampledPeakRSSMiB": 96.6015625
+    },
+    {
+      "name": "stage-assets",
+      "count": 5,
+      "coldOrFirstMs": 88.9307,
+      "meanMs": 87.26068,
+      "meanCpuMs": 97,
+      "maxTimerDelayMs": 88.85910000000001,
+      "peakJobMiB": 553.61328125,
+      "sampledPeakRSSMiB": 441.0859375
+    },
+    {
+      "name": "stage-assets-async",
+      "count": 5,
+      "coldOrFirstMs": 122.31549999999999,
+      "meanMs": 109.63194000000006,
+      "meanCpuMs": 106.2,
+      "maxTimerDelayMs": 14.090700000000083,
+      "peakJobMiB": 331.9609375,
+      "sampledPeakRSSMiB": 316.1796875
+    }
+  ],
+  "probes": {
+    "th-before": {
+      "kind": "validation",
+      "module": ".runtime/stream-before/smart-build.cjs",
+      "environmentKey": "99769711c05c75e759f7e2d753edb738a2b61e472cfad99ead7961dd00152c42",
+      "rows": [
+        {
+          "label": "cold",
+          "wallMs": 105.05239999999999,
+          "cpuMs": 108,
+          "maxDelayMs": 15.04740000000001,
+          "rssMiB": 110.84375,
+          "io": {
+            "reads": 282,
+            "bytes": 52669322,
+            "hashes": 282
+          }
+        },
+        {
+          "label": "warm",
+          "wallMs": 60.584900000000005,
+          "cpuMs": 79,
+          "maxDelayMs": 14.073499999999996,
+          "rssMiB": 166.08984375,
+          "io": {
+            "reads": 282,
+            "bytes": 52669322,
+            "hashes": 282
+          }
+        },
+        {
+          "label": "warm",
+          "wallMs": 69.005,
+          "cpuMs": 78,
+          "maxDelayMs": 13.890899999999988,
+          "rssMiB": 112.38671875,
+          "io": {
+            "reads": 282,
+            "bytes": 52669322,
+            "hashes": 282
+          }
+        },
+        {
+          "label": "warm",
+          "wallMs": 64.65529999999995,
+          "cpuMs": 63,
+          "maxDelayMs": 13.643699999999967,
+          "rssMiB": 112.4375,
+          "io": {
+            "reads": 282,
+            "bytes": 52669322,
+            "hashes": 282
+          }
+        },
+        {
+          "label": "warm",
+          "wallMs": 57.74549999999999,
+          "cpuMs": 62,
+          "maxDelayMs": 13.62009999999998,
+          "rssMiB": 112.51953125,
+          "io": {
+            "reads": 282,
+            "bytes": 52669322,
+            "hashes": 282
+          }
+        },
+        {
+          "label": "warm",
+          "wallMs": 53.877899999999954,
+          "cpuMs": 47,
+          "maxDelayMs": 14.068299999999908,
+          "rssMiB": 62.25390625,
+          "io": {
+            "reads": 282,
+            "bytes": 52669322,
+            "hashes": 282
+          }
+        }
+      ],
+      "reference": {
+        "key": "1fb421022a63af9e31f89a67bbb16639210e33fe69d09681cccdc183bbb1ecff",
+        "contextKey": "0f140f071b4abf014cfaed827f8be1f2126dbb1be933f625b9628d4935896d8d",
+        "manifest": {
+          "amseqfloatbackref.sty": "12367563643d0fbafa45a317c1886dc5aa23e6a2217b3c4a7a24f01038b023b0",
+          "apptoc.sty": "98168ae11de6f06b49b788beb139072961a0bdf64a3ddb3a22cef21b61eb23eb",
+          "assets/desktop/article_fig/phd_thesis_fig/chapter-02/本构关系与边界条件-single-page.pdf": "bd86188f5dd14c42cc355801f840158f40cc22912480bf0cadc7785bee41a12a",
+          "assets/desktop/article_fig/phd_thesis_fig/chapter-03/fig_1.主流程图-half-大论文.pdf": "bda93cf8b53aa1c4e5b8675d1631429ab849d76439dc8a1d6424efea455071f2",
+          "assets/desktop/article_fig/phd_thesis_fig/chapter-03/fig_2.正四面体_2D_本征系统.pdf": "b33ebd0df4859beda92cb75bbc197ecb16906064f03b8a06ab8eb98cc201fc99",
+          "assets/desktop/article_fig/phd_thesis_fig/chapter-03/fig_3.Peet_3D_正空间传播.pdf": "a8702abe7acfea9a294e440e45748919351ffa69ae70088550dddc22bf28af00",
+          "assets/desktop/article_fig/phd_thesis_fig/chapter-03/fig_4.1.双曲.pdf": "aedf2729a9a0ab8fb7570c49f24ec0a82972c0eece9a82192427814aa98cb222",
+          "assets/desktop/article_fig/phd_thesis_fig/chapter-03/fig_4.2.旋轨耦合_energy.pdf": "51f96c8c7d2098db672ef39d073e14973c50dfc62e8de8d9dd3f95f0f6ea5d33",
+          "assets/desktop/article_fig/phd_thesis_fig/chapter-03/fig_4.正四面体_3D_正空间传播.pdf": "0b1dbc4bdbd27f63aabb4090045cfd83068d971875609ed380e3af19dcc92c05",
+          "assets/desktop/article_fig/phd_thesis_fig/chapter-03/fig_5.紧聚焦.pdf": "def7329f82e78740d52538e66f2a8abfec0fefd4c1a9cacda64aa4f473b4b908",
+          "assets/desktop/article_fig/phd_thesis_fig/chapter-03/fig_6.1.conical_phase_match.pdf": "8c8db91908598424dea0105d61696302c6b7851ad18edabd1ff0baf1d6d240b9",
+          "assets/desktop/article_fig/phd_thesis_fig/chapter-03/fig_6.2.VNFCO_stepstones.pdf": "34a7c60d7fd77403dce136404cf5388d82b5e1dc140074004c4e5dc280a7c331",
+          "assets/desktop/article_fig/phd_thesis_fig/chapter-03/step1-LFCO.pdf": "fe84b5f886f47832361fb35d28226d6055a092ef71fa90eb4bfd139ada910245",
+          "assets/desktop/article_fig/phd_thesis_fig/chapter-05/分步傅立叶的平形四边形/2.google ai studio 3. perplexity/SSF-parallelogram.pdf": "9f9179262e367adc9813011701cd1b5e2432566a51ddd5b6ff76c8ee4e70d35c",
+          "assets/desktop/article_fig/phd_thesis_fig/chapter-05/fig：Chord_I·N(J)_counts.pdf": "774b6b6213ab0ea3c516383717dd03da0f801432564f81344243c9d92278299a",
+          "assets/desktop/article_fig/phd_thesis_fig/chapter-05/fig：chord-3.1.png": "3bb00ea21ea07af6964bb6f4735ec21b9623baab6992451951be31562ff0d95f",
+          "assets/desktop/article_fig/phd_thesis_fig/chapter-05/fig：sinc_approx.pdf": "f872cbd491e14036091c03b0f990d520ec95d76863a9c2bf410bd3a09bffd0b9",
+          "assets/desktop/article_fig/phd_thesis_fig/chapter-05/fig：sinc_series.pdf": "2fc4ac161100251926f6a20ed3f6fc4ee6db9799283827e5be3aba1c8a1f4cd0",
+          "bibbackref.sty": "ebbdd562ddff1057124d14b3d56c0869e81138ac50a19fcaabd8ae91d4795faf",
+          "chapters/chapter0.tex": "f55f786fc48eb44f8d725f50f6ac223ed86d9d831ccfe6a0b7434260a654cfaf",
+          "chapters/chapter1.tex": "b7206edd41f24e3ff6c63601dc2d4837bdd64bad254386e4e1bf52357ba6e374",
+          "chapters/chapter2.tex": "0538faaf9fab0baf9d4b928f29005a0fe562f9b1040ebc3737839b32a1621a96",
+          "chapters/chapter3.tex": "72d7970bd8ebd0c5373315f0a7e12f1697d4090b949beb35dde54981d1e20a5f",
+          "chapters/chapter4.tex": "a519e66c9dc93b8ad046c34ff868d697bf899740ebccc8597a5a06ed983cc34c",
+          "chapters/chapter5.tex": "ae224a38487ed4e508fbee2dced60ad55e57f6fc511097b448784d530a554141",
+          "footnotebacklink.sty": "8ae23b54fe3b99766eb1b104cd6e988634ac62d3c8b3e2f4ca1c3fe37ea316cd",
+          "mode-bench.bib": "c46590ac3b5004add9149c34ac022a69b6341922e020380daf0e994fcff7e938",
+          "nju-emblem-purple.pdf": "0c65c51acdf9abc6b5ed84704e9381047bfaa436df826dbacc8bbf5ed00d6d43",
+          "nju-name-purple.pdf": "181fa80aa4f244785791d8f397ac9f4fd217242caef6491eda41852113c6e534",
+          "njuthesis-sample.tex": "c475915ec35b1c393cfa01f09515ad79c766cf9eb9ed3e2c916d80d97edff119",
+          "njuthesis-setup.def": "d6d5dd3cca3103ea83b0952ed966055d9558dbd4b8bf4b44e44e4a1cc945a15d",
+          "optsection.sty": "8451c021fa0b4ba1f671d0cefefcebce21a0867bb945a0e17d7a98eef31eb17f",
+          "referfence/default.bib": "f5ac5eb766b246fcf4b6ddcc34aab055eb6aad796fa652ccfa5158c70a72c39e",
+          "referfence/science.bib": "18e7461c1a17f76bf7d8de2811ca7790a3d34fabb0962741e84edc682bcdf9ce",
+          "secbacklinktoc.sty": "159c35fa1d5d61020e251d5404b42bc7c98a2befa7fe0e5d69800ea6bd53ae85",
+          "textbackref.sty": "f30cad20e15d95a392ce4b54dd4c343417d72ec317bdbeebe1ba5732cb0e29b3",
+          "tikzsetup.sty": "68be27c71dc2a16369e2f89bdff7d081ec9ae7faf68bd879699a4916f714f124"
+        },
+        "bibliographyKey": "eed479667c798b58dc1488649b8f182883df2eeba304531902351d8535b47318",
+        "bibliography": true
+      },
+      "completed": true,
+      "resource": {
+        "memoryLimitMiB": 3072,
+        "reserveMiB": 4096,
+        "verifiedLimitFlags": 8704,
+        "exitCode": 0,
+        "elapsedSeconds": 0.8259361,
+        "cpuSeconds": 0.484375,
+        "sampledPeakWorkingSetMiB": 161.07421875,
+        "sampledPeakPrivateMiB": 147.80078125,
+        "logicalProcessors": 32,
+        "peakJobMiB": 166.4765625,
+        "reason": "completed"
+      }
+    },
+    "th-after": {
+      "kind": "validation",
+      "module": "scripts/smart-build.cjs",
+      "environmentKey": "99769711c05c75e759f7e2d753edb738a2b61e472cfad99ead7961dd00152c42",
+      "rows": [
+        {
+          "label": "cold",
+          "wallMs": 94.2611,
+          "cpuMs": 125,
+          "maxDelayMs": 14.872399999999999,
+          "rssMiB": 60.71484375,
+          "io": {
+            "reads": 282,
+            "bytes": 52669322,
+            "hashes": 282,
+            "maxReadBufferBytes": 595049,
+            "streamedFiles": 266
+          }
+        },
+        {
+          "label": "warm",
+          "wallMs": 56.28789999999998,
+          "cpuMs": 63,
+          "maxDelayMs": 13.639199999999988,
+          "rssMiB": 67.015625,
+          "io": {
+            "reads": 282,
+            "bytes": 52669322,
+            "hashes": 282,
+            "maxReadBufferBytes": 595049,
+            "streamedFiles": 266
+          }
+        },
+        {
+          "label": "warm",
+          "wallMs": 50.828899999999976,
+          "cpuMs": 63,
+          "maxDelayMs": 13.531000000000006,
+          "rssMiB": 67.28125,
+          "io": {
+            "reads": 282,
+            "bytes": 52669322,
+            "hashes": 282,
+            "maxReadBufferBytes": 595049,
+            "streamedFiles": 266
+          }
+        },
+        {
+          "label": "warm",
+          "wallMs": 50.16250000000002,
+          "cpuMs": 30,
+          "maxDelayMs": 14.245000000000005,
+          "rssMiB": 69.95703125,
+          "io": {
+            "reads": 282,
+            "bytes": 52669322,
+            "hashes": 282,
+            "maxReadBufferBytes": 595049,
+            "streamedFiles": 266
+          }
+        },
+        {
+          "label": "warm",
+          "wallMs": 47.906099999999924,
+          "cpuMs": 48,
+          "maxDelayMs": 14.138399999999933,
+          "rssMiB": 66.140625,
+          "io": {
+            "reads": 282,
+            "bytes": 52669322,
+            "hashes": 282,
+            "maxReadBufferBytes": 595049,
+            "streamedFiles": 266
+          }
+        },
+        {
+          "label": "warm",
+          "wallMs": 50.45830000000001,
+          "cpuMs": 47,
+          "maxDelayMs": 14.356500000000096,
+          "rssMiB": 70.10546875,
+          "io": {
+            "reads": 282,
+            "bytes": 52669322,
+            "hashes": 282,
+            "maxReadBufferBytes": 595049,
+            "streamedFiles": 266
+          }
+        }
+      ],
+      "reference": {
+        "key": "1fb421022a63af9e31f89a67bbb16639210e33fe69d09681cccdc183bbb1ecff",
+        "contextKey": "0f140f071b4abf014cfaed827f8be1f2126dbb1be933f625b9628d4935896d8d",
+        "manifest": {
+          "amseqfloatbackref.sty": "12367563643d0fbafa45a317c1886dc5aa23e6a2217b3c4a7a24f01038b023b0",
+          "apptoc.sty": "98168ae11de6f06b49b788beb139072961a0bdf64a3ddb3a22cef21b61eb23eb",
+          "assets/desktop/article_fig/phd_thesis_fig/chapter-02/本构关系与边界条件-single-page.pdf": "bd86188f5dd14c42cc355801f840158f40cc22912480bf0cadc7785bee41a12a",
+          "assets/desktop/article_fig/phd_thesis_fig/chapter-03/fig_1.主流程图-half-大论文.pdf": "bda93cf8b53aa1c4e5b8675d1631429ab849d76439dc8a1d6424efea455071f2",
+          "assets/desktop/article_fig/phd_thesis_fig/chapter-03/fig_2.正四面体_2D_本征系统.pdf": "b33ebd0df4859beda92cb75bbc197ecb16906064f03b8a06ab8eb98cc201fc99",
+          "assets/desktop/article_fig/phd_thesis_fig/chapter-03/fig_3.Peet_3D_正空间传播.pdf": "a8702abe7acfea9a294e440e45748919351ffa69ae70088550dddc22bf28af00",
+          "assets/desktop/article_fig/phd_thesis_fig/chapter-03/fig_4.1.双曲.pdf": "aedf2729a9a0ab8fb7570c49f24ec0a82972c0eece9a82192427814aa98cb222",
+          "assets/desktop/article_fig/phd_thesis_fig/chapter-03/fig_4.2.旋轨耦合_energy.pdf": "51f96c8c7d2098db672ef39d073e14973c50dfc62e8de8d9dd3f95f0f6ea5d33",
+          "assets/desktop/article_fig/phd_thesis_fig/chapter-03/fig_4.正四面体_3D_正空间传播.pdf": "0b1dbc4bdbd27f63aabb4090045cfd83068d971875609ed380e3af19dcc92c05",
+          "assets/desktop/article_fig/phd_thesis_fig/chapter-03/fig_5.紧聚焦.pdf": "def7329f82e78740d52538e66f2a8abfec0fefd4c1a9cacda64aa4f473b4b908",
+          "assets/desktop/article_fig/phd_thesis_fig/chapter-03/fig_6.1.conical_phase_match.pdf": "8c8db91908598424dea0105d61696302c6b7851ad18edabd1ff0baf1d6d240b9",
+          "assets/desktop/article_fig/phd_thesis_fig/chapter-03/fig_6.2.VNFCO_stepstones.pdf": "34a7c60d7fd77403dce136404cf5388d82b5e1dc140074004c4e5dc280a7c331",
+          "assets/desktop/article_fig/phd_thesis_fig/chapter-03/step1-LFCO.pdf": "fe84b5f886f47832361fb35d28226d6055a092ef71fa90eb4bfd139ada910245",
+          "assets/desktop/article_fig/phd_thesis_fig/chapter-05/分步傅立叶的平形四边形/2.google ai studio 3. perplexity/SSF-parallelogram.pdf": "9f9179262e367adc9813011701cd1b5e2432566a51ddd5b6ff76c8ee4e70d35c",
+          "assets/desktop/article_fig/phd_thesis_fig/chapter-05/fig：Chord_I·N(J)_counts.pdf": "774b6b6213ab0ea3c516383717dd03da0f801432564f81344243c9d92278299a",
+          "assets/desktop/article_fig/phd_thesis_fig/chapter-05/fig：chord-3.1.png": "3bb00ea21ea07af6964bb6f4735ec21b9623baab6992451951be31562ff0d95f",
+          "assets/desktop/article_fig/phd_thesis_fig/chapter-05/fig：sinc_approx.pdf": "f872cbd491e14036091c03b0f990d520ec95d76863a9c2bf410bd3a09bffd0b9",
+          "assets/desktop/article_fig/phd_thesis_fig/chapter-05/fig：sinc_series.pdf": "2fc4ac161100251926f6a20ed3f6fc4ee6db9799283827e5be3aba1c8a1f4cd0",
+          "bibbackref.sty": "ebbdd562ddff1057124d14b3d56c0869e81138ac50a19fcaabd8ae91d4795faf",
+          "chapters/chapter0.tex": "f55f786fc48eb44f8d725f50f6ac223ed86d9d831ccfe6a0b7434260a654cfaf",
+          "chapters/chapter1.tex": "b7206edd41f24e3ff6c63601dc2d4837bdd64bad254386e4e1bf52357ba6e374",
+          "chapters/chapter2.tex": "0538faaf9fab0baf9d4b928f29005a0fe562f9b1040ebc3737839b32a1621a96",
+          "chapters/chapter3.tex": "72d7970bd8ebd0c5373315f0a7e12f1697d4090b949beb35dde54981d1e20a5f",
+          "chapters/chapter4.tex": "a519e66c9dc93b8ad046c34ff868d697bf899740ebccc8597a5a06ed983cc34c",
+          "chapters/chapter5.tex": "ae224a38487ed4e508fbee2dced60ad55e57f6fc511097b448784d530a554141",
+          "footnotebacklink.sty": "8ae23b54fe3b99766eb1b104cd6e988634ac62d3c8b3e2f4ca1c3fe37ea316cd",
+          "mode-bench.bib": "c46590ac3b5004add9149c34ac022a69b6341922e020380daf0e994fcff7e938",
+          "nju-emblem-purple.pdf": "0c65c51acdf9abc6b5ed84704e9381047bfaa436df826dbacc8bbf5ed00d6d43",
+          "nju-name-purple.pdf": "181fa80aa4f244785791d8f397ac9f4fd217242caef6491eda41852113c6e534",
+          "njuthesis-sample.tex": "c475915ec35b1c393cfa01f09515ad79c766cf9eb9ed3e2c916d80d97edff119",
+          "njuthesis-setup.def": "d6d5dd3cca3103ea83b0952ed966055d9558dbd4b8bf4b44e44e4a1cc945a15d",
+          "optsection.sty": "8451c021fa0b4ba1f671d0cefefcebce21a0867bb945a0e17d7a98eef31eb17f",
+          "referfence/default.bib": "f5ac5eb766b246fcf4b6ddcc34aab055eb6aad796fa652ccfa5158c70a72c39e",
+          "referfence/science.bib": "18e7461c1a17f76bf7d8de2811ca7790a3d34fabb0962741e84edc682bcdf9ce",
+          "secbacklinktoc.sty": "159c35fa1d5d61020e251d5404b42bc7c98a2befa7fe0e5d69800ea6bd53ae85",
+          "textbackref.sty": "f30cad20e15d95a392ce4b54dd4c343417d72ec317bdbeebe1ba5732cb0e29b3",
+          "tikzsetup.sty": "68be27c71dc2a16369e2f89bdff7d081ec9ae7faf68bd879699a4916f714f124"
+        },
+        "bibliographyKey": "eed479667c798b58dc1488649b8f182883df2eeba304531902351d8535b47318",
+        "bibliography": true
+      },
+      "completed": true,
+      "resource": {
+        "memoryLimitMiB": 3072,
+        "reserveMiB": 4096,
+        "verifiedLimitFlags": 8704,
+        "exitCode": 0,
+        "elapsedSeconds": 0.7507672,
+        "cpuSeconds": 0.453125,
+        "sampledPeakWorkingSetMiB": 73.65625,
+        "sampledPeakPrivateMiB": 59.046875,
+        "logicalProcessors": 32,
+        "peakJobMiB": 66.04296875,
+        "reason": "completed"
+      }
+    },
+    "assets-before": {
+      "kind": "validation",
+      "module": ".runtime/stream-before/smart-build.cjs",
+      "environmentKey": "99769711c05c75e759f7e2d753edb738a2b61e472cfad99ead7961dd00152c42",
+      "rows": [
+        {
+          "label": "cold",
+          "wallMs": 183.3737,
+          "cpuMs": 172,
+          "maxDelayMs": 13.814400000000006,
+          "rssMiB": 247.7265625,
+          "io": {
+            "reads": 4,
+            "bytes": 201326668,
+            "hashes": 4
+          }
+        },
+        {
+          "label": "warm",
+          "wallMs": 140.4669,
+          "cpuMs": 141,
+          "maxDelayMs": 14.54140000000001,
+          "rssMiB": 56.03125,
+          "io": {
+            "reads": 4,
+            "bytes": 201326668,
+            "hashes": 4
+          }
+        },
+        {
+          "label": "warm",
+          "wallMs": 138.4602,
+          "cpuMs": 125,
+          "maxDelayMs": 15.49509999999998,
+          "rssMiB": 248.19140625,
+          "io": {
+            "reads": 4,
+            "bytes": 201326668,
+            "hashes": 4
+          }
+        },
+        {
+          "label": "warm",
+          "wallMs": 155.35399999999993,
+          "cpuMs": 141,
+          "maxDelayMs": 13.636799999999994,
+          "rssMiB": 246.65625,
+          "io": {
+            "reads": 4,
+            "bytes": 201326668,
+            "hashes": 4
+          }
+        },
+        {
+          "label": "warm",
+          "wallMs": 147.11029999999994,
+          "cpuMs": 156,
+          "maxDelayMs": 14.482099999999946,
+          "rssMiB": 246.453125,
+          "io": {
+            "reads": 4,
+            "bytes": 201326668,
+            "hashes": 4
+          }
+        },
+        {
+          "label": "warm",
+          "wallMs": 149.22109999999998,
+          "cpuMs": 156,
+          "maxDelayMs": 13.788900000000012,
+          "rssMiB": 54.55859375,
+          "io": {
+            "reads": 4,
+            "bytes": 201326668,
+            "hashes": 4
+          }
+        }
+      ],
+      "reference": {
+        "key": "898f5c9f9b8fe2e8f18a21e82da26550a2e05405fc358cb558961968875a963e",
+        "contextKey": "eb4f4f8940d16c06890cb2d6f2fedc9f3ed668cf9ce45e397c37bbad9004131e",
+        "manifest": {
+          "first.dat": "dbfaca2662cb70b69dfefd5ac95d1f54a73663092d46cefdc9609dc695a12c98",
+          "main.tex": "ff005cb76bbbc705865dd1c863455781fd881f2a01aece09f2bf88b3ea3bd437",
+          "second.dat": "dbfaca2662cb70b69dfefd5ac95d1f54a73663092d46cefdc9609dc695a12c98"
+        },
+        "bibliographyKey": "515b60cfe950d89f5bcb6b7f74222f5a5114900771cd96a0d61b0be01266fa71",
+        "bibliography": false
+      },
+      "completed": true,
+      "resource": {
+        "memoryLimitMiB": 3072,
+        "reserveMiB": 4096,
+        "verifiedLimitFlags": 8704,
+        "exitCode": 0,
+        "elapsedSeconds": 1.3223856999999999,
+        "cpuSeconds": 0.96875,
+        "sampledPeakWorkingSetMiB": 247.73046875,
+        "sampledPeakPrivateMiB": 231.59765625,
+        "logicalProcessors": 32,
+        "peakJobMiB": 361.26171875,
+        "reason": "completed"
+      }
+    },
+    "assets-after": {
+      "kind": "validation",
+      "module": "scripts/smart-build.cjs",
+      "environmentKey": "99769711c05c75e759f7e2d753edb738a2b61e472cfad99ead7961dd00152c42",
+      "rows": [
+        {
+          "label": "cold",
+          "wallMs": 165.1868,
+          "cpuMs": 188,
+          "maxDelayMs": 13.752699999999976,
+          "rssMiB": 59.0625,
+          "io": {
+            "reads": 4,
+            "bytes": 201326668,
+            "hashes": 4,
+            "maxReadBufferBytes": 262144,
+            "streamedFiles": 3
+          }
+        },
+        {
+          "label": "warm",
+          "wallMs": 124.5813,
+          "cpuMs": 108,
+          "maxDelayMs": 14.265499999999975,
+          "rssMiB": 59.21875,
+          "io": {
+            "reads": 4,
+            "bytes": 201326668,
+            "hashes": 4,
+            "maxReadBufferBytes": 262144,
+            "streamedFiles": 3
+          }
+        },
+        {
+          "label": "warm",
+          "wallMs": 117.69060000000002,
+          "cpuMs": 110,
+          "maxDelayMs": 13.677099999999996,
+          "rssMiB": 59.984375,
+          "io": {
+            "reads": 4,
+            "bytes": 201326668,
+            "hashes": 4,
+            "maxReadBufferBytes": 262144,
+            "streamedFiles": 3
+          }
+        },
+        {
+          "label": "warm",
+          "wallMs": 121.48660000000007,
+          "cpuMs": 110,
+          "maxDelayMs": 14.548099999999977,
+          "rssMiB": 60.734375,
+          "io": {
+            "reads": 4,
+            "bytes": 201326668,
+            "hashes": 4,
+            "maxReadBufferBytes": 262144,
+            "streamedFiles": 3
+          }
+        },
+        {
+          "label": "warm",
+          "wallMs": 115.16150000000005,
+          "cpuMs": 125,
+          "maxDelayMs": 14.037399999999934,
+          "rssMiB": 61.15234375,
+          "io": {
+            "reads": 4,
+            "bytes": 201326668,
+            "hashes": 4,
+            "maxReadBufferBytes": 262144,
+            "streamedFiles": 3
+          }
+        },
+        {
+          "label": "warm",
+          "wallMs": 119.36460000000011,
+          "cpuMs": 125,
+          "maxDelayMs": 14.14930000000004,
+          "rssMiB": 61.4453125,
+          "io": {
+            "reads": 4,
+            "bytes": 201326668,
+            "hashes": 4,
+            "maxReadBufferBytes": 262144,
+            "streamedFiles": 3
+          }
+        }
+      ],
+      "reference": {
+        "key": "898f5c9f9b8fe2e8f18a21e82da26550a2e05405fc358cb558961968875a963e",
+        "contextKey": "eb4f4f8940d16c06890cb2d6f2fedc9f3ed668cf9ce45e397c37bbad9004131e",
+        "manifest": {
+          "first.dat": "dbfaca2662cb70b69dfefd5ac95d1f54a73663092d46cefdc9609dc695a12c98",
+          "main.tex": "ff005cb76bbbc705865dd1c863455781fd881f2a01aece09f2bf88b3ea3bd437",
+          "second.dat": "dbfaca2662cb70b69dfefd5ac95d1f54a73663092d46cefdc9609dc695a12c98"
+        },
+        "bibliographyKey": "515b60cfe950d89f5bcb6b7f74222f5a5114900771cd96a0d61b0be01266fa71",
+        "bibliography": false
+      },
+      "completed": true,
+      "resource": {
+        "memoryLimitMiB": 3072,
+        "reserveMiB": 4096,
+        "verifiedLimitFlags": 8704,
+        "exitCode": 0,
+        "elapsedSeconds": 1.1612489,
+        "cpuSeconds": 0.84375,
+        "sampledPeakWorkingSetMiB": 61.44140625,
+        "sampledPeakPrivateMiB": 44.83984375,
+        "logicalProcessors": 32,
+        "peakJobMiB": 44.953125,
+        "reason": "completed"
+      }
+    },
+    "stage-thesis": {
+      "kind": "stage",
+      "module": "scripts/smart-build.cjs",
+      "environmentKey": "99769711c05c75e759f7e2d753edb738a2b61e472cfad99ead7961dd00152c42",
+      "rows": [
+        {
+          "label": "first",
+          "wallMs": 29.983800000000002,
+          "cpuMs": 47,
+          "maxDelayMs": 28.16209999999998,
+          "rssMiB": 131.63671875
+        },
+        {
+          "label": "verify",
+          "wallMs": 29.62559999999999,
+          "cpuMs": 78,
+          "maxDelayMs": 27.800200000000018,
+          "rssMiB": 131.22265625
+        },
+        {
+          "label": "verify",
+          "wallMs": 27.01830000000001,
+          "cpuMs": 31,
+          "maxDelayMs": 25.17689999999999,
+          "rssMiB": 162.7890625
+        },
+        {
+          "label": "verify",
+          "wallMs": 27.28109999999998,
+          "cpuMs": 15,
+          "maxDelayMs": 26.281900000000007,
+          "rssMiB": 130.171875
+        },
+        {
+          "label": "verify",
+          "wallMs": 28.01320000000004,
+          "cpuMs": 16,
+          "maxDelayMs": 26.18580000000003,
+          "rssMiB": 161.921875
+        },
+        {
+          "label": "verify",
+          "wallMs": 27.464899999999943,
+          "cpuMs": 16,
+          "maxDelayMs": 25.601300000000037,
+          "rssMiB": 193.5546875
+        },
+        {
+          "label": "repair",
+          "wallMs": 29.900499999999965,
+          "cpuMs": 30,
+          "maxDelayMs": 28.947000000000003,
+          "rssMiB": 159.875
+        }
+      ],
+      "reference": {
+        "key": "27459b09c4b02eeea273304eb4a4c6319e19b33846b5eb37b24c0d275f3982ab",
+        "manifest": {
+          "amseqfloatbackref.sty": "12367563643d0fbafa45a317c1886dc5aa23e6a2217b3c4a7a24f01038b023b0",
+          "apptoc.sty": "98168ae11de6f06b49b788beb139072961a0bdf64a3ddb3a22cef21b61eb23eb",
+          "assets/desktop/article_fig/phd_thesis_fig/chapter-02/本构关系与边界条件-single-page.pdf": "bd86188f5dd14c42cc355801f840158f40cc22912480bf0cadc7785bee41a12a",
+          "assets/desktop/article_fig/phd_thesis_fig/chapter-03/fig_1.主流程图-half-大论文.pdf": "bda93cf8b53aa1c4e5b8675d1631429ab849d76439dc8a1d6424efea455071f2",
+          "assets/desktop/article_fig/phd_thesis_fig/chapter-03/fig_2.正四面体_2D_本征系统.pdf": "b33ebd0df4859beda92cb75bbc197ecb16906064f03b8a06ab8eb98cc201fc99",
+          "assets/desktop/article_fig/phd_thesis_fig/chapter-03/fig_3.Peet_3D_正空间传播.pdf": "a8702abe7acfea9a294e440e45748919351ffa69ae70088550dddc22bf28af00",
+          "assets/desktop/article_fig/phd_thesis_fig/chapter-03/fig_4.1.双曲.pdf": "aedf2729a9a0ab8fb7570c49f24ec0a82972c0eece9a82192427814aa98cb222",
+          "assets/desktop/article_fig/phd_thesis_fig/chapter-03/fig_4.2.旋轨耦合_energy.pdf": "51f96c8c7d2098db672ef39d073e14973c50dfc62e8de8d9dd3f95f0f6ea5d33",
+          "assets/desktop/article_fig/phd_thesis_fig/chapter-03/fig_4.正四面体_3D_正空间传播.pdf": "0b1dbc4bdbd27f63aabb4090045cfd83068d971875609ed380e3af19dcc92c05",
+          "assets/desktop/article_fig/phd_thesis_fig/chapter-03/fig_5.紧聚焦.pdf": "def7329f82e78740d52538e66f2a8abfec0fefd4c1a9cacda64aa4f473b4b908",
+          "assets/desktop/article_fig/phd_thesis_fig/chapter-03/fig_6.1.conical_phase_match.pdf": "8c8db91908598424dea0105d61696302c6b7851ad18edabd1ff0baf1d6d240b9",
+          "assets/desktop/article_fig/phd_thesis_fig/chapter-03/fig_6.2.VNFCO_stepstones.pdf": "34a7c60d7fd77403dce136404cf5388d82b5e1dc140074004c4e5dc280a7c331",
+          "assets/desktop/article_fig/phd_thesis_fig/chapter-03/step1-LFCO.pdf": "fe84b5f886f47832361fb35d28226d6055a092ef71fa90eb4bfd139ada910245",
+          "assets/desktop/article_fig/phd_thesis_fig/chapter-05/分步傅立叶的平形四边形/2.google ai studio 3. perplexity/SSF-parallelogram.pdf": "9f9179262e367adc9813011701cd1b5e2432566a51ddd5b6ff76c8ee4e70d35c",
+          "assets/desktop/article_fig/phd_thesis_fig/chapter-05/fig：Chord_I·N(J)_counts.pdf": "774b6b6213ab0ea3c516383717dd03da0f801432564f81344243c9d92278299a",
+          "assets/desktop/article_fig/phd_thesis_fig/chapter-05/fig：chord-3.1.png": "3bb00ea21ea07af6964bb6f4735ec21b9623baab6992451951be31562ff0d95f",
+          "assets/desktop/article_fig/phd_thesis_fig/chapter-05/fig：sinc_approx.pdf": "f872cbd491e14036091c03b0f990d520ec95d76863a9c2bf410bd3a09bffd0b9",
+          "assets/desktop/article_fig/phd_thesis_fig/chapter-05/fig：sinc_series.pdf": "2fc4ac161100251926f6a20ed3f6fc4ee6db9799283827e5be3aba1c8a1f4cd0",
+          "bibbackref.sty": "ebbdd562ddff1057124d14b3d56c0869e81138ac50a19fcaabd8ae91d4795faf",
+          "chapters/chapter0.tex": "f55f786fc48eb44f8d725f50f6ac223ed86d9d831ccfe6a0b7434260a654cfaf",
+          "chapters/chapter1.tex": "b7206edd41f24e3ff6c63601dc2d4837bdd64bad254386e4e1bf52357ba6e374",
+          "chapters/chapter2.tex": "0538faaf9fab0baf9d4b928f29005a0fe562f9b1040ebc3737839b32a1621a96",
+          "chapters/chapter3.tex": "72d7970bd8ebd0c5373315f0a7e12f1697d4090b949beb35dde54981d1e20a5f",
+          "chapters/chapter4.tex": "a519e66c9dc93b8ad046c34ff868d697bf899740ebccc8597a5a06ed983cc34c",
+          "chapters/chapter5.tex": "ae224a38487ed4e508fbee2dced60ad55e57f6fc511097b448784d530a554141",
+          "footnotebacklink.sty": "8ae23b54fe3b99766eb1b104cd6e988634ac62d3c8b3e2f4ca1c3fe37ea316cd",
+          "mode-bench.bib": "c46590ac3b5004add9149c34ac022a69b6341922e020380daf0e994fcff7e938",
+          "nju-emblem-purple.pdf": "0c65c51acdf9abc6b5ed84704e9381047bfaa436df826dbacc8bbf5ed00d6d43",
+          "nju-name-purple.pdf": "181fa80aa4f244785791d8f397ac9f4fd217242caef6491eda41852113c6e534",
+          "njuthesis-sample.tex": "c475915ec35b1c393cfa01f09515ad79c766cf9eb9ed3e2c916d80d97edff119",
+          "njuthesis-setup.def": "d6d5dd3cca3103ea83b0952ed966055d9558dbd4b8bf4b44e44e4a1cc945a15d",
+          "optsection.sty": "8451c021fa0b4ba1f671d0cefefcebce21a0867bb945a0e17d7a98eef31eb17f",
+          "referfence/default.bib": "f5ac5eb766b246fcf4b6ddcc34aab055eb6aad796fa652ccfa5158c70a72c39e",
+          "referfence/science.bib": "18e7461c1a17f76bf7d8de2811ca7790a3d34fabb0962741e84edc682bcdf9ce",
+          "secbacklinktoc.sty": "159c35fa1d5d61020e251d5404b42bc7c98a2befa7fe0e5d69800ea6bd53ae85",
+          "textbackref.sty": "f30cad20e15d95a392ce4b54dd4c343417d72ec317bdbeebe1ba5732cb0e29b3",
+          "tikzsetup.sty": "68be27c71dc2a16369e2f89bdff7d081ec9ae7faf68bd879699a4916f714f124"
+        }
+      },
+      "completed": true,
+      "resource": {
+        "memoryLimitMiB": 3072,
+        "reserveMiB": 4096,
+        "verifiedLimitFlags": 8704,
+        "exitCode": 0,
+        "elapsedSeconds": 0.7889897,
+        "cpuSeconds": 0.46875,
+        "sampledPeakWorkingSetMiB": 161.921875,
+        "sampledPeakPrivateMiB": 151.91796875,
+        "logicalProcessors": 32,
+        "peakJobMiB": 215.0234375,
+        "reason": "completed"
+      }
+    },
+    "stage-thesis-async": {
+      "kind": "stage-async",
+      "module": "scripts/smart-build.cjs",
+      "environmentKey": "99769711c05c75e759f7e2d753edb738a2b61e472cfad99ead7961dd00152c42",
+      "rows": [
+        {
+          "label": "first",
+          "wallMs": 40.2561,
+          "cpuMs": 46,
+          "maxDelayMs": 15.013300000000001,
+          "rssMiB": 94.25390625
+        },
+        {
+          "label": "verify",
+          "wallMs": 35.52590000000001,
+          "cpuMs": 32,
+          "maxDelayMs": 14.045999999999992,
+          "rssMiB": 95.30078125
+        },
+        {
+          "label": "verify",
+          "wallMs": 34.77289999999999,
+          "cpuMs": 31,
+          "maxDelayMs": 13.298900000000003,
+          "rssMiB": 96.21875
+        },
+        {
+          "label": "verify",
+          "wallMs": 33.0419,
+          "cpuMs": 48,
+          "maxDelayMs": 13.308300000000031,
+          "rssMiB": 96.2890625
+        },
+        {
+          "label": "verify",
+          "wallMs": 35.62829999999997,
+          "cpuMs": 47,
+          "maxDelayMs": 13.61099999999999,
+          "rssMiB": 96.6015625
+        },
+        {
+          "label": "verify",
+          "wallMs": 34.3986000000001,
+          "cpuMs": 31,
+          "maxDelayMs": 13.380199999999945,
+          "rssMiB": 95.609375
+        },
+        {
+          "label": "repair",
+          "wallMs": 37.47529999999995,
+          "cpuMs": 31,
+          "maxDelayMs": 13.33439999999996,
+          "rssMiB": 96.03125
+        }
+      ],
+      "reference": {
+        "key": "27459b09c4b02eeea273304eb4a4c6319e19b33846b5eb37b24c0d275f3982ab",
+        "manifest": {
+          "amseqfloatbackref.sty": "12367563643d0fbafa45a317c1886dc5aa23e6a2217b3c4a7a24f01038b023b0",
+          "apptoc.sty": "98168ae11de6f06b49b788beb139072961a0bdf64a3ddb3a22cef21b61eb23eb",
+          "assets/desktop/article_fig/phd_thesis_fig/chapter-02/本构关系与边界条件-single-page.pdf": "bd86188f5dd14c42cc355801f840158f40cc22912480bf0cadc7785bee41a12a",
+          "assets/desktop/article_fig/phd_thesis_fig/chapter-03/fig_1.主流程图-half-大论文.pdf": "bda93cf8b53aa1c4e5b8675d1631429ab849d76439dc8a1d6424efea455071f2",
+          "assets/desktop/article_fig/phd_thesis_fig/chapter-03/fig_2.正四面体_2D_本征系统.pdf": "b33ebd0df4859beda92cb75bbc197ecb16906064f03b8a06ab8eb98cc201fc99",
+          "assets/desktop/article_fig/phd_thesis_fig/chapter-03/fig_3.Peet_3D_正空间传播.pdf": "a8702abe7acfea9a294e440e45748919351ffa69ae70088550dddc22bf28af00",
+          "assets/desktop/article_fig/phd_thesis_fig/chapter-03/fig_4.1.双曲.pdf": "aedf2729a9a0ab8fb7570c49f24ec0a82972c0eece9a82192427814aa98cb222",
+          "assets/desktop/article_fig/phd_thesis_fig/chapter-03/fig_4.2.旋轨耦合_energy.pdf": "51f96c8c7d2098db672ef39d073e14973c50dfc62e8de8d9dd3f95f0f6ea5d33",
+          "assets/desktop/article_fig/phd_thesis_fig/chapter-03/fig_4.正四面体_3D_正空间传播.pdf": "0b1dbc4bdbd27f63aabb4090045cfd83068d971875609ed380e3af19dcc92c05",
+          "assets/desktop/article_fig/phd_thesis_fig/chapter-03/fig_5.紧聚焦.pdf": "def7329f82e78740d52538e66f2a8abfec0fefd4c1a9cacda64aa4f473b4b908",
+          "assets/desktop/article_fig/phd_thesis_fig/chapter-03/fig_6.1.conical_phase_match.pdf": "8c8db91908598424dea0105d61696302c6b7851ad18edabd1ff0baf1d6d240b9",
+          "assets/desktop/article_fig/phd_thesis_fig/chapter-03/fig_6.2.VNFCO_stepstones.pdf": "34a7c60d7fd77403dce136404cf5388d82b5e1dc140074004c4e5dc280a7c331",
+          "assets/desktop/article_fig/phd_thesis_fig/chapter-03/step1-LFCO.pdf": "fe84b5f886f47832361fb35d28226d6055a092ef71fa90eb4bfd139ada910245",
+          "assets/desktop/article_fig/phd_thesis_fig/chapter-05/分步傅立叶的平形四边形/2.google ai studio 3. perplexity/SSF-parallelogram.pdf": "9f9179262e367adc9813011701cd1b5e2432566a51ddd5b6ff76c8ee4e70d35c",
+          "assets/desktop/article_fig/phd_thesis_fig/chapter-05/fig：Chord_I·N(J)_counts.pdf": "774b6b6213ab0ea3c516383717dd03da0f801432564f81344243c9d92278299a",
+          "assets/desktop/article_fig/phd_thesis_fig/chapter-05/fig：chord-3.1.png": "3bb00ea21ea07af6964bb6f4735ec21b9623baab6992451951be31562ff0d95f",
+          "assets/desktop/article_fig/phd_thesis_fig/chapter-05/fig：sinc_approx.pdf": "f872cbd491e14036091c03b0f990d520ec95d76863a9c2bf410bd3a09bffd0b9",
+          "assets/desktop/article_fig/phd_thesis_fig/chapter-05/fig：sinc_series.pdf": "2fc4ac161100251926f6a20ed3f6fc4ee6db9799283827e5be3aba1c8a1f4cd0",
+          "bibbackref.sty": "ebbdd562ddff1057124d14b3d56c0869e81138ac50a19fcaabd8ae91d4795faf",
+          "chapters/chapter0.tex": "f55f786fc48eb44f8d725f50f6ac223ed86d9d831ccfe6a0b7434260a654cfaf",
+          "chapters/chapter1.tex": "b7206edd41f24e3ff6c63601dc2d4837bdd64bad254386e4e1bf52357ba6e374",
+          "chapters/chapter2.tex": "0538faaf9fab0baf9d4b928f29005a0fe562f9b1040ebc3737839b32a1621a96",
+          "chapters/chapter3.tex": "72d7970bd8ebd0c5373315f0a7e12f1697d4090b949beb35dde54981d1e20a5f",
+          "chapters/chapter4.tex": "a519e66c9dc93b8ad046c34ff868d697bf899740ebccc8597a5a06ed983cc34c",
+          "chapters/chapter5.tex": "ae224a38487ed4e508fbee2dced60ad55e57f6fc511097b448784d530a554141",
+          "footnotebacklink.sty": "8ae23b54fe3b99766eb1b104cd6e988634ac62d3c8b3e2f4ca1c3fe37ea316cd",
+          "mode-bench.bib": "c46590ac3b5004add9149c34ac022a69b6341922e020380daf0e994fcff7e938",
+          "nju-emblem-purple.pdf": "0c65c51acdf9abc6b5ed84704e9381047bfaa436df826dbacc8bbf5ed00d6d43",
+          "nju-name-purple.pdf": "181fa80aa4f244785791d8f397ac9f4fd217242caef6491eda41852113c6e534",
+          "njuthesis-sample.tex": "c475915ec35b1c393cfa01f09515ad79c766cf9eb9ed3e2c916d80d97edff119",
+          "njuthesis-setup.def": "d6d5dd3cca3103ea83b0952ed966055d9558dbd4b8bf4b44e44e4a1cc945a15d",
+          "optsection.sty": "8451c021fa0b4ba1f671d0cefefcebce21a0867bb945a0e17d7a98eef31eb17f",
+          "referfence/default.bib": "f5ac5eb766b246fcf4b6ddcc34aab055eb6aad796fa652ccfa5158c70a72c39e",
+          "referfence/science.bib": "18e7461c1a17f76bf7d8de2811ca7790a3d34fabb0962741e84edc682bcdf9ce",
+          "secbacklinktoc.sty": "159c35fa1d5d61020e251d5404b42bc7c98a2befa7fe0e5d69800ea6bd53ae85",
+          "textbackref.sty": "f30cad20e15d95a392ce4b54dd4c343417d72ec317bdbeebe1ba5732cb0e29b3",
+          "tikzsetup.sty": "68be27c71dc2a16369e2f89bdff7d081ec9ae7faf68bd879699a4916f714f124"
+        }
+      },
+      "completed": true,
+      "resource": {
+        "memoryLimitMiB": 3072,
+        "reserveMiB": 4096,
+        "verifiedLimitFlags": 8704,
+        "exitCode": 0,
+        "elapsedSeconds": 0.7921043999999999,
+        "cpuSeconds": 0.453125,
+        "sampledPeakWorkingSetMiB": 96.6015625,
+        "sampledPeakPrivateMiB": 117.296875,
+        "logicalProcessors": 32,
+        "peakJobMiB": 117.296875,
+        "reason": "completed"
+      }
+    },
+    "stage-assets": {
+      "kind": "stage",
+      "module": "scripts/smart-build.cjs",
+      "environmentKey": "99769711c05c75e759f7e2d753edb738a2b61e472cfad99ead7961dd00152c42",
+      "rows": [
+        {
+          "label": "first",
+          "wallMs": 88.9307,
+          "cpuMs": 93,
+          "maxDelayMs": 87.15969999999999,
+          "rssMiB": 313.07421875
+        },
+        {
+          "label": "verify",
+          "wallMs": 86.75740000000002,
+          "cpuMs": 78,
+          "maxDelayMs": 85.63810000000001,
+          "rssMiB": 441.0859375
+        },
+        {
+          "label": "verify",
+          "wallMs": 86.74459999999999,
+          "cpuMs": 141,
+          "maxDelayMs": 85.49270000000001,
+          "rssMiB": 377.08203125
+        },
+        {
+          "label": "verify",
+          "wallMs": 89.85490000000004,
+          "cpuMs": 78,
+          "maxDelayMs": 88.85910000000001,
+          "rssMiB": 377.28125
+        },
+        {
+          "label": "verify",
+          "wallMs": 86.6762,
+          "cpuMs": 94,
+          "maxDelayMs": 86.0471,
+          "rssMiB": 377.40234375
+        },
+        {
+          "label": "verify",
+          "wallMs": 86.2702999999999,
+          "cpuMs": 94,
+          "maxDelayMs": 85.1298999999999,
+          "rssMiB": 377.47265625
+        },
+        {
+          "label": "repair",
+          "wallMs": 92.25379999999996,
+          "cpuMs": 93,
+          "maxDelayMs": 91.39929999999981,
+          "rssMiB": 377.58984375
+        }
+      ],
+      "reference": {
+        "key": "898f5c9f9b8fe2e8f18a21e82da26550a2e05405fc358cb558961968875a963e",
+        "manifest": {
+          "first.dat": "dbfaca2662cb70b69dfefd5ac95d1f54a73663092d46cefdc9609dc695a12c98",
+          "main.tex": "ff005cb76bbbc705865dd1c863455781fd881f2a01aece09f2bf88b3ea3bd437",
+          "second.dat": "dbfaca2662cb70b69dfefd5ac95d1f54a73663092d46cefdc9609dc695a12c98"
+        }
+      },
+      "completed": true,
+      "resource": {
+        "memoryLimitMiB": 3072,
+        "reserveMiB": 4096,
+        "verifiedLimitFlags": 8704,
+        "exitCode": 0,
+        "elapsedSeconds": 1.3238311999999999,
+        "cpuSeconds": 1.046875,
+        "sampledPeakWorkingSetMiB": 441.0859375,
+        "sampledPeakPrivateMiB": 425.328125,
+        "logicalProcessors": 32,
+        "peakJobMiB": 553.61328125,
+        "reason": "completed"
+      }
+    },
+    "stage-assets-async": {
+      "kind": "stage-async",
+      "module": "scripts/smart-build.cjs",
+      "environmentKey": "99769711c05c75e759f7e2d753edb738a2b61e472cfad99ead7961dd00152c42",
+      "rows": [
+        {
+          "label": "first",
+          "wallMs": 122.31549999999999,
+          "cpuMs": 110,
+          "maxDelayMs": 15.442700000000002,
+          "rssMiB": 313.78515625
+        },
+        {
+          "label": "verify",
+          "wallMs": 105.11839999999995,
+          "cpuMs": 110,
+          "maxDelayMs": 13.426799999999957,
+          "rssMiB": 314.78125
+        },
+        {
+          "label": "verify",
+          "wallMs": 113.59400000000005,
+          "cpuMs": 108,
+          "maxDelayMs": 13.967200000000048,
+          "rssMiB": 315.875
+        },
+        {
+          "label": "verify",
+          "wallMs": 112.22480000000007,
+          "cpuMs": 110,
+          "maxDelayMs": 14.090700000000083,
+          "rssMiB": 315.62109375
+        },
+        {
+          "label": "verify",
+          "wallMs": 108.63040000000012,
+          "cpuMs": 110,
+          "maxDelayMs": 13.339699999999993,
+          "rssMiB": 316.05859375
+        },
+        {
+          "label": "verify",
+          "wallMs": 108.59210000000007,
+          "cpuMs": 93,
+          "maxDelayMs": 13.330699999999979,
+          "rssMiB": 316.359375
+        },
+        {
+          "label": "repair",
+          "wallMs": 116.46320000000014,
+          "cpuMs": 125,
+          "maxDelayMs": 13.419200000000046,
+          "rssMiB": 316.1796875
+        }
+      ],
+      "reference": {
+        "key": "898f5c9f9b8fe2e8f18a21e82da26550a2e05405fc358cb558961968875a963e",
+        "manifest": {
+          "first.dat": "dbfaca2662cb70b69dfefd5ac95d1f54a73663092d46cefdc9609dc695a12c98",
+          "main.tex": "ff005cb76bbbc705865dd1c863455781fd881f2a01aece09f2bf88b3ea3bd437",
+          "second.dat": "dbfaca2662cb70b69dfefd5ac95d1f54a73663092d46cefdc9609dc695a12c98"
+        }
+      },
+      "completed": true,
+      "resource": {
+        "memoryLimitMiB": 3072,
+        "reserveMiB": 4096,
+        "verifiedLimitFlags": 8704,
+        "exitCode": 0,
+        "elapsedSeconds": 1.4593262,
+        "cpuSeconds": 1.09375,
+        "sampledPeakWorkingSetMiB": 316.1796875,
+        "sampledPeakPrivateMiB": 331.9609375,
+        "logicalProcessors": 32,
+        "peakJobMiB": 331.9609375,
+        "reason": "completed"
+      }
+    }
+  },
+  "gates": {
+    "rows": [
+      {
+        "case": "cooldown",
+        "scans": 0
+      },
+      {
+        "case": "project-budget",
+        "scans": 0
+      },
+      {
+        "case": "known-disabled",
+        "scans": 0
+      },
+      {
+        "case": "expired-hint-rescans",
+        "scans": 1
+      },
+      {
+        "case": "changed-preamble-recovers",
+        "status": "warmup-ready"
+      },
+      {
+        "case": "cancel-during-snapshot",
+        "enginePreserved": true,
+        "scanCostMs": 1,
+        "scans": 3
+      }
+    ]
+  },
+  "pipe": {
+    "assetMiB": 32,
+    "snapshotMs": 0.7675000000001546,
+    "receiveDelayMs": 0.30549999999993815,
+    "acceptedWhileSnapshot": true,
+    "obsoleteStage": "during-snapshot",
+    "coalesced": 2
+  },
+  "checks": {
+    "four-inputs-job": {
+      "memoryLimitMiB": 3072,
+      "reserveMiB": 4096,
+      "verifiedLimitFlags": 8704,
+      "exitCode": 0,
+      "elapsedSeconds": 8.5796344,
+      "cpuSeconds": 8.265625,
+      "sampledPeakWorkingSetMiB": 317.30859375,
+      "sampledPeakPrivateMiB": 432.53515625,
+      "logicalProcessors": 32,
+      "peakJobMiB": 459.10546875,
+      "reason": "completed"
+    },
+    "four-burst-job": {
+      "memoryLimitMiB": 3072,
+      "reserveMiB": 4096,
+      "verifiedLimitFlags": 8704,
+      "exitCode": 0,
+      "elapsedSeconds": 5.1420176,
+      "cpuSeconds": 4.703125,
+      "sampledPeakWorkingSetMiB": 323.51953125,
+      "sampledPeakPrivateMiB": 434.48828125,
+      "logicalProcessors": 32,
+      "peakJobMiB": 439.17578125,
+      "reason": "completed"
+    },
+    "four-retry-job": {
+      "memoryLimitMiB": 3072,
+      "reserveMiB": 4096,
+      "verifiedLimitFlags": 8704,
+      "exitCode": 0,
+      "elapsedSeconds": 9.8392535,
+      "cpuSeconds": 2.5625,
+      "sampledPeakWorkingSetMiB": 208.6328125,
+      "sampledPeakPrivateMiB": 237.06640625,
+      "logicalProcessors": 32,
+      "peakJobMiB": 434.94921875,
+      "reason": "completed"
+    },
+    "stale-preview-job": {
+      "memoryLimitMiB": 3072,
+      "reserveMiB": 4096,
+      "verifiedLimitFlags": 8704,
+      "exitCode": 0,
+      "elapsedSeconds": 13.0490066,
+      "cpuSeconds": 12.34375,
+      "sampledPeakWorkingSetMiB": 327.12109375,
+      "sampledPeakPrivateMiB": 434.66015625,
+      "logicalProcessors": 32,
+      "peakJobMiB": 439.9921875,
+      "reason": "completed"
+    },
+    "project-preparation-job": {
+      "memoryLimitMiB": 3072,
+      "reserveMiB": 4096,
+      "verifiedLimitFlags": 8704,
+      "exitCode": 0,
+      "elapsedSeconds": 15.5487293,
+      "cpuSeconds": 15.03125,
+      "sampledPeakWorkingSetMiB": 331.69140625,
+      "sampledPeakPrivateMiB": 435.97265625,
+      "logicalProcessors": 32,
+      "peakJobMiB": 436.28125,
+      "reason": "completed"
+    },
+    "io-worker-job": {
+      "memoryLimitMiB": 3072,
+      "reserveMiB": 4096,
+      "verifiedLimitFlags": 8704,
+      "exitCode": 0,
+      "elapsedSeconds": 2.6447007,
+      "cpuSeconds": 0.53125,
+      "sampledPeakWorkingSetMiB": 148.3125,
+      "sampledPeakPrivateMiB": 144.65234375,
+      "logicalProcessors": 32,
+      "peakJobMiB": 166.6953125,
+      "reason": "completed"
+    },
+    "warmup-preflight-job": {
+      "memoryLimitMiB": 3072,
+      "reserveMiB": 4096,
+      "verifiedLimitFlags": 8704,
+      "exitCode": 0,
+      "elapsedSeconds": 4.013529999999999,
+      "cpuSeconds": 3.90625,
+      "sampledPeakWorkingSetMiB": 320.73828125,
+      "sampledPeakPrivateMiB": 439.24609375,
+      "logicalProcessors": 32,
+      "peakJobMiB": 447.49609375,
+      "reason": "completed"
+    },
+    "io-pipe-job": {
+      "memoryLimitMiB": 3072,
+      "reserveMiB": 4096,
+      "verifiedLimitFlags": 8704,
+      "exitCode": 0,
+      "elapsedSeconds": 2.232391,
+      "cpuSeconds": 1.828125,
+      "sampledPeakWorkingSetMiB": 386.359375,
+      "sampledPeakPrivateMiB": 492.1875,
+      "logicalProcessors": 32,
+      "peakJobMiB": 496.671875,
+      "reason": "completed"
+    },
+    "test-build": {
+      "memoryLimitMiB": 4096,
+      "reserveMiB": 4096,
+      "verifiedLimitFlags": 8704,
+      "exitCode": 0,
+      "elapsedSeconds": 68.8538025,
+      "cpuSeconds": 66.640625,
+      "sampledPeakWorkingSetMiB": 500.6171875,
+      "sampledPeakPrivateMiB": 620.4296875,
+      "logicalProcessors": 32,
+      "peakJobMiB": 620.7890625,
+      "reason": "completed"
+    },
+    "test-service": {
+      "memoryLimitMiB": 4096,
+      "reserveMiB": 4096,
+      "verifiedLimitFlags": 8704,
+      "exitCode": 0,
+      "elapsedSeconds": 6.205186599999999,
+      "cpuSeconds": 4.484375,
+      "sampledPeakWorkingSetMiB": 335.0546875,
+      "sampledPeakPrivateMiB": 428.55078125,
+      "logicalProcessors": 32,
+      "peakJobMiB": 434.453125,
+      "reason": "completed"
+    },
+    "test-watch": {
+      "memoryLimitMiB": 4096,
+      "reserveMiB": 4096,
+      "verifiedLimitFlags": 8704,
+      "exitCode": 0,
+      "elapsedSeconds": 7.499872,
+      "cpuSeconds": 4.203125,
+      "sampledPeakWorkingSetMiB": 320.65234375,
+      "sampledPeakPrivateMiB": 428.9453125,
+      "logicalProcessors": 32,
+      "peakJobMiB": 435.62109375,
+      "reason": "completed"
+    }
+  },
+  "notes": [
+    "Old/new validation uses separate processes, a frozen environment, one cold plus five warm samples per process. Memory is independent per Job; filesystem cache and desktop load are not isolated.",
+    "Thesis reads 282 files/52,669,322 bytes per validation. Artificial asset fixture has 128 MiB source assets plus a 64 MiB external dependency; it is not a real thesis compile.",
+    "Validation streams binary assets/external dependencies; routing regex still reads one text file whole at a time. Full source snapshots still retain project inputs needed by the compiler.",
+    "Staging compares the retained previous synchronous algorithm with the production async algorithm, on an existing disposable workspace. First calls are not guaranteed cold copies; five verify samples and damaged-source repair are separate.",
+    "Cooperative cancellation checks file/chunk and mapping boundaries. It does not interrupt an executing TeX engine request, gzip call or single filesystem syscall.",
+    "Cancelled initial warmup scans retain healthy engines/workers and settle the persisted project reservation; interrupted processes retain the full reservation. Engine-attempt count does not increase until actual preparation.",
+    "No full three-mode or end-to-end compile benchmark rerun. Timer delay has Windows scheduling noise."
+  ]
+}

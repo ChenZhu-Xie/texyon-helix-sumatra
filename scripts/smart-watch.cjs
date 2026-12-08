@@ -12,6 +12,7 @@ class BuildScheduler {
   if(!['preview','final'].includes(mode))throw Error('Invalid build mode');
   this.revision++;
   clearTimeout(this.prepareTimer);this.builder.cancelWarmup?.();
+  this.builder.cancelObsoleteIO?.();
   this.pending=this.pending==='final'?'final':mode;
   clearTimeout(this.idleTimer);clearTimeout(this.timer);
   this.timer=setTimeout(()=>this.drain(),mode==='final'?0:this.debounceMs);

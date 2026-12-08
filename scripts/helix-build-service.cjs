@@ -39,7 +39,7 @@ const server=net.createServer(socket=>{
   clearTimeout(warmupTimer);builder?.cancelWarmup();
   let task;
   if(request.stop){stopping=true;task=stopTask??=(async()=>{await saves.close();return exclusive(async()=>{if(builder)await builder.close();server.close();return {status:'stopped'};});})();}
-  else task=saves.enqueue(request);
+  else {task=saves.enqueue(request);builder?.cancelObsoleteIO();}
   task.then(r=>socket.end(JSON.stringify(r)),e=>socket.end(JSON.stringify({error:e.message})));
  });socket.on('error',()=>{});
 });

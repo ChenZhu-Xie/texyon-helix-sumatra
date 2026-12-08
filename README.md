@@ -108,6 +108,8 @@ set FONTCONFIG_FILE=E:\Runtime\texlive\2024\texmf-var\fonts\conf\fonts.conf
 
 同日继续完成无效预热的扫描前判断、快照/哈希及 SyncTeX 转换的单任务后台线程处理，目的为减少新保存和取消被同步工作阻塞。冷启动及额外内存也计入验证，详见[宿主优化记录](docs/hybrid-host-improvements.md)。内容校验和最终发布仍受原有正确性保护。
 
+后续增加流式验证、过时扫描的协作取消、扫描前预算预留及逐文件异步工作副本同步。独立进程测量显示验证内存下降；异步副本同步以少量额外阶段耗时换取更低阻塞，具体样本和限制见同一记录的最新章节。
+
 配置 `engine` 可选 `xelatex`（默认）、`pdflatex`、`lualatex`。后两者走对应的 latexmk 模式，共享调度优化，不使用 TeXyoN。资产和文献变化保守使用原生构建，由 latexmk 判断需要重新运行的规则。
 
 - `scripts/setup.ps1`：固定版本下载和校验。
