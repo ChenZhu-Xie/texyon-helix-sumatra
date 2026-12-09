@@ -1,0 +1,2063 @@
+{
+  "date": "2026-12-09",
+  "baseline": "f4f1b40",
+  "officialEngineUnmodified": true,
+  "helixDefault": "latexmk",
+  "source": [
+    {
+      "name": "scripts/smart-build.cjs",
+      "sha256": "f6869c97b53343835dbbe9c9621d5990dc38f9a1f8ca4f9130ee5c595591d69f"
+    },
+    {
+      "name": "scripts/content-reads.cjs",
+      "sha256": "4e7f9b2f7dd52a02d29d0aeaf3d04fb215d72128b159556ff89112aca8d6b436"
+    },
+    {
+      "name": "scripts/memory-probe.cjs",
+      "sha256": "6e2308d9bfe5de3e3a10a6d5fa08949cf8b245712c311f6126ca400563022c49"
+    },
+    {
+      "name": "scripts/bounded-runner.cs",
+      "sha256": "b2eb27c939e62d46d64e7319932fb260fda432678f76718832acc14b91d56cc9"
+    }
+  ],
+  "bounds": {
+    "memoryMiB": 512,
+    "memoryCheckTimeoutMs": 1500,
+    "probeJobMiB": 3072,
+    "reserveMiB": 4096,
+    "hashChunkKiB": 256
+  },
+  "summary": [
+    {
+      "name": "cached-thesis",
+      "version": "before",
+      "count": 10,
+      "meanMs": 206.27524000000003,
+      "maxMs": 233.23769999999968,
+      "medianMs": 203.11320000000023,
+      "meanCpuMs": 215.5,
+      "maxTimerDelayMs": 63.421800000000076,
+      "meanMemoryQueries": 0,
+      "meanMemoryCheckMs": 0,
+      "peakJobMiB": 130.4609375
+    },
+    {
+      "name": "cached-thesis",
+      "version": "after",
+      "count": 10,
+      "meanMs": 173.32317000000003,
+      "maxMs": 185.93269999999984,
+      "medianMs": 173.73160000000013,
+      "meanCpuMs": 186,
+      "maxTimerDelayMs": 54.27469999999971,
+      "meanMemoryQueries": 0,
+      "meanMemoryCheckMs": 0,
+      "peakJobMiB": 131.34375
+    },
+    {
+      "name": "cached-assets",
+      "version": "before",
+      "count": 10,
+      "meanMs": 100.18601000000001,
+      "maxMs": 107.34339999999997,
+      "medianMs": 100.17104999999997,
+      "meanCpuMs": 101.5,
+      "maxTimerDelayMs": 15.177999999999997,
+      "meanMemoryQueries": 0,
+      "meanMemoryCheckMs": 0,
+      "peakJobMiB": 86.25390625
+    },
+    {
+      "name": "cached-assets",
+      "version": "after",
+      "count": 10,
+      "meanMs": 99.03045999999999,
+      "maxMs": 103.41559999999998,
+      "medianMs": 98.87910000000005,
+      "meanCpuMs": 98.4,
+      "maxTimerDelayMs": 15.413499999999999,
+      "meanMemoryQueries": 0,
+      "meanMemoryCheckMs": 0,
+      "peakJobMiB": 85.6953125
+    },
+    {
+      "name": "preview",
+      "version": "before",
+      "count": 10,
+      "meanMs": 215.2591999999999,
+      "maxMs": 238.54369999999972,
+      "medianMs": 210.01854999999978,
+      "meanCpuMs": 32.8,
+      "maxTimerDelayMs": 15.206000000000131,
+      "meanMemoryQueries": 0,
+      "meanMemoryCheckMs": 0,
+      "peakJobMiB": 435.5078125
+    },
+    {
+      "name": "preview",
+      "version": "after",
+      "count": 10,
+      "meanMs": 299.8306599999999,
+      "maxMs": 321.03269999999975,
+      "medianMs": 297.1551499999998,
+      "meanCpuMs": 42,
+      "maxTimerDelayMs": 15.377599999999802,
+      "meanMemoryQueries": 4,
+      "meanMemoryCheckMs": 82.89314000000022,
+      "peakJobMiB": 436.078125
+    }
+  ],
+  "probes": {
+    "cached-thesis-before-1": {
+      "action": "cached",
+      "module": ".runtime/hm-baseline/scripts/smart-build.cjs",
+      "environmentKey": "39887dfaa3d99e294f1202b31e8122043803e5c0d73c0b62bb1b39616d681717",
+      "preparation": {
+        "status": "skipped"
+      },
+      "rows": [
+        {
+          "wallMs": 203.93619999999999,
+          "cpuMs": 234,
+          "maxDelayMs": 49.51419999999996,
+          "memoryQueries": 0,
+          "publicationIO": {
+            "asynchronous": {
+              "files": 3,
+              "bytes": 33375859,
+              "chunkBytes": 262144
+            },
+            "final": {
+              "reads": 7,
+              "bytes": 95470138,
+              "hashes": 7,
+              "maxReadBufferBytes": 262144,
+              "streamedFiles": 7
+            }
+          },
+          "normalizedTextSha256": "84a34c04bed8fa79e54b4bd007c5c1da6d2717e0e8d5dab9f36063b5b6513c5c"
+        },
+        {
+          "wallMs": 223.04240000000004,
+          "cpuMs": 218,
+          "maxDelayMs": 52.773499999999785,
+          "memoryQueries": 0,
+          "publicationIO": {
+            "asynchronous": {
+              "files": 3,
+              "bytes": 33375859,
+              "chunkBytes": 262144
+            },
+            "final": {
+              "reads": 7,
+              "bytes": 95470138,
+              "hashes": 7,
+              "maxReadBufferBytes": 262144,
+              "streamedFiles": 7
+            }
+          },
+          "normalizedTextSha256": "84a34c04bed8fa79e54b4bd007c5c1da6d2717e0e8d5dab9f36063b5b6513c5c"
+        },
+        {
+          "wallMs": 219.76159999999982,
+          "cpuMs": 218,
+          "maxDelayMs": 48.60060000000021,
+          "memoryQueries": 0,
+          "publicationIO": {
+            "asynchronous": {
+              "files": 3,
+              "bytes": 33375859,
+              "chunkBytes": 262144
+            },
+            "final": {
+              "reads": 7,
+              "bytes": 95470138,
+              "hashes": 7,
+              "maxReadBufferBytes": 262144,
+              "streamedFiles": 7
+            }
+          },
+          "normalizedTextSha256": "84a34c04bed8fa79e54b4bd007c5c1da6d2717e0e8d5dab9f36063b5b6513c5c"
+        },
+        {
+          "wallMs": 233.23769999999968,
+          "cpuMs": 234,
+          "maxDelayMs": 63.421800000000076,
+          "memoryQueries": 0,
+          "publicationIO": {
+            "asynchronous": {
+              "files": 3,
+              "bytes": 33375859,
+              "chunkBytes": 262144
+            },
+            "final": {
+              "reads": 7,
+              "bytes": 95470138,
+              "hashes": 7,
+              "maxReadBufferBytes": 262144,
+              "streamedFiles": 7
+            }
+          },
+          "normalizedTextSha256": "84a34c04bed8fa79e54b4bd007c5c1da6d2717e0e8d5dab9f36063b5b6513c5c"
+        },
+        {
+          "wallMs": 203.58210000000054,
+          "cpuMs": 171,
+          "maxDelayMs": 48.05619999999999,
+          "memoryQueries": 0,
+          "publicationIO": {
+            "asynchronous": {
+              "files": 3,
+              "bytes": 33375859,
+              "chunkBytes": 262144
+            },
+            "final": {
+              "reads": 7,
+              "bytes": 95470138,
+              "hashes": 7,
+              "maxReadBufferBytes": 262144,
+              "streamedFiles": 7
+            }
+          },
+          "normalizedTextSha256": "84a34c04bed8fa79e54b4bd007c5c1da6d2717e0e8d5dab9f36063b5b6513c5c"
+        }
+      ],
+      "completed": true,
+      "resource": {
+        "memoryLimitMiB": 3072,
+        "reserveMiB": 4096,
+        "verifiedLimitFlags": 8704,
+        "exitCode": 0,
+        "elapsedSeconds": 8.6281901,
+        "cpuSeconds": 8.34375,
+        "sampledPeakWorkingSetMiB": 121.8515625,
+        "sampledPeakPrivateMiB": 126.953125,
+        "logicalProcessors": 32,
+        "peakJobMiB": 130.32421875,
+        "reason": "completed"
+      }
+    },
+    "cached-thesis-before-2": {
+      "action": "cached",
+      "module": ".runtime/hm-baseline/scripts/smart-build.cjs",
+      "environmentKey": "39887dfaa3d99e294f1202b31e8122043803e5c0d73c0b62bb1b39616d681717",
+      "preparation": {
+        "status": "skipped"
+      },
+      "rows": [
+        {
+          "wallMs": 197.59830000000005,
+          "cpuMs": 203,
+          "maxDelayMs": 56.59310000000005,
+          "memoryQueries": 0,
+          "publicationIO": {
+            "asynchronous": {
+              "files": 3,
+              "bytes": 33375859,
+              "chunkBytes": 262144
+            },
+            "final": {
+              "reads": 7,
+              "bytes": 95470138,
+              "hashes": 7,
+              "maxReadBufferBytes": 262144,
+              "streamedFiles": 7
+            }
+          },
+          "normalizedTextSha256": "84a34c04bed8fa79e54b4bd007c5c1da6d2717e0e8d5dab9f36063b5b6513c5c"
+        },
+        {
+          "wallMs": 197.45450000000005,
+          "cpuMs": 266,
+          "maxDelayMs": 42.6876000000002,
+          "memoryQueries": 0,
+          "publicationIO": {
+            "asynchronous": {
+              "files": 3,
+              "bytes": 33375859,
+              "chunkBytes": 262144
+            },
+            "final": {
+              "reads": 7,
+              "bytes": 95470138,
+              "hashes": 7,
+              "maxReadBufferBytes": 262144,
+              "streamedFiles": 7
+            }
+          },
+          "normalizedTextSha256": "84a34c04bed8fa79e54b4bd007c5c1da6d2717e0e8d5dab9f36063b5b6513c5c"
+        },
+        {
+          "wallMs": 202.64429999999993,
+          "cpuMs": 204,
+          "maxDelayMs": 47.39499999999998,
+          "memoryQueries": 0,
+          "publicationIO": {
+            "asynchronous": {
+              "files": 3,
+              "bytes": 33375859,
+              "chunkBytes": 262144
+            },
+            "final": {
+              "reads": 7,
+              "bytes": 95470138,
+              "hashes": 7,
+              "maxReadBufferBytes": 262144,
+              "streamedFiles": 7
+            }
+          },
+          "normalizedTextSha256": "84a34c04bed8fa79e54b4bd007c5c1da6d2717e0e8d5dab9f36063b5b6513c5c"
+        },
+        {
+          "wallMs": 184.11210000000028,
+          "cpuMs": 219,
+          "maxDelayMs": 43.54690000000028,
+          "memoryQueries": 0,
+          "publicationIO": {
+            "asynchronous": {
+              "files": 3,
+              "bytes": 33375859,
+              "chunkBytes": 262144
+            },
+            "final": {
+              "reads": 7,
+              "bytes": 95470138,
+              "hashes": 7,
+              "maxReadBufferBytes": 262144,
+              "streamedFiles": 7
+            }
+          },
+          "normalizedTextSha256": "84a34c04bed8fa79e54b4bd007c5c1da6d2717e0e8d5dab9f36063b5b6513c5c"
+        },
+        {
+          "wallMs": 197.38320000000022,
+          "cpuMs": 188,
+          "maxDelayMs": 41.3128999999999,
+          "memoryQueries": 0,
+          "publicationIO": {
+            "asynchronous": {
+              "files": 3,
+              "bytes": 33375859,
+              "chunkBytes": 262144
+            },
+            "final": {
+              "reads": 7,
+              "bytes": 95470138,
+              "hashes": 7,
+              "maxReadBufferBytes": 262144,
+              "streamedFiles": 7
+            }
+          },
+          "normalizedTextSha256": "84a34c04bed8fa79e54b4bd007c5c1da6d2717e0e8d5dab9f36063b5b6513c5c"
+        }
+      ],
+      "completed": true,
+      "resource": {
+        "memoryLimitMiB": 3072,
+        "reserveMiB": 4096,
+        "verifiedLimitFlags": 8704,
+        "exitCode": 0,
+        "elapsedSeconds": 8.1526402,
+        "cpuSeconds": 7.859375,
+        "sampledPeakWorkingSetMiB": 122.54296875,
+        "sampledPeakPrivateMiB": 127.984375,
+        "logicalProcessors": 32,
+        "peakJobMiB": 130.4609375,
+        "reason": "completed"
+      }
+    },
+    "cached-thesis-after-1": {
+      "action": "cached",
+      "module": "scripts/smart-build.cjs",
+      "environmentKey": "39887dfaa3d99e294f1202b31e8122043803e5c0d73c0b62bb1b39616d681717",
+      "preparation": {
+        "status": "skipped"
+      },
+      "rows": [
+        {
+          "wallMs": 178.3811,
+          "cpuMs": 188,
+          "maxDelayMs": 52.522200000000055,
+          "memoryQueries": 0,
+          "publicationIO": {
+            "reusedCandidates": 2,
+            "asynchronous": {
+              "files": 1,
+              "bytes": 2302823,
+              "chunkBytes": 262144
+            },
+            "final": {
+              "reads": 7,
+              "bytes": 95470138,
+              "hashes": 7,
+              "maxReadBufferBytes": 262144,
+              "streamedFiles": 7
+            }
+          },
+          "normalizedTextSha256": "84a34c04bed8fa79e54b4bd007c5c1da6d2717e0e8d5dab9f36063b5b6513c5c"
+        },
+        {
+          "wallMs": 180.10130000000026,
+          "cpuMs": 187,
+          "maxDelayMs": 54.27469999999971,
+          "memoryQueries": 0,
+          "publicationIO": {
+            "reusedCandidates": 2,
+            "asynchronous": {
+              "files": 1,
+              "bytes": 2302823,
+              "chunkBytes": 262144
+            },
+            "final": {
+              "reads": 7,
+              "bytes": 95470138,
+              "hashes": 7,
+              "maxReadBufferBytes": 262144,
+              "streamedFiles": 7
+            }
+          },
+          "normalizedTextSha256": "84a34c04bed8fa79e54b4bd007c5c1da6d2717e0e8d5dab9f36063b5b6513c5c"
+        },
+        {
+          "wallMs": 162.6221999999998,
+          "cpuMs": 157,
+          "maxDelayMs": 52.32480000000032,
+          "memoryQueries": 0,
+          "publicationIO": {
+            "reusedCandidates": 2,
+            "asynchronous": {
+              "files": 1,
+              "bytes": 2302823,
+              "chunkBytes": 262144
+            },
+            "final": {
+              "reads": 7,
+              "bytes": 95470138,
+              "hashes": 7,
+              "maxReadBufferBytes": 262144,
+              "streamedFiles": 7
+            }
+          },
+          "normalizedTextSha256": "84a34c04bed8fa79e54b4bd007c5c1da6d2717e0e8d5dab9f36063b5b6513c5c"
+        },
+        {
+          "wallMs": 160.16830000000027,
+          "cpuMs": 234,
+          "maxDelayMs": 50.36630000000059,
+          "memoryQueries": 0,
+          "publicationIO": {
+            "reusedCandidates": 2,
+            "asynchronous": {
+              "files": 1,
+              "bytes": 2302823,
+              "chunkBytes": 262144
+            },
+            "final": {
+              "reads": 7,
+              "bytes": 95470138,
+              "hashes": 7,
+              "maxReadBufferBytes": 262144,
+              "streamedFiles": 7
+            }
+          },
+          "normalizedTextSha256": "84a34c04bed8fa79e54b4bd007c5c1da6d2717e0e8d5dab9f36063b5b6513c5c"
+        },
+        {
+          "wallMs": 179.9423999999999,
+          "cpuMs": 172,
+          "maxDelayMs": 54.161700000000565,
+          "memoryQueries": 0,
+          "publicationIO": {
+            "reusedCandidates": 2,
+            "asynchronous": {
+              "files": 1,
+              "bytes": 2302823,
+              "chunkBytes": 262144
+            },
+            "final": {
+              "reads": 7,
+              "bytes": 95470138,
+              "hashes": 7,
+              "maxReadBufferBytes": 262144,
+              "streamedFiles": 7
+            }
+          },
+          "normalizedTextSha256": "84a34c04bed8fa79e54b4bd007c5c1da6d2717e0e8d5dab9f36063b5b6513c5c"
+        }
+      ],
+      "completed": true,
+      "resource": {
+        "memoryLimitMiB": 3072,
+        "reserveMiB": 4096,
+        "verifiedLimitFlags": 8704,
+        "exitCode": 0,
+        "elapsedSeconds": 7.9136291,
+        "cpuSeconds": 7.609375,
+        "sampledPeakWorkingSetMiB": 123.2265625,
+        "sampledPeakPrivateMiB": 128.6171875,
+        "logicalProcessors": 32,
+        "peakJobMiB": 131.34375,
+        "reason": "completed"
+      }
+    },
+    "cached-thesis-after-2": {
+      "action": "cached",
+      "module": "scripts/smart-build.cjs",
+      "environmentKey": "39887dfaa3d99e294f1202b31e8122043803e5c0d73c0b62bb1b39616d681717",
+      "preparation": {
+        "status": "skipped"
+      },
+      "rows": [
+        {
+          "wallMs": 171.3718,
+          "cpuMs": 188,
+          "maxDelayMs": 46.585800000000006,
+          "memoryQueries": 0,
+          "publicationIO": {
+            "reusedCandidates": 2,
+            "asynchronous": {
+              "files": 1,
+              "bytes": 2302823,
+              "chunkBytes": 262144
+            },
+            "final": {
+              "reads": 7,
+              "bytes": 95470138,
+              "hashes": 7,
+              "maxReadBufferBytes": 262144,
+              "streamedFiles": 7
+            }
+          },
+          "normalizedTextSha256": "84a34c04bed8fa79e54b4bd007c5c1da6d2717e0e8d5dab9f36063b5b6513c5c"
+        },
+        {
+          "wallMs": 171.21180000000004,
+          "cpuMs": 171,
+          "maxDelayMs": 46.14229999999998,
+          "memoryQueries": 0,
+          "publicationIO": {
+            "reusedCandidates": 2,
+            "asynchronous": {
+              "files": 1,
+              "bytes": 2302823,
+              "chunkBytes": 262144
+            },
+            "final": {
+              "reads": 7,
+              "bytes": 95470138,
+              "hashes": 7,
+              "maxReadBufferBytes": 262144,
+              "streamedFiles": 7
+            }
+          },
+          "normalizedTextSha256": "84a34c04bed8fa79e54b4bd007c5c1da6d2717e0e8d5dab9f36063b5b6513c5c"
+        },
+        {
+          "wallMs": 185.93269999999984,
+          "cpuMs": 188,
+          "maxDelayMs": 45.86569999999983,
+          "memoryQueries": 0,
+          "publicationIO": {
+            "reusedCandidates": 2,
+            "asynchronous": {
+              "files": 1,
+              "bytes": 2302823,
+              "chunkBytes": 262144
+            },
+            "final": {
+              "reads": 7,
+              "bytes": 95470138,
+              "hashes": 7,
+              "maxReadBufferBytes": 262144,
+              "streamedFiles": 7
+            }
+          },
+          "normalizedTextSha256": "84a34c04bed8fa79e54b4bd007c5c1da6d2717e0e8d5dab9f36063b5b6513c5c"
+        },
+        {
+          "wallMs": 167.40869999999995,
+          "cpuMs": 203,
+          "maxDelayMs": 43.21130000000085,
+          "memoryQueries": 0,
+          "publicationIO": {
+            "reusedCandidates": 2,
+            "asynchronous": {
+              "files": 1,
+              "bytes": 2302823,
+              "chunkBytes": 262144
+            },
+            "final": {
+              "reads": 7,
+              "bytes": 95470138,
+              "hashes": 7,
+              "maxReadBufferBytes": 262144,
+              "streamedFiles": 7
+            }
+          },
+          "normalizedTextSha256": "84a34c04bed8fa79e54b4bd007c5c1da6d2717e0e8d5dab9f36063b5b6513c5c"
+        },
+        {
+          "wallMs": 176.09140000000025,
+          "cpuMs": 172,
+          "maxDelayMs": 51.111299999999574,
+          "memoryQueries": 0,
+          "publicationIO": {
+            "reusedCandidates": 2,
+            "asynchronous": {
+              "files": 1,
+              "bytes": 2302823,
+              "chunkBytes": 262144
+            },
+            "final": {
+              "reads": 7,
+              "bytes": 95470138,
+              "hashes": 7,
+              "maxReadBufferBytes": 262144,
+              "streamedFiles": 7
+            }
+          },
+          "normalizedTextSha256": "84a34c04bed8fa79e54b4bd007c5c1da6d2717e0e8d5dab9f36063b5b6513c5c"
+        }
+      ],
+      "completed": true,
+      "resource": {
+        "memoryLimitMiB": 3072,
+        "reserveMiB": 4096,
+        "verifiedLimitFlags": 8704,
+        "exitCode": 0,
+        "elapsedSeconds": 8.0919808,
+        "cpuSeconds": 7.671875,
+        "sampledPeakWorkingSetMiB": 123.78515625,
+        "sampledPeakPrivateMiB": 129.23828125,
+        "logicalProcessors": 32,
+        "peakJobMiB": 130.58984375,
+        "reason": "completed"
+      }
+    },
+    "cached-assets-before-1": {
+      "action": "cached",
+      "module": ".runtime/hm-baseline/scripts/smart-build.cjs",
+      "environmentKey": "39887dfaa3d99e294f1202b31e8122043803e5c0d73c0b62bb1b39616d681717",
+      "preparation": {
+        "status": "skipped"
+      },
+      "rows": [
+        {
+          "wallMs": 101.9151,
+          "cpuMs": 94,
+          "maxDelayMs": 13.630500000000012,
+          "memoryQueries": 0,
+          "publicationIO": {
+            "asynchronous": {
+              "files": 3,
+              "bytes": 4443,
+              "chunkBytes": 262144
+            },
+            "final": {
+              "reads": 7,
+              "bytes": 12291,
+              "hashes": 7,
+              "maxReadBufferBytes": 262144,
+              "streamedFiles": 7
+            }
+          },
+          "normalizedTextSha256": "3fd4388ef5c1dcec66f4dbc496b3cd2418a65d3096032f773733b1ae3ace0c79"
+        },
+        {
+          "wallMs": 96.86990000000003,
+          "cpuMs": 125,
+          "maxDelayMs": 13.838400000000036,
+          "memoryQueries": 0,
+          "publicationIO": {
+            "asynchronous": {
+              "files": 3,
+              "bytes": 4443,
+              "chunkBytes": 262144
+            },
+            "final": {
+              "reads": 7,
+              "bytes": 12291,
+              "hashes": 7,
+              "maxReadBufferBytes": 262144,
+              "streamedFiles": 7
+            }
+          },
+          "normalizedTextSha256": "3fd4388ef5c1dcec66f4dbc496b3cd2418a65d3096032f773733b1ae3ace0c79"
+        },
+        {
+          "wallMs": 98.74349999999993,
+          "cpuMs": 108,
+          "maxDelayMs": 14.322399999999902,
+          "memoryQueries": 0,
+          "publicationIO": {
+            "asynchronous": {
+              "files": 3,
+              "bytes": 4443,
+              "chunkBytes": 262144
+            },
+            "final": {
+              "reads": 7,
+              "bytes": 12291,
+              "hashes": 7,
+              "maxReadBufferBytes": 262144,
+              "streamedFiles": 7
+            }
+          },
+          "normalizedTextSha256": "3fd4388ef5c1dcec66f4dbc496b3cd2418a65d3096032f773733b1ae3ace0c79"
+        },
+        {
+          "wallMs": 101.86970000000008,
+          "cpuMs": 95,
+          "maxDelayMs": 13.936599999999999,
+          "memoryQueries": 0,
+          "publicationIO": {
+            "asynchronous": {
+              "files": 3,
+              "bytes": 4443,
+              "chunkBytes": 262144
+            },
+            "final": {
+              "reads": 7,
+              "bytes": 12291,
+              "hashes": 7,
+              "maxReadBufferBytes": 262144,
+              "streamedFiles": 7
+            }
+          },
+          "normalizedTextSha256": "3fd4388ef5c1dcec66f4dbc496b3cd2418a65d3096032f773733b1ae3ace0c79"
+        },
+        {
+          "wallMs": 104.47119999999995,
+          "cpuMs": 93,
+          "maxDelayMs": 13.777600000000007,
+          "memoryQueries": 0,
+          "publicationIO": {
+            "asynchronous": {
+              "files": 3,
+              "bytes": 4443,
+              "chunkBytes": 262144
+            },
+            "final": {
+              "reads": 7,
+              "bytes": 12291,
+              "hashes": 7,
+              "maxReadBufferBytes": 262144,
+              "streamedFiles": 7
+            }
+          },
+          "normalizedTextSha256": "3fd4388ef5c1dcec66f4dbc496b3cd2418a65d3096032f773733b1ae3ace0c79"
+        }
+      ],
+      "completed": true,
+      "resource": {
+        "memoryLimitMiB": 3072,
+        "reserveMiB": 4096,
+        "verifiedLimitFlags": 8704,
+        "exitCode": 0,
+        "elapsedSeconds": 1.1215078,
+        "cpuSeconds": 0.875,
+        "sampledPeakWorkingSetMiB": 71.7734375,
+        "sampledPeakPrivateMiB": 82.80078125,
+        "logicalProcessors": 32,
+        "peakJobMiB": 86.25390625,
+        "reason": "completed"
+      }
+    },
+    "cached-assets-before-2": {
+      "action": "cached",
+      "module": ".runtime/hm-baseline/scripts/smart-build.cjs",
+      "environmentKey": "39887dfaa3d99e294f1202b31e8122043803e5c0d73c0b62bb1b39616d681717",
+      "preparation": {
+        "status": "skipped"
+      },
+      "rows": [
+        {
+          "wallMs": 101.5986,
+          "cpuMs": 110,
+          "maxDelayMs": 14.462900000000019,
+          "memoryQueries": 0,
+          "publicationIO": {
+            "asynchronous": {
+              "files": 3,
+              "bytes": 4443,
+              "chunkBytes": 262144
+            },
+            "final": {
+              "reads": 7,
+              "bytes": 12291,
+              "hashes": 7,
+              "maxReadBufferBytes": 262144,
+              "streamedFiles": 7
+            }
+          },
+          "normalizedTextSha256": "3fd4388ef5c1dcec66f4dbc496b3cd2418a65d3096032f773733b1ae3ace0c79"
+        },
+        {
+          "wallMs": 97.4017,
+          "cpuMs": 94,
+          "maxDelayMs": 15.177999999999997,
+          "memoryQueries": 0,
+          "publicationIO": {
+            "asynchronous": {
+              "files": 3,
+              "bytes": 4443,
+              "chunkBytes": 262144
+            },
+            "final": {
+              "reads": 7,
+              "bytes": 12291,
+              "hashes": 7,
+              "maxReadBufferBytes": 262144,
+              "streamedFiles": 7
+            }
+          },
+          "normalizedTextSha256": "3fd4388ef5c1dcec66f4dbc496b3cd2418a65d3096032f773733b1ae3ace0c79"
+        },
+        {
+          "wallMs": 96.76520000000005,
+          "cpuMs": 93,
+          "maxDelayMs": 14.603600000000029,
+          "memoryQueries": 0,
+          "publicationIO": {
+            "asynchronous": {
+              "files": 3,
+              "bytes": 4443,
+              "chunkBytes": 262144
+            },
+            "final": {
+              "reads": 7,
+              "bytes": 12291,
+              "hashes": 7,
+              "maxReadBufferBytes": 262144,
+              "streamedFiles": 7
+            }
+          },
+          "normalizedTextSha256": "3fd4388ef5c1dcec66f4dbc496b3cd2418a65d3096032f773733b1ae3ace0c79"
+        },
+        {
+          "wallMs": 94.8818,
+          "cpuMs": 94,
+          "maxDelayMs": 14.3442,
+          "memoryQueries": 0,
+          "publicationIO": {
+            "asynchronous": {
+              "files": 3,
+              "bytes": 4443,
+              "chunkBytes": 262144
+            },
+            "final": {
+              "reads": 7,
+              "bytes": 12291,
+              "hashes": 7,
+              "maxReadBufferBytes": 262144,
+              "streamedFiles": 7
+            }
+          },
+          "normalizedTextSha256": "3fd4388ef5c1dcec66f4dbc496b3cd2418a65d3096032f773733b1ae3ace0c79"
+        },
+        {
+          "wallMs": 107.34339999999997,
+          "cpuMs": 109,
+          "maxDelayMs": 14.834699999999998,
+          "memoryQueries": 0,
+          "publicationIO": {
+            "asynchronous": {
+              "files": 3,
+              "bytes": 4443,
+              "chunkBytes": 262144
+            },
+            "final": {
+              "reads": 7,
+              "bytes": 12291,
+              "hashes": 7,
+              "maxReadBufferBytes": 262144,
+              "streamedFiles": 7
+            }
+          },
+          "normalizedTextSha256": "3fd4388ef5c1dcec66f4dbc496b3cd2418a65d3096032f773733b1ae3ace0c79"
+        }
+      ],
+      "completed": true,
+      "resource": {
+        "memoryLimitMiB": 3072,
+        "reserveMiB": 4096,
+        "verifiedLimitFlags": 8704,
+        "exitCode": 0,
+        "elapsedSeconds": 1.1586439,
+        "cpuSeconds": 0.8125,
+        "sampledPeakWorkingSetMiB": 65.09765625,
+        "sampledPeakPrivateMiB": 81.76171875,
+        "logicalProcessors": 32,
+        "peakJobMiB": 86.24609375,
+        "reason": "completed"
+      }
+    },
+    "cached-assets-after-1": {
+      "action": "cached",
+      "module": "scripts/smart-build.cjs",
+      "environmentKey": "39887dfaa3d99e294f1202b31e8122043803e5c0d73c0b62bb1b39616d681717",
+      "preparation": {
+        "status": "skipped"
+      },
+      "rows": [
+        {
+          "wallMs": 102.0601,
+          "cpuMs": 109,
+          "maxDelayMs": 14.308999999999969,
+          "memoryQueries": 0,
+          "publicationIO": {
+            "reusedCandidates": 2,
+            "asynchronous": {
+              "files": 1,
+              "bytes": 523,
+              "chunkBytes": 262144
+            },
+            "final": {
+              "reads": 7,
+              "bytes": 12291,
+              "hashes": 7,
+              "maxReadBufferBytes": 262144,
+              "streamedFiles": 7
+            }
+          },
+          "normalizedTextSha256": "3fd4388ef5c1dcec66f4dbc496b3cd2418a65d3096032f773733b1ae3ace0c79"
+        },
+        {
+          "wallMs": 96.15249999999997,
+          "cpuMs": 94,
+          "maxDelayMs": 13.894800000000032,
+          "memoryQueries": 0,
+          "publicationIO": {
+            "reusedCandidates": 2,
+            "asynchronous": {
+              "files": 1,
+              "bytes": 523,
+              "chunkBytes": 262144
+            },
+            "final": {
+              "reads": 7,
+              "bytes": 12291,
+              "hashes": 7,
+              "maxReadBufferBytes": 262144,
+              "streamedFiles": 7
+            }
+          },
+          "normalizedTextSha256": "3fd4388ef5c1dcec66f4dbc496b3cd2418a65d3096032f773733b1ae3ace0c79"
+        },
+        {
+          "wallMs": 100.7432,
+          "cpuMs": 94,
+          "maxDelayMs": 14.359699999999975,
+          "memoryQueries": 0,
+          "publicationIO": {
+            "reusedCandidates": 2,
+            "asynchronous": {
+              "files": 1,
+              "bytes": 523,
+              "chunkBytes": 262144
+            },
+            "final": {
+              "reads": 7,
+              "bytes": 12291,
+              "hashes": 7,
+              "maxReadBufferBytes": 262144,
+              "streamedFiles": 7
+            }
+          },
+          "normalizedTextSha256": "3fd4388ef5c1dcec66f4dbc496b3cd2418a65d3096032f773733b1ae3ace0c79"
+        },
+        {
+          "wallMs": 97.76490000000001,
+          "cpuMs": 94,
+          "maxDelayMs": 15.250300000000038,
+          "memoryQueries": 0,
+          "publicationIO": {
+            "reusedCandidates": 2,
+            "asynchronous": {
+              "files": 1,
+              "bytes": 523,
+              "chunkBytes": 262144
+            },
+            "final": {
+              "reads": 7,
+              "bytes": 12291,
+              "hashes": 7,
+              "maxReadBufferBytes": 262144,
+              "streamedFiles": 7
+            }
+          },
+          "normalizedTextSha256": "3fd4388ef5c1dcec66f4dbc496b3cd2418a65d3096032f773733b1ae3ace0c79"
+        },
+        {
+          "wallMs": 94.9799999999999,
+          "cpuMs": 93,
+          "maxDelayMs": 14.266300000000001,
+          "memoryQueries": 0,
+          "publicationIO": {
+            "reusedCandidates": 2,
+            "asynchronous": {
+              "files": 1,
+              "bytes": 523,
+              "chunkBytes": 262144
+            },
+            "final": {
+              "reads": 7,
+              "bytes": 12291,
+              "hashes": 7,
+              "maxReadBufferBytes": 262144,
+              "streamedFiles": 7
+            }
+          },
+          "normalizedTextSha256": "3fd4388ef5c1dcec66f4dbc496b3cd2418a65d3096032f773733b1ae3ace0c79"
+        }
+      ],
+      "completed": true,
+      "resource": {
+        "memoryLimitMiB": 3072,
+        "reserveMiB": 4096,
+        "verifiedLimitFlags": 8704,
+        "exitCode": 0,
+        "elapsedSeconds": 1.1178059999999999,
+        "cpuSeconds": 0.8125,
+        "sampledPeakWorkingSetMiB": 71.77734375,
+        "sampledPeakPrivateMiB": 82.3828125,
+        "logicalProcessors": 32,
+        "peakJobMiB": 85.65625,
+        "reason": "completed"
+      }
+    },
+    "cached-assets-after-2": {
+      "action": "cached",
+      "module": "scripts/smart-build.cjs",
+      "environmentKey": "39887dfaa3d99e294f1202b31e8122043803e5c0d73c0b62bb1b39616d681717",
+      "preparation": {
+        "status": "skipped"
+      },
+      "rows": [
+        {
+          "wallMs": 103.41559999999998,
+          "cpuMs": 110,
+          "maxDelayMs": 14.51939999999999,
+          "memoryQueries": 0,
+          "publicationIO": {
+            "reusedCandidates": 2,
+            "asynchronous": {
+              "files": 1,
+              "bytes": 523,
+              "chunkBytes": 262144
+            },
+            "final": {
+              "reads": 7,
+              "bytes": 12291,
+              "hashes": 7,
+              "maxReadBufferBytes": 262144,
+              "streamedFiles": 7
+            }
+          },
+          "normalizedTextSha256": "3fd4388ef5c1dcec66f4dbc496b3cd2418a65d3096032f773733b1ae3ace0c79"
+        },
+        {
+          "wallMs": 102.86430000000001,
+          "cpuMs": 109,
+          "maxDelayMs": 13.436599999999999,
+          "memoryQueries": 0,
+          "publicationIO": {
+            "reusedCandidates": 2,
+            "asynchronous": {
+              "files": 1,
+              "bytes": 523,
+              "chunkBytes": 262144
+            },
+            "final": {
+              "reads": 7,
+              "bytes": 12291,
+              "hashes": 7,
+              "maxReadBufferBytes": 262144,
+              "streamedFiles": 7
+            }
+          },
+          "normalizedTextSha256": "3fd4388ef5c1dcec66f4dbc496b3cd2418a65d3096032f773733b1ae3ace0c79"
+        },
+        {
+          "wallMs": 96.61500000000001,
+          "cpuMs": 94,
+          "maxDelayMs": 15.413499999999999,
+          "memoryQueries": 0,
+          "publicationIO": {
+            "reusedCandidates": 2,
+            "asynchronous": {
+              "files": 1,
+              "bytes": 523,
+              "chunkBytes": 262144
+            },
+            "final": {
+              "reads": 7,
+              "bytes": 12291,
+              "hashes": 7,
+              "maxReadBufferBytes": 262144,
+              "streamedFiles": 7
+            }
+          },
+          "normalizedTextSha256": "3fd4388ef5c1dcec66f4dbc496b3cd2418a65d3096032f773733b1ae3ace0c79"
+        },
+        {
+          "wallMs": 95.71569999999997,
+          "cpuMs": 94,
+          "maxDelayMs": 15.257499999999936,
+          "memoryQueries": 0,
+          "publicationIO": {
+            "reusedCandidates": 2,
+            "asynchronous": {
+              "files": 1,
+              "bytes": 523,
+              "chunkBytes": 262144
+            },
+            "final": {
+              "reads": 7,
+              "bytes": 12291,
+              "hashes": 7,
+              "maxReadBufferBytes": 262144,
+              "streamedFiles": 7
+            }
+          },
+          "normalizedTextSha256": "3fd4388ef5c1dcec66f4dbc496b3cd2418a65d3096032f773733b1ae3ace0c79"
+        },
+        {
+          "wallMs": 99.99330000000009,
+          "cpuMs": 93,
+          "maxDelayMs": 14.473899999999958,
+          "memoryQueries": 0,
+          "publicationIO": {
+            "reusedCandidates": 2,
+            "asynchronous": {
+              "files": 1,
+              "bytes": 523,
+              "chunkBytes": 262144
+            },
+            "final": {
+              "reads": 7,
+              "bytes": 12291,
+              "hashes": 7,
+              "maxReadBufferBytes": 262144,
+              "streamedFiles": 7
+            }
+          },
+          "normalizedTextSha256": "3fd4388ef5c1dcec66f4dbc496b3cd2418a65d3096032f773733b1ae3ace0c79"
+        }
+      ],
+      "completed": true,
+      "resource": {
+        "memoryLimitMiB": 3072,
+        "reserveMiB": 4096,
+        "verifiedLimitFlags": 8704,
+        "exitCode": 0,
+        "elapsedSeconds": 1.1376180999999999,
+        "cpuSeconds": 0.8125,
+        "sampledPeakWorkingSetMiB": 65.203125,
+        "sampledPeakPrivateMiB": 81.78125,
+        "logicalProcessors": 32,
+        "peakJobMiB": 85.6953125,
+        "reason": "completed"
+      }
+    },
+    "preview-before-1": {
+      "action": "preview",
+      "module": ".runtime/hm-baseline/scripts/smart-build.cjs",
+      "environmentKey": "39887dfaa3d99e294f1202b31e8122043803e5c0d73c0b62bb1b39616d681717",
+      "preparation": {
+        "status": "built"
+      },
+      "warm": {
+        "status": "warmup-ready",
+        "timings": {
+          "snapshotMs": 8.857300000000123,
+          "engineStartMs": 32.66690000000017,
+          "lifecycle": {
+            "action": "started",
+            "reasons": [
+              "no-resident-engine"
+            ],
+            "changedFiles": []
+          },
+          "syncMs": 0.023400000000037835,
+          "compileMs": 177.34720000000016,
+          "settleMs": 13.34479999999985
+        }
+      },
+      "rows": [
+        {
+          "wallMs": 229.7736,
+          "cpuMs": 16,
+          "maxDelayMs": 15.06309999999985,
+          "memoryQueries": 0,
+          "normalizedTextSha256": "1c16ecfaa08410384cb0444a5cab5d0f37ec66c31876bcc44cac0d9d490a066b"
+        },
+        {
+          "wallMs": 227.86979999999994,
+          "cpuMs": 15,
+          "maxDelayMs": 15.206000000000131,
+          "memoryQueries": 0,
+          "normalizedTextSha256": "1c16ecfaa08410384cb0444a5cab5d0f37ec66c31876bcc44cac0d9d490a066b"
+        },
+        {
+          "wallMs": 204.59619999999995,
+          "cpuMs": 64,
+          "maxDelayMs": 14.271200000000135,
+          "memoryQueries": 0,
+          "normalizedTextSha256": "1c16ecfaa08410384cb0444a5cab5d0f37ec66c31876bcc44cac0d9d490a066b"
+        },
+        {
+          "wallMs": 238.54369999999972,
+          "cpuMs": 31,
+          "maxDelayMs": 14.104100000000017,
+          "memoryQueries": 0,
+          "normalizedTextSha256": "1c16ecfaa08410384cb0444a5cab5d0f37ec66c31876bcc44cac0d9d490a066b"
+        },
+        {
+          "wallMs": 210.54069999999956,
+          "cpuMs": 15,
+          "maxDelayMs": 13.942199999999957,
+          "memoryQueries": 0,
+          "normalizedTextSha256": "1c16ecfaa08410384cb0444a5cab5d0f37ec66c31876bcc44cac0d9d490a066b"
+        }
+      ],
+      "completed": true,
+      "resource": {
+        "memoryLimitMiB": 3072,
+        "reserveMiB": 4096,
+        "verifiedLimitFlags": 8704,
+        "exitCode": 0,
+        "elapsedSeconds": 4.3149342,
+        "cpuSeconds": 3.890625,
+        "sampledPeakWorkingSetMiB": 227.2265625,
+        "sampledPeakPrivateMiB": 362.2734375,
+        "logicalProcessors": 32,
+        "peakJobMiB": 435.015625,
+        "reason": "completed"
+      }
+    },
+    "preview-before-2": {
+      "action": "preview",
+      "module": ".runtime/hm-baseline/scripts/smart-build.cjs",
+      "environmentKey": "39887dfaa3d99e294f1202b31e8122043803e5c0d73c0b62bb1b39616d681717",
+      "preparation": {
+        "status": "built"
+      },
+      "warm": {
+        "status": "warmup-ready",
+        "timings": {
+          "snapshotMs": 8.545399999999972,
+          "engineStartMs": 33.445199999999886,
+          "lifecycle": {
+            "action": "started",
+            "reasons": [
+              "no-resident-engine"
+            ],
+            "changedFiles": []
+          },
+          "syncMs": 0.022200000000111686,
+          "compileMs": 202.33280000000013,
+          "settleMs": 14.14260000000013
+        }
+      },
+      "rows": [
+        {
+          "wallMs": 207.51530000000002,
+          "cpuMs": 31,
+          "maxDelayMs": 14.284099999999853,
+          "memoryQueries": 0,
+          "normalizedTextSha256": "1c16ecfaa08410384cb0444a5cab5d0f37ec66c31876bcc44cac0d9d490a066b"
+        },
+        {
+          "wallMs": 205.35580000000027,
+          "cpuMs": 47,
+          "maxDelayMs": 14.778600000000097,
+          "memoryQueries": 0,
+          "normalizedTextSha256": "1c16ecfaa08410384cb0444a5cab5d0f37ec66c31876bcc44cac0d9d490a066b"
+        },
+        {
+          "wallMs": 206.2833999999998,
+          "cpuMs": 31,
+          "maxDelayMs": 14.041299999999865,
+          "memoryQueries": 0,
+          "normalizedTextSha256": "1c16ecfaa08410384cb0444a5cab5d0f37ec66c31876bcc44cac0d9d490a066b"
+        },
+        {
+          "wallMs": 209.4964,
+          "cpuMs": 31,
+          "maxDelayMs": 14.182500000000346,
+          "memoryQueries": 0,
+          "normalizedTextSha256": "1c16ecfaa08410384cb0444a5cab5d0f37ec66c31876bcc44cac0d9d490a066b"
+        },
+        {
+          "wallMs": 212.61709999999994,
+          "cpuMs": 47,
+          "maxDelayMs": 14.787399999999707,
+          "memoryQueries": 0,
+          "normalizedTextSha256": "1c16ecfaa08410384cb0444a5cab5d0f37ec66c31876bcc44cac0d9d490a066b"
+        }
+      ],
+      "completed": true,
+      "resource": {
+        "memoryLimitMiB": 3072,
+        "reserveMiB": 4096,
+        "verifiedLimitFlags": 8704,
+        "exitCode": 0,
+        "elapsedSeconds": 3.5521976,
+        "cpuSeconds": 3.359375,
+        "sampledPeakWorkingSetMiB": 223.671875,
+        "sampledPeakPrivateMiB": 362.86328125,
+        "logicalProcessors": 32,
+        "peakJobMiB": 435.5078125,
+        "reason": "completed"
+      }
+    },
+    "preview-after-1": {
+      "action": "preview",
+      "module": "scripts/smart-build.cjs",
+      "environmentKey": "39887dfaa3d99e294f1202b31e8122043803e5c0d73c0b62bb1b39616d681717",
+      "preparation": {
+        "status": "built"
+      },
+      "warm": {
+        "status": "warmup-ready",
+        "timings": {
+          "snapshotMs": 9.385499999999865,
+          "engineStartMs": 34.075799999999845,
+          "memoryChecks": [
+            {
+              "stage": "before-compile",
+              "residentMiB": 112.9140625,
+              "elapsedMs": 101.12260000000015
+            },
+            {
+              "stage": "after-compile",
+              "residentMiB": 225.0078125,
+              "elapsedMs": 22.10699999999997
+            },
+            {
+              "stage": "after-fullPass",
+              "residentMiB": 231.22265625,
+              "elapsedMs": 22.348799999999983
+            }
+          ],
+          "lifecycle": {
+            "action": "started",
+            "reasons": [
+              "no-resident-engine"
+            ],
+            "changedFiles": []
+          },
+          "syncMs": 0.019000000000005457,
+          "compileMs": 129.5521000000001,
+          "settleMs": 37.903999999999996
+        }
+      },
+      "rows": [
+        {
+          "wallMs": 306.1293999999998,
+          "cpuMs": 61,
+          "maxDelayMs": 14.815200000000004,
+          "memoryQueries": 4,
+          "memoryChecks": [
+            {
+              "stage": "before-compile",
+              "residentMiB": 232.1953125,
+              "elapsedMs": 19.890600000000177
+            },
+            {
+              "stage": "after-compile",
+              "residentMiB": 232.8984375,
+              "elapsedMs": 21.520300000000134
+            },
+            {
+              "stage": "after-fullPass",
+              "residentMiB": 233.53515625,
+              "elapsedMs": 21.45149999999967
+            },
+            {
+              "stage": "after-export",
+              "residentMiB": 238.15234375,
+              "elapsedMs": 20.705700000000434
+            }
+          ],
+          "normalizedTextSha256": "1c16ecfaa08410384cb0444a5cab5d0f37ec66c31876bcc44cac0d9d490a066b"
+        },
+        {
+          "wallMs": 293.76009999999997,
+          "cpuMs": 16,
+          "maxDelayMs": 14.581299999999828,
+          "memoryQueries": 4,
+          "memoryChecks": [
+            {
+              "stage": "before-compile",
+              "residentMiB": 239.328125,
+              "elapsedMs": 19.289000000000215
+            },
+            {
+              "stage": "after-compile",
+              "residentMiB": 238.77734375,
+              "elapsedMs": 22.861700000000383
+            },
+            {
+              "stage": "after-fullPass",
+              "residentMiB": 239.625,
+              "elapsedMs": 19.53899999999976
+            },
+            {
+              "stage": "after-export",
+              "residentMiB": 241.8671875,
+              "elapsedMs": 19.897100000000137
+            }
+          ],
+          "normalizedTextSha256": "1c16ecfaa08410384cb0444a5cab5d0f37ec66c31876bcc44cac0d9d490a066b"
+        },
+        {
+          "wallMs": 311.3400999999999,
+          "cpuMs": 31,
+          "maxDelayMs": 14.54260000000022,
+          "memoryQueries": 4,
+          "memoryChecks": [
+            {
+              "stage": "before-compile",
+              "residentMiB": 240.98828125,
+              "elapsedMs": 19.924399999999878
+            },
+            {
+              "stage": "after-compile",
+              "residentMiB": 240.56640625,
+              "elapsedMs": 20.06670000000031
+            },
+            {
+              "stage": "after-fullPass",
+              "residentMiB": 241.21484375,
+              "elapsedMs": 18.461199999999735
+            },
+            {
+              "stage": "after-export",
+              "residentMiB": 243.5859375,
+              "elapsedMs": 27.83600000000024
+            }
+          ],
+          "normalizedTextSha256": "1c16ecfaa08410384cb0444a5cab5d0f37ec66c31876bcc44cac0d9d490a066b"
+        },
+        {
+          "wallMs": 297.72199999999975,
+          "cpuMs": 31,
+          "maxDelayMs": 14.351599999999962,
+          "memoryQueries": 4,
+          "memoryChecks": [
+            {
+              "stage": "before-compile",
+              "residentMiB": 244.49609375,
+              "elapsedMs": 21.631400000000212
+            },
+            {
+              "stage": "after-compile",
+              "residentMiB": 245.14453125,
+              "elapsedMs": 20.262700000000223
+            },
+            {
+              "stage": "after-fullPass",
+              "residentMiB": 245.39453125,
+              "elapsedMs": 18.89740000000029
+            },
+            {
+              "stage": "after-export",
+              "residentMiB": 247.48828125,
+              "elapsedMs": 20.647599999999784
+            }
+          ],
+          "normalizedTextSha256": "1c16ecfaa08410384cb0444a5cab5d0f37ec66c31876bcc44cac0d9d490a066b"
+        },
+        {
+          "wallMs": 289.6635000000001,
+          "cpuMs": 16,
+          "maxDelayMs": 15.190999999999804,
+          "memoryQueries": 4,
+          "memoryChecks": [
+            {
+              "stage": "before-compile",
+              "residentMiB": 248.3828125,
+              "elapsedMs": 20.510299999999916
+            },
+            {
+              "stage": "after-compile",
+              "residentMiB": 248.8984375,
+              "elapsedMs": 23.37310000000025
+            },
+            {
+              "stage": "after-fullPass",
+              "residentMiB": 249.33984375,
+              "elapsedMs": 19.214600000000246
+            },
+            {
+              "stage": "after-export",
+              "residentMiB": 251.53125,
+              "elapsedMs": 20.207100000000082
+            }
+          ],
+          "normalizedTextSha256": "1c16ecfaa08410384cb0444a5cab5d0f37ec66c31876bcc44cac0d9d490a066b"
+        }
+      ],
+      "completed": true,
+      "resource": {
+        "memoryLimitMiB": 3072,
+        "reserveMiB": 4096,
+        "verifiedLimitFlags": 8704,
+        "exitCode": 0,
+        "elapsedSeconds": 4.135713,
+        "cpuSeconds": 3.84375,
+        "sampledPeakWorkingSetMiB": 266.51171875,
+        "sampledPeakPrivateMiB": 363.4765625,
+        "logicalProcessors": 32,
+        "peakJobMiB": 436.078125,
+        "reason": "completed"
+      }
+    },
+    "preview-after-2": {
+      "action": "preview",
+      "module": "scripts/smart-build.cjs",
+      "environmentKey": "39887dfaa3d99e294f1202b31e8122043803e5c0d73c0b62bb1b39616d681717",
+      "preparation": {
+        "status": "built"
+      },
+      "warm": {
+        "status": "warmup-ready",
+        "timings": {
+          "snapshotMs": 8.182800000000043,
+          "engineStartMs": 30.26839999999993,
+          "memoryChecks": [
+            {
+              "stage": "before-compile",
+              "residentMiB": 119.18359375,
+              "elapsedMs": 101.80009999999993
+            },
+            {
+              "stage": "after-compile",
+              "residentMiB": 224.5078125,
+              "elapsedMs": 21.581899999999905
+            },
+            {
+              "stage": "after-fullPass",
+              "residentMiB": 230.65625,
+              "elapsedMs": 23.950399999999945
+            }
+          ],
+          "lifecycle": {
+            "action": "started",
+            "reasons": [
+              "no-resident-engine"
+            ],
+            "changedFiles": []
+          },
+          "syncMs": 0.017800000000079308,
+          "compileMs": 128.91859999999997,
+          "settleMs": 38.86979999999994
+        }
+      },
+      "rows": [
+        {
+          "wallMs": 321.03269999999975,
+          "cpuMs": 94,
+          "maxDelayMs": 14.522300000000087,
+          "memoryQueries": 4,
+          "memoryChecks": [
+            {
+              "stage": "before-compile",
+              "residentMiB": 231.78125,
+              "elapsedMs": 19.82689999999957
+            },
+            {
+              "stage": "after-compile",
+              "residentMiB": 232.3125,
+              "elapsedMs": 19.929699999999684
+            },
+            {
+              "stage": "after-fullPass",
+              "residentMiB": 233.03515625,
+              "elapsedMs": 20.22400000000016
+            },
+            {
+              "stage": "after-export",
+              "residentMiB": 237.390625,
+              "elapsedMs": 24.485599999999977
+            }
+          ],
+          "normalizedTextSha256": "1c16ecfaa08410384cb0444a5cab5d0f37ec66c31876bcc44cac0d9d490a066b"
+        },
+        {
+          "wallMs": 296.5882999999999,
+          "cpuMs": 62,
+          "maxDelayMs": 15.377599999999802,
+          "memoryQueries": 4,
+          "memoryChecks": [
+            {
+              "stage": "before-compile",
+              "residentMiB": 238.46875,
+              "elapsedMs": 22.66280000000006
+            },
+            {
+              "stage": "after-compile",
+              "residentMiB": 238.34375,
+              "elapsedMs": 20.939400000000205
+            },
+            {
+              "stage": "after-fullPass",
+              "residentMiB": 239.0625,
+              "elapsedMs": 20.603100000000268
+            },
+            {
+              "stage": "after-export",
+              "residentMiB": 241.26171875,
+              "elapsedMs": 20.064400000000205
+            }
+          ],
+          "normalizedTextSha256": "1c16ecfaa08410384cb0444a5cab5d0f37ec66c31876bcc44cac0d9d490a066b"
+        },
+        {
+          "wallMs": 294.7365,
+          "cpuMs": 31,
+          "maxDelayMs": 14.534700000000157,
+          "memoryQueries": 4,
+          "memoryChecks": [
+            {
+              "stage": "before-compile",
+              "residentMiB": 240.5390625,
+              "elapsedMs": 21.197299999999814
+            },
+            {
+              "stage": "after-compile",
+              "residentMiB": 240.23046875,
+              "elapsedMs": 20.97460000000001
+            },
+            {
+              "stage": "after-fullPass",
+              "residentMiB": 240.875,
+              "elapsedMs": 20.711499999999887
+            },
+            {
+              "stage": "after-export",
+              "residentMiB": 243.46484375,
+              "elapsedMs": 20.566199999999753
+            }
+          ],
+          "normalizedTextSha256": "1c16ecfaa08410384cb0444a5cab5d0f37ec66c31876bcc44cac0d9d490a066b"
+        },
+        {
+          "wallMs": 282.42589999999973,
+          "cpuMs": 31,
+          "maxDelayMs": 14.406100000000151,
+          "memoryQueries": 4,
+          "memoryChecks": [
+            {
+              "stage": "before-compile",
+              "residentMiB": 244.19921875,
+              "elapsedMs": 20.635099999999966
+            },
+            {
+              "stage": "after-compile",
+              "residentMiB": 243.78515625,
+              "elapsedMs": 20.260600000000068
+            },
+            {
+              "stage": "after-fullPass",
+              "residentMiB": 244.06640625,
+              "elapsedMs": 18.08069999999998
+            },
+            {
+              "stage": "after-export",
+              "residentMiB": 246.2890625,
+              "elapsedMs": 20.169200000000274
+            }
+          ],
+          "normalizedTextSha256": "1c16ecfaa08410384cb0444a5cab5d0f37ec66c31876bcc44cac0d9d490a066b"
+        },
+        {
+          "wallMs": 304.9081000000001,
+          "cpuMs": 47,
+          "maxDelayMs": 13.955800000000181,
+          "memoryQueries": 4,
+          "memoryChecks": [
+            {
+              "stage": "before-compile",
+              "residentMiB": 247.21484375,
+              "elapsedMs": 19.30410000000029
+            },
+            {
+              "stage": "after-compile",
+              "residentMiB": 247.33203125,
+              "elapsedMs": 20.438000000000102
+            },
+            {
+              "stage": "after-fullPass",
+              "residentMiB": 247.39453125,
+              "elapsedMs": 21.028800000000047
+            },
+            {
+              "stage": "after-export",
+              "residentMiB": 250.2265625,
+              "elapsedMs": 20.641999999999825
+            }
+          ],
+          "normalizedTextSha256": "1c16ecfaa08410384cb0444a5cab5d0f37ec66c31876bcc44cac0d9d490a066b"
+        }
+      ],
+      "completed": true,
+      "resource": {
+        "memoryLimitMiB": 3072,
+        "reserveMiB": 4096,
+        "verifiedLimitFlags": 8704,
+        "exitCode": 0,
+        "elapsedSeconds": 4.0703602,
+        "cpuSeconds": 3.71875,
+        "sampledPeakWorkingSetMiB": 269.41015625,
+        "sampledPeakPrivateMiB": 288.7109375,
+        "logicalProcessors": 32,
+        "peakJobMiB": 435.796875,
+        "reason": "completed"
+      }
+    }
+  },
+  "memory": {
+    "rows": [
+      {
+        "case": "persistent-sampler-lifecycle",
+        "samplerMiB": 17.51953125,
+        "oneProcessReused": true,
+        "recovers": true
+      },
+      {
+        "case": "forced-refresh-and-invalid-sample",
+        "cachedQueries": 1,
+        "forcedQueries": 1,
+        "invalidCleared": true
+      },
+      {
+        "case": "growth-after-compile",
+        "queries": 2,
+        "ops": [
+          "compile"
+        ],
+        "reason": "preview-memory-budget",
+        "nativeFallback": true,
+        "oldPreviewPreserved": true
+      },
+      {
+        "case": "growth-after-fullPass",
+        "queries": 3,
+        "ops": [
+          "compile",
+          "fullPass"
+        ],
+        "reason": "preview-memory-budget",
+        "nativeFallback": true,
+        "oldPreviewPreserved": true
+      },
+      {
+        "case": "growth-after-export",
+        "queries": 4,
+        "ops": [
+          "compile",
+          "fullPass",
+          "export"
+        ],
+        "reason": "preview-memory-budget",
+        "nativeFallback": true,
+        "oldPreviewPreserved": true
+      },
+      {
+        "case": "unavailable-sample-cools-down",
+        "reason": "preview-memory-unavailable",
+        "retryAfterMs": 300000,
+        "permanentDisabled": false
+      },
+      {
+        "case": "closed-engine-pipe",
+        "hostSurvived": true,
+        "samplerClosed": true
+      }
+    ]
+  },
+  "publication": {
+    "rows": [
+      {
+        "case": "entry-digests-reused",
+        "candidates": 2,
+        "asynchronousFiles": 1
+      },
+      {
+        "case": "entry-candidates-revalidated",
+        "preserved": true
+      },
+      {
+        "case": "source-changed",
+        "preserved": true
+      },
+      {
+        "case": "native-changed",
+        "preserved": true
+      },
+      {
+        "case": "staged-pdf-changed",
+        "preserved": true
+      },
+      {
+        "case": "staged-synctex-changed",
+        "preserved": true
+      },
+      {
+        "case": "mapped-cache-changed",
+        "preserved": true
+      },
+      {
+        "case": "invalid-pdf",
+        "preserved": true
+      },
+      {
+        "case": "hinted-same-mtime-pdf-repair",
+        "repaired": true
+      },
+      {
+        "case": "hinted-same-mtime-synctex-repair",
+        "repaired": true
+      },
+      {
+        "case": "hint-repair-rechecks-sources",
+        "preserved": true
+      },
+      {
+        "case": "recovery",
+        "publication": {
+          "mapping": "reused",
+          "pdf": "reused",
+          "synctex": "written",
+          "mtimeRefreshed": false
+        },
+        "io": {
+          "reusedCandidates": 0,
+          "asynchronous": {
+            "files": 3,
+            "bytes": 4086,
+            "chunkBytes": 262144
+          },
+          "final": {
+            "reads": 10,
+            "bytes": 15298,
+            "hashes": 10,
+            "maxReadBufferBytes": 262144,
+            "streamedFiles": 10
+          }
+        }
+      }
+    ]
+  },
+  "checks": {
+    "four-inputs-job": {
+      "memoryLimitMiB": 3072,
+      "reserveMiB": 4096,
+      "verifiedLimitFlags": 8704,
+      "exitCode": 0,
+      "elapsedSeconds": 8.7144926,
+      "cpuSeconds": 8.515625,
+      "sampledPeakWorkingSetMiB": 326.875,
+      "sampledPeakPrivateMiB": 433.92578125,
+      "logicalProcessors": 32,
+      "peakJobMiB": 459.69921875,
+      "reason": "completed"
+    },
+    "four-burst-job": {
+      "memoryLimitMiB": 3072,
+      "reserveMiB": 4096,
+      "verifiedLimitFlags": 8704,
+      "exitCode": 0,
+      "elapsedSeconds": 5.387275499999999,
+      "cpuSeconds": 4.796875,
+      "sampledPeakWorkingSetMiB": 332.828125,
+      "sampledPeakPrivateMiB": 440.50390625,
+      "logicalProcessors": 32,
+      "peakJobMiB": 440.5390625,
+      "reason": "completed"
+    },
+    "four-retry-job": {
+      "memoryLimitMiB": 3072,
+      "reserveMiB": 4096,
+      "verifiedLimitFlags": 8704,
+      "exitCode": 0,
+      "elapsedSeconds": 9.970163399999999,
+      "cpuSeconds": 2.90625,
+      "sampledPeakWorkingSetMiB": 256.51171875,
+      "sampledPeakPrivateMiB": 274.28125,
+      "logicalProcessors": 32,
+      "peakJobMiB": 435.6171875,
+      "reason": "completed"
+    },
+    "stale-preview-job": {
+      "memoryLimitMiB": 3072,
+      "reserveMiB": 4096,
+      "verifiedLimitFlags": 8704,
+      "exitCode": 0,
+      "elapsedSeconds": 14.3163355,
+      "cpuSeconds": 13.859375,
+      "sampledPeakWorkingSetMiB": 335.12890625,
+      "sampledPeakPrivateMiB": 440.6015625,
+      "logicalProcessors": 32,
+      "peakJobMiB": 440.984375,
+      "reason": "completed"
+    },
+    "project-preparation-job": {
+      "memoryLimitMiB": 3072,
+      "reserveMiB": 4096,
+      "verifiedLimitFlags": 8704,
+      "exitCode": 0,
+      "elapsedSeconds": 15.5187925,
+      "cpuSeconds": 15.53125,
+      "sampledPeakWorkingSetMiB": 331.8984375,
+      "sampledPeakPrivateMiB": 436.26953125,
+      "logicalProcessors": 32,
+      "peakJobMiB": 436.40234375,
+      "reason": "completed"
+    },
+    "io-worker-job": {
+      "memoryLimitMiB": 3072,
+      "reserveMiB": 4096,
+      "verifiedLimitFlags": 8704,
+      "exitCode": 0,
+      "elapsedSeconds": 2.734521,
+      "cpuSeconds": 0.546875,
+      "sampledPeakWorkingSetMiB": 190.64453125,
+      "sampledPeakPrivateMiB": 176.38671875,
+      "logicalProcessors": 32,
+      "peakJobMiB": 184.4296875,
+      "reason": "completed"
+    },
+    "warmup-preflight-job": {
+      "memoryLimitMiB": 3072,
+      "reserveMiB": 4096,
+      "verifiedLimitFlags": 8704,
+      "exitCode": 0,
+      "elapsedSeconds": 4.0090471999999995,
+      "cpuSeconds": 4.109375,
+      "sampledPeakWorkingSetMiB": 232.8984375,
+      "sampledPeakPrivateMiB": 247.74609375,
+      "logicalProcessors": 32,
+      "peakJobMiB": 447.64453125,
+      "reason": "completed"
+    },
+    "warmup-deadline-job": {
+      "memoryLimitMiB": 3072,
+      "reserveMiB": 4096,
+      "verifiedLimitFlags": 8704,
+      "exitCode": 0,
+      "elapsedSeconds": 0.4953374,
+      "cpuSeconds": 0.21875,
+      "sampledPeakWorkingSetMiB": 56.109375,
+      "sampledPeakPrivateMiB": 43.1328125,
+      "logicalProcessors": 32,
+      "peakJobMiB": 43.1328125,
+      "reason": "completed"
+    },
+    "io-pipe-job": {
+      "memoryLimitMiB": 3072,
+      "reserveMiB": 4096,
+      "verifiedLimitFlags": 8704,
+      "exitCode": 0,
+      "elapsedSeconds": 2.1668065999999997,
+      "cpuSeconds": 1.859375,
+      "sampledPeakWorkingSetMiB": 355.1796875,
+      "sampledPeakPrivateMiB": 466.5625,
+      "logicalProcessors": 32,
+      "peakJobMiB": 468.33984375,
+      "reason": "completed"
+    },
+    "publication-io-job": {
+      "memoryLimitMiB": 3072,
+      "reserveMiB": 4096,
+      "verifiedLimitFlags": 8704,
+      "exitCode": 0,
+      "elapsedSeconds": 1.8728106,
+      "cpuSeconds": 1.78125,
+      "sampledPeakWorkingSetMiB": 209.58203125,
+      "sampledPeakPrivateMiB": 360.109375,
+      "logicalProcessors": 32,
+      "peakJobMiB": 432.734375,
+      "reason": "completed"
+    },
+    "preview-stage-job": {
+      "memoryLimitMiB": 3072,
+      "reserveMiB": 4096,
+      "verifiedLimitFlags": 8704,
+      "exitCode": 0,
+      "elapsedSeconds": 2.4703158999999997,
+      "cpuSeconds": 2.59375,
+      "sampledPeakWorkingSetMiB": 247.2734375,
+      "sampledPeakPrivateMiB": 364.03515625,
+      "logicalProcessors": 32,
+      "peakJobMiB": 436.68359375,
+      "reason": "completed"
+    },
+    "memory-guard-job": {
+      "memoryLimitMiB": 3072,
+      "reserveMiB": 4096,
+      "verifiedLimitFlags": 8704,
+      "exitCode": 0,
+      "elapsedSeconds": 19.020760499999998,
+      "cpuSeconds": 18.8125,
+      "sampledPeakWorkingSetMiB": 333.31640625,
+      "sampledPeakPrivateMiB": 437.28125,
+      "logicalProcessors": 32,
+      "peakJobMiB": 439.73046875,
+      "reason": "completed"
+    },
+    "test-build": {
+      "memoryLimitMiB": 4096,
+      "reserveMiB": 4096,
+      "verifiedLimitFlags": 8704,
+      "exitCode": 0,
+      "elapsedSeconds": 69.9888726,
+      "cpuSeconds": 68.328125,
+      "sampledPeakWorkingSetMiB": 538.03125,
+      "sampledPeakPrivateMiB": 647.828125,
+      "logicalProcessors": 32,
+      "peakJobMiB": 648.43359375,
+      "reason": "completed"
+    },
+    "test-service": {
+      "memoryLimitMiB": 4096,
+      "reserveMiB": 4096,
+      "verifiedLimitFlags": 8704,
+      "exitCode": 0,
+      "elapsedSeconds": 7.063007799999999,
+      "cpuSeconds": 5.140625,
+      "sampledPeakWorkingSetMiB": 334.9296875,
+      "sampledPeakPrivateMiB": 428.8046875,
+      "logicalProcessors": 32,
+      "peakJobMiB": 435.0078125,
+      "reason": "completed"
+    },
+    "test-watch": {
+      "memoryLimitMiB": 4096,
+      "reserveMiB": 4096,
+      "verifiedLimitFlags": 8704,
+      "exitCode": 0,
+      "elapsedSeconds": 7.8924981,
+      "cpuSeconds": 4.59375,
+      "sampledPeakWorkingSetMiB": 245.5625,
+      "sampledPeakPrivateMiB": 265.8046875,
+      "logicalProcessors": 32,
+      "peakJobMiB": 436.875,
+      "reason": "completed"
+    }
+  },
+  "notes": [
+    "Two rounds, five measured requests per process, separate old/new processes with reversed order in round 2. Ten observations per case/version do not establish p95/p99 or a worst latency bound. OS caches and desktop load are uncontrolled.",
+    "Candidates from the current input read view only seed publication preparation; final source and output content validation remains fresh. No new retained file buffers or mtime-only cache.",
+    "Preview measurements use a tiny cross-reference article and permissive benefit thresholds (paybackEdits=10000, minSavingMs/Ratio=0, poorSamples=100) to retain both engines for timing; default 512 MiB/5 s limits remain. This is not a default-route or long-thesis speed comparison.",
+    "Memory sampling uses one persistent bounded-runner memory-stream process per resident builder, closed with the engine, cancellation or deadline. Its own working set is added to Node RSS and engine working set. Checks before compile and after compile/fullPass/export force refresh; other incidental reads may use the existing 10 s cache.",
+    "Per-request cpuMs is the Node process (including worker threads), not the TeX engine or external sampler. Whole-Job CPU/commit includes preparation and verification. Neither is isolated engine CPU or stable resident memory.",
+    "Growth rejection tests use real engine operations with injected memory readings; they establish guard ordering and preservation, not detection of every real memory spike. No check can interrupt or cap an in-flight engine allocation; Job protection remains separate.",
+    "Invalid sampler data clears the stale sample. Warmup sampler failure cools down and retries; confirmed over-budget state disables preview according to existing policy. Pure TeXyoN is outside hybrid policy and unchanged.",
+    "No full three-mode matrix rerun."
+  ]
+}

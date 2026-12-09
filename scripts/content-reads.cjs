@@ -4,6 +4,7 @@ const fs=require('node:fs'),path=require('node:path'),crypto=require('node:crypt
 class ContentReads {
  constructor({streaming=false,check=()=>{}}={}){this.entries=new Map();this.stats={reads:0,bytes:0,hashes:0,maxReadBufferBytes:0,streamedFiles:0};this.streaming=streaming;this.check=check;}
  key(file){const absolute=path.resolve(file);return process.platform==='win32'?absolute.toLowerCase():absolute;}
+ cachedDigest(file){const entry=this.entries.get(this.key(file));return entry?.exists===false?null:entry?.digest;}
  entry(file){
   this.check();const absolute=path.resolve(file),key=this.key(file);
   if(!this.entries.has(key)){

@@ -1,5 +1,6 @@
 const fs=require('node:fs'),path=require('node:path'),zlib=require('node:zlib'),assert=require('node:assert/strict');
 const {SmartBuild}=require('./smart-build.cjs');
+const {ContentReads}=require('./content-reads.cjs');
 if(process.env.TEXYON_BOUNDED_JOB!=='1')throw Error('Use bounded runner');
 const out=path.resolve(__dirname,'../.runtime/publication-io-'+Date.now()),root=path.join(out,'src');fs.mkdirSync(root,{recursive:true});
 const main=path.join(root,'main.tex'),source=String.raw`\documentclass{article}\begin{document}PublishAAAA\end{document}`;fs.writeFileSync(main,source);
@@ -15,6 +16,12 @@ const b=new SmartBuild({root,primary:'main.tex',output:path.join(out,'document.p
   }finally{b.snapshotAsync=snapshot;fs.writeFileSync(main,source);fs.writeFileSync(b.nativePdf,nativePdf);fs.writeFileSync(b.nativeSync,nativeSync);}
  }
  const nextPdf=()=>fs.writeFileSync(b.nativePdf,Buffer.concat([nativePdf,Buffer.from('\n% next publication\n')]));
+ const cachedReads=new ContentReads({streaming:true});assert.equal(b.validCache(s,cachedReads),true);
+ const cachedFiles=cachedReads.stats.reads;await b.publishNativeAsync(s,{reads:cachedReads});assert.equal(b.lastPublicationIO.reusedCandidates,2);assert.equal(cachedFiles,2);
+ rows.push({case:'entry-digests-reused',candidates:b.lastPublicationIO.reusedCandidates,asynchronousFiles:b.lastPublicationIO.asynchronous.files});
+ const staleReads=new ContentReads({streaming:true});assert.equal(b.validCache(s,staleReads),true);fs.appendFileSync(b.nativePdf,'\n% changed after entry check\n');
+ try{await assert.rejects(b.publishNativeAsync(s,{reads:staleReads}),/Native output changed/);assert.deepEqual(fs.readFileSync(b.output),pdf);assert.deepEqual(fs.readFileSync(syncOutput),sync);rows.push({case:'entry-candidates-revalidated',preserved:true});}
+ finally{fs.writeFileSync(b.nativePdf,nativePdf);}
  await rejected('source-changed',nextPdf,()=>{const t=fs.statSync(main);fs.writeFileSync(main,source.replace('AAAA','BBBB'));fs.utimesSync(main,t.atime,t.mtime);},/Inputs changed/);
  await rejected('native-changed',nextPdf,()=>fs.appendFileSync(b.nativePdf,'\n% unexpected native change\n'),/Native output changed/);
  await rejected('staged-pdf-changed',nextPdf,()=>fs.writeFileSync(b.output+'.staged','corrupt'),/Publication candidate changed/);

@@ -34,6 +34,15 @@ public static class BoundedRunner {
  // Windows CommandLineToArgvW quoting, including trailing backslashes.
  static string Quote(string s) { var b=new StringBuilder("\"");int slashes=0;foreach(char c in s){if(c=='\\'){slashes++;continue;}if(c=='\"')b.Append('\\',slashes*2+1);else b.Append('\\',slashes);b.Append(c);slashes=0;}b.Append('\\',slashes*2);return b.Append('"').ToString(); }
  public static int Main(string[] args) {
+  if(args.Length==1&&args[0]=="memory-stream") {
+   string line;var serializer=new JavaScriptSerializer();
+   while((line=Console.ReadLine())!=null) {
+    try {using(var target=Process.GetProcessById(int.Parse(line)))using(var sampler=Process.GetCurrentProcess()) {
+     Console.WriteLine(serializer.Serialize(new {pid=target.Id,workingSetMiB=target.WorkingSet64/1048576.0,samplerWorkingSetMiB=sampler.WorkingSet64/1048576.0}));
+    }}catch(Exception e){Console.WriteLine(serializer.Serialize(new {error=e.Message}));}
+   }
+   return 0;
+  }
   if(args.Length==2&&args[0]=="memory") {
    try {using(var target=Process.GetProcessById(int.Parse(args[1]))) {
     Console.WriteLine(new JavaScriptSerializer().Serialize(new {pid=target.Id,workingSetMiB=target.WorkingSet64/1048576.0,privateMiB=target.PrivateMemorySize64/1048576.0}));return 0;

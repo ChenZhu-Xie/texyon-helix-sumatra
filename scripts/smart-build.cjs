@@ -1,7 +1,7 @@
 // Conservative build coordinator for the pinned, unmodified preview protocol.
 // Final bibliography builds use latexmk: protocol 3 cannot export Biber's .bcf.
 const fs=require('node:fs'),path=require('node:path'),crypto=require('node:crypto');
-const {spawn,execFile}=require('node:child_process');
+const {spawn}=require('node:child_process');
 const {performance}=require('node:perf_hooks');
 const {ContentReads}=require('./content-reads.cjs');
 const hash=b=>crypto.createHash('sha256').update(b).digest('hex');
@@ -80,7 +80,7 @@ class SmartBuild {
   return Buffer.from(bytes.buffer,bytes.byteOffset,bytes.byteLength);
  }
  async request(message){this.checkWarmupDeadline();let timer;try{const result=await Promise.race([this.engine.request(message),new Promise((_,reject)=>{timer=setTimeout(()=>{this.engine.process.kill();reject(Error(`Timeout ${message.op}`));},180000);})]);this.checkWarmupDeadline();return result;}finally{clearTimeout(timer);}}
- async close(){if(this.engine){const e=this.engine;this.engine=null;await e.close();}await this.ioTask?.close();this.last=null;this.revisions={};this.workManifest={};this.previewReady=false;this.memorySample=null;}
+ async close(){await this.memoryProbe?.close();if(this.engine){const e=this.engine;this.engine=null;await e.close();}await this.ioTask?.close();this.last=null;this.revisions={};this.workManifest={};this.previewReady=false;this.memorySample=null;}
  get adaptive(){return !this.config.pureTeXyoN&&(this.config.route||'auto')==='auto'&&this.texEngine==='xelatex';}
  policyKey(s){return hash(JSON.stringify({version:2,options:this.performancePolicy.options,context:s.contextKey,preamble:s.preambleHash??hash(s.files[this.primary].toString().split('\\begin{document}')[0]),nonTex:Object.entries(s.manifest).filter(([n])=>!n.endsWith('.tex'))}));}
  checkWarmupDeadline(){if(this.warmupDeadline!==undefined&&performance.now()>=this.warmupDeadline){this.warmupExpired=true;throw Object.assign(Error('Warmup deadline exceeded'),{code:'WARMUP_TIMEOUT'});}}
@@ -110,18 +110,30 @@ class SmartBuild {
   return retry;
  }
  notePreviewIdle(){if(this.adaptive){this.performancePolicy.idle();this.saveProfile();}}
- async memoryUsage(){
+ async readEngineMemory(pid){
+  this.memoryProbe??=new(require('./memory-probe.cjs').MemoryProbe)();return this.memoryProbe.query(pid);
+ }
+ async memoryUsage({fresh=false}={}){
   const pid=this.engine?.process.pid;if(!pid)return null;
-  if(this.memorySample?.pid===pid&&Date.now()-this.memorySample.time<this.performancePolicy.options.memorySampleMs)return this.memorySample.engineMiB+process.memoryUsage().rss/1048576;
+  if(!fresh&&this.memorySample?.pid===pid&&Date.now()-this.memorySample.time<this.performancePolicy.options.memorySampleMs)return this.memorySample.engineMiB+process.memoryUsage().rss/1048576;
   try{
-   const data=JSON.parse(await new Promise((resolve,reject)=>execFile(path.resolve(__dirname,'../.runtime/bounded-runner.exe'),['memory',String(pid)],{windowsHide:true,timeout:1500,maxBuffer:4096},(error,stdout)=>error?reject(error):resolve(stdout))));
-   if(data.pid!==pid||!Number.isFinite(data.workingSetMiB))return null;
-   this.memorySample={pid,time:Date.now(),engineMiB:data.workingSetMiB};return data.workingSetMiB+process.memoryUsage().rss/1048576;
-  }catch{return null;}
+   const data=await this.readEngineMemory(pid);
+   const samplerMiB=data.samplerWorkingSetMiB??0;
+   if(data.pid!==pid||this.engine?.process.pid!==pid||!Number.isFinite(data.workingSetMiB)||data.workingSetMiB<=0||!Number.isFinite(samplerMiB)||samplerMiB<0){this.memorySample=null;return null;}
+   this.memorySample={pid,time:Date.now(),engineMiB:data.workingSetMiB+samplerMiB};return this.memorySample.engineMiB+process.memoryUsage().rss/1048576;
+  }catch{this.memorySample=null;return null;}
+ }
+ async guardPreviewMemory(stage,timings){
+  if(!this.adaptive)return;
+  const start=performance.now(),resident=await this.memoryUsage({fresh:true});this.checkWarmupDeadline();
+  if(this.runMode==='warmup'&&this.warmupCancelled)throw Error('Preview preparation interrupted');
+  (timings.memoryChecks??=[]).push({stage,residentMiB:resident,elapsedMs:performance.now()-start});
+  const decision=this.performancePolicy.memory(resident);
+  if(!decision.allowed)throw Object.assign(Error(decision.reason),{memoryDecision:decision});
  }
  disablePreview(s,reason){this.cache.previewPolicy={key:this.policyKey(s),reason};fs.writeFileSync(this.cacheFile,JSON.stringify(this.cache,null,2));}
  cancelObsoleteIO(){if(this.runMode==='preview'&&this.isSuperseded?.())return this.ioTask?.cancel()||false;return false;}
- cancelWarmup(){if(this.preparing||this.warming){this.warmupCancelled=true;this.ioTask?.cancel();if(this.warming){this.engine?.process.kill();void this.ioTask?.close(Error('Preview preparation cancelled'));}}}
+ cancelWarmup(){if(this.preparing||this.warming){this.warmupCancelled=true;this.ioTask?.cancel();if(this.warming){this.engine?.process.kill();void this.memoryProbe?.close();void this.ioTask?.close(Error('Preview preparation cancelled'));}}}
  async warmup(){
   this.warmupCancelled=false;this.preparing=true;
   try{
@@ -141,6 +153,10 @@ class SmartBuild {
   this.checkPreviewIO();const ext=path.resolve(__dirname,'../.tools/texyon-v0.4.0/extension');
   const {NativeEngine}=require(path.join(ext,'engine.js'));
   this.engine=new NativeEngine(path.join(ext,'bin/texyon.exe'),{cwd:this.work,pack:path.join(ext,'pack'),checkpointMib:256,onExit:()=>{},onStderr:t=>fs.appendFileSync(path.join(this.work,'engine.log'),t)});
+  // A killed engine can close stdin before its exit event arrives. Translate
+  // that transport error into the adapter's normal rejected requests instead
+  // of letting an unhandled EPIPE terminate the host.
+  const engine=this.engine;engine.process.stdin.on('error',error=>{engine.fail(error);engine.process.kill();});
   const opened=await this.request({op:'open',format:'latex',primary:this.primary,root:this.work,raster:true,buildDate:Math.floor(Date.now()/1000)});
   if(opened.status!=='ok')throw Error('Open failed');this.last=null;
  }
@@ -237,7 +253,11 @@ class SmartBuild {
  }
  async publishNativeAsync(s,{reads=new ContentReads(),settleDependencies}={}){
   const io=fs.promises,digests=new(require('./file-digests.cjs').FileDigests)();
-  const pdfHash=await digests.digest(this.nativePdf),syncHash=await digests.digest(this.nativeSync);
+  // Capture BOTH candidates before the first await. They can avoid duplicate
+  // preparation reads but cannot replace the fresh final publication hashes.
+  const candidates={pdf:reads.cachedDigest(this.nativePdf),synctex:reads.cachedDigest(this.nativeSync)};
+  const reusedCandidates=Object.values(candidates).filter(x=>x!==undefined).length;
+  const pdfHash=candidates.pdf!==undefined?candidates.pdf:await digests.digest(this.nativePdf),syncHash=candidates.synctex!==undefined?candidates.synctex:await digests.digest(this.nativeSync);
   if(!syncHash||!pdfHash)throw Error('Native PDF/SyncTeX missing');
   const key=hash(JSON.stringify({version:1,root:this.root,work:this.nativeWork,syncHash,inputs:Object.keys(s.manifest).sort()}));
   const mappedFile=path.join(this.state,'mapped.synctex.gz'),metadataFile=path.join(this.state,'mapped-synctex.json');let mapped=false;
@@ -283,7 +303,7 @@ class SmartBuild {
    const publication={mapping:mapped?'mapped':'reused',pdf:'reused',synctex:'reused',mtimeRefreshed:false};
    for(const plan of plans)if(plan.write){fs.renameSync(plan.staged,plan.target);publication[plan.kind]='written';}
    if(fs.statSync(this.output).mtimeMs<newest){const time=new Date(Math.max(Date.now(),Math.ceil(newest)));fs.utimesSync(this.output,time,time);publication.mtimeRefreshed=true;}
-   this.publicationHashes={pdf:pdfHash,synctex:metadata.hash};this.lastPublication=publication;this.lastPublicationIO={asynchronous:digests.stats,final:reads.stats};
+   this.publicationHashes={pdf:pdfHash,synctex:metadata.hash};this.lastPublication=publication;this.lastPublicationIO={reusedCandidates,asynchronous:digests.stats,final:reads.stats};
    return {output:this.output,settled:checked.settled?{...checked.settled,files:s.files}:undefined};
   }finally{for(const file of staged)try{await io.unlink(file);}catch(error){if(error.code!=='ENOENT')throw error;}}
  }
@@ -322,7 +342,7 @@ class SmartBuild {
    const admission=this.performancePolicy.beginScan(this.previewBudgetMs);if(!admission.allowed)return {status:'warmup-disabled',reason:admission.reason,retryAfterMs:admission.retryAfterMs};
    this.warmupStartedAt=Date.now();this.warmupDeadline=performance.now()+this.previewBudgetMs;
    this.warmupTimer=setTimeout(()=>{
-    this.warmupExpired=true;if(this.warming)this.engine?.process.kill();
+    this.warmupExpired=true;if(this.warming){this.engine?.process.kill();void this.memoryProbe?.close();}
     void this.ioTask?.close(Object.assign(Error('Warmup deadline exceeded'),{code:'WARMUP_TIMEOUT'}));
    },this.previewBudgetMs);this.saveProfile();
   }
@@ -415,7 +435,7 @@ class SmartBuild {
   let budgetExpired=false;
   reads.entries.clear();
   const warming=mode==='warmup';this.warming=warming;
-  const budgetTimer=!warming&&!this.config.pureTeXyoN&&(this.config.route||'auto')==='auto'?setTimeout(()=>{budgetExpired=true;this.engine?.process.kill();void this.ioTask?.close(Error('Preview budget exceeded'));},this.previewBudgetMs):null;
+  const budgetTimer=!warming&&!this.config.pureTeXyoN&&(this.config.route||'auto')==='auto'?setTimeout(()=>{budgetExpired=true;this.engine?.process.kill();void this.memoryProbe?.close();void this.ioTask?.close(Error('Preview budget exceeded'));},this.previewBudgetMs):null;
   try{
   this.checkWarmupDeadline();
   const changed=this.last?Object.keys({...this.last.manifest,...s.manifest}).filter(n=>this.last.manifest[n]!==s.manifest[n]):[];
@@ -428,6 +448,8 @@ class SmartBuild {
   if(restartReasons.length){const openedAt=performance.now();await this.start(s);timings.engineStartMs=performance.now()-openedAt;}
   if(warming&&this.warmupCancelled)throw Error('Preview preparation interrupted');
   if(obsolete())return superseded('after-open');
+  await this.guardPreviewMemory('before-compile',timings);
+  if(obsolete())return superseded('before-compile');
   timings.lifecycle=lifecycle;
   // Bibliography bytes were installed before opening this session.
   if(s.bibliography&&!this.config.pureTeXyoN&&!bibliographyReady())throw Error('Bibliography baseline unavailable');
@@ -446,6 +468,8 @@ class SmartBuild {
   timings.compileMs=performance.now()-compileStart;this.last={key:s.key,manifest:s.manifest,contextKey:s.contextKey};
   this.check(report);
   if(obsolete())return superseded('after-compile');
+  await this.guardPreviewMemory('after-compile',timings);
+  if(obsolete())return superseded('after-compile');
   let passes=0;
   // Keep the accepted engine snapshot, but do not export an obsolete preview.
   if((await this.snapshotAsync({contents:false})).key!==s.key)return {status:'superseded',backend:'texyon',timings};
@@ -455,6 +479,8 @@ class SmartBuild {
     if(obsolete())return superseded('before-fullPass');
     report=await this.request({op:'fullPass'});
     this.check(report);
+    if(obsolete())return superseded('after-fullPass');
+    await this.guardPreviewMemory('after-fullPass',timings);
     if(obsolete())return superseded('after-fullPass');
     passes++;if(report.status!=='passed'||typeof report.rerun!=='boolean')throw Error('Invalid fullPass response');
    }while(report.rerun&&passes<5);
@@ -481,6 +507,8 @@ class SmartBuild {
   if(obsolete())return superseded('after-export');
   if(pdf.status!=='exported')throw Error('Export failed');
   timings.exportMs=performance.now()-exportStart;
+  await this.guardPreviewMemory('after-export',timings);
+  if(obsolete())return superseded('after-export');
   const resident=this.adaptive&&mode==='preview'?await this.memoryUsage():null;
   if(obsolete())return superseded('before-publication');
   const checkedSnapshot=await this.snapshotAsync({contents:false});
@@ -505,6 +533,11 @@ class SmartBuild {
     if(budgetExpired||(warming&&this.warmupExpired)){
      recovery=this.performancePolicy.timedOut(this.policyKey(s),Date.now()-start);reason=recovery.reason;this.saveProfile();
      if(!recovery.temporary)this.disablePreview(s,reason);
+    }else if(e.memoryDecision){
+     if(!e.memoryDecision.temporary)this.disablePreview(s,reason);
+     else if(warming)this.performancePolicy.state.retryPending=true;
+     this.saveProfile();
+     if(warming)return {status:'warmup-disabled',reason,...(e.memoryDecision.temporary?{retryAfterMs:this.performancePolicy.options.cooldownMs}:{})};
     }else this.disablePreview(s,reason);
     if(warming)return {status:'warmup-disabled',reason,...(recovery?.temporary?{retryAfterMs:recovery.retryAfterMs}:{} )};
     return {...await this.run('final'),requestedMode:'preview',reason};

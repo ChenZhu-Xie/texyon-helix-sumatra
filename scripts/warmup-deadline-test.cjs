@@ -24,6 +24,7 @@ const wait=ms=>new Promise(resolve=>setTimeout(resolve,ms));
   const original=c.snapshotAsync;c.snapshotAsync=async function(...args){await wait(80);return original.apply(this,args);};
   let release,remainingMs;
   c.start=async function(){await this.close();this.engine={process:{kill(){release?.();}},close:async()=>{}};};
+  c.memoryUsage=async()=>10; // Controlled engine has no OS process; sampler is tested separately.
   c.request=async function(){remainingMs=this.warmupDeadline-performance.now();await new Promise(resolve=>release=resolve);throw Error('Controlled compile stall');};
   const t=performance.now(),result=await c.warmup(),totalMs=performance.now()-t;
   assert.equal(result.reason,'preview-timeout-cooldown');assert.ok(remainingMs>0&&remainingMs<220);assert.ok(totalMs>=290&&totalMs<1500);

@@ -80,6 +80,13 @@ test-publication-io:
 test-preview-stage:
     .runtime/bounded-runner.exe 3072 120 .runtime/preview-stage-job node.exe scripts/preview-stage-test.cjs
 
+test-memory-guard:
+    .runtime/bounded-runner.exe 3072 180 .runtime/memory-guard-job node.exe scripts/memory-guard-test.cjs
+
+# Real cache/preview requests; reverse baseline/current order in the second round.
+probe-hash-memory action config module output environment:
+    .runtime/bounded-runner.exe 3072 240 '{{output}}-job' node.exe scripts/hash-memory-probe.cjs '{{action}}' '{{config}}' '{{module}}' '{{output}}.json' '{{environment}}'
+
 # Use disposable config/output, an exact baseline module and frozen environment.
 probe-stream kind config module output environment:
     .runtime/bounded-runner.exe 3072 120 '{{output}}-job' node.exe scripts/stream-io-probe.cjs '{{kind}}' '{{config}}' '{{module}}' '{{output}}.json' '{{environment}}'
@@ -89,7 +96,7 @@ probe-artifact action config module output environment:
     .runtime/bounded-runner.exe 3072 180 '{{output}}-job' node.exe scripts/artifact-io-probe.cjs '{{action}}' '{{config}}' '{{module}}' '{{output}}.json' '{{environment}}'
 
 # No parallel prerequisites: native engines stay serial and memory bounded.
-test-host: test-policy test-save-queue test-reads test-inputs test-burst test-retry test-stale test-project-budget test-io-worker test-warmup-preflight test-warmup-deadline test-io-pipe test-publication-io test-preview-stage test-build test-service test-watch
+test-host: test-policy test-save-queue test-reads test-inputs test-burst test-retry test-stale test-project-budget test-io-worker test-warmup-preflight test-warmup-deadline test-io-pipe test-publication-io test-preview-stage test-memory-guard test-build test-service test-watch
 
 # Opt-in local protocol experiment; pinned source/dependencies must be staged.
 aux-prepare:
