@@ -1,0 +1,892 @@
+{
+  "date": "2026-12-09",
+  "baseline": "8302aa537e4eecbea29b3deec05dad9e3eb74fe9",
+  "officialEngineUnmodified": true,
+  "helixDefault": "latexmk",
+  "source": [
+    {
+      "name": "scripts/preview-policy.cjs",
+      "sha256": "d9f93b9f542c89e2f465bd0f328cf6ac717e1694e5e1e688b639af1587073229"
+    },
+    {
+      "name": "scripts/synctex-map.cjs",
+      "sha256": "e60cacaf6451bcad7a75bbb930167740de90172566af5ccd0e4184018497b89e"
+    },
+    {
+      "name": "scripts/io-worker.cjs",
+      "sha256": "d53bf75c3d2579ffb5765cf886d6b2ddbb581bacfb7d5d659c2f69a17af5246a"
+    },
+    {
+      "name": "scripts/smart-build.cjs",
+      "sha256": "352bf1255cab27f3823af0fc447d8f62e5b784846ce59d0be8cd0ee95e87d260"
+    },
+    {
+      "name": "scripts/history-stream-probe.cjs",
+      "sha256": "bd372781d3c1067d07e61209269678e2094b5b40e48e727ad0f7a0950c857277"
+    }
+  ],
+  "bounds": {
+    "memoryMiB": 512,
+    "configHistoryLimit": 4,
+    "configHistoryMs": 1800000,
+    "workerHeapMiB": 128,
+    "probeJobMiB": 3072,
+    "reserveMiB": 4096,
+    "previewHashChunkKiB": 256,
+    "synctexMaxLineCharacters": 1048576
+  },
+  "fixtures": {
+    "thesis": {
+      "compressedBytes": 2354616,
+      "decompressedBytes": 12945157
+    },
+    "pressure": {
+      "compressedBytes": 36824,
+      "decompressedBytes": 12583078
+    },
+    "previewCache": {
+      "pdfBytes": 67108864
+    }
+  },
+  "summary": [
+    {
+      "name": "thesis",
+      "version": "before",
+      "count": 6,
+      "meanMs": 285.2189333333333,
+      "maxMs": 297.176,
+      "meanCpuMs": 307.3333333333333,
+      "coldMs": [
+        357.0524,
+        346.7373
+      ],
+      "peakJobMiB": 260.48046875
+    },
+    {
+      "name": "thesis",
+      "version": "after",
+      "count": 6,
+      "meanMs": 286.6211,
+      "maxMs": 301.0211,
+      "meanCpuMs": 364.8333333333333,
+      "coldMs": [
+        347.28380000000004,
+        346.5938
+      ],
+      "peakJobMiB": 111.78125
+    },
+    {
+      "name": "pressure",
+      "version": "before",
+      "count": 6,
+      "meanMs": 159.31543333333332,
+      "maxMs": 179.92619999999994,
+      "meanCpuMs": 203,
+      "coldMs": [
+        223.57760000000002,
+        217.1355
+      ],
+      "peakJobMiB": 252.29296875
+    },
+    {
+      "name": "pressure",
+      "version": "after",
+      "count": 6,
+      "meanMs": 129.91839999999996,
+      "maxMs": 132.98620000000003,
+      "meanCpuMs": 166.33333333333334,
+      "coldMs": [
+        196.52159999999998,
+        189.96280000000002
+      ],
+      "peakJobMiB": 95.609375
+    },
+    {
+      "name": "cache",
+      "version": "before",
+      "count": 10,
+      "meanMs": 48.792609999999996,
+      "maxMs": 57.833500000000015,
+      "meanCpuMs": 43.8,
+      "coldMs": [
+        46.28360000000001,
+        47.39159999999998
+      ],
+      "peakJobMiB": 171.2421875
+    },
+    {
+      "name": "cache",
+      "version": "after",
+      "count": 10,
+      "meanMs": 42.95166999999999,
+      "maxMs": 46.43869999999998,
+      "meanCpuMs": 42.2,
+      "coldMs": [
+        42.74369999999999,
+        41.88159999999999
+      ],
+      "peakJobMiB": 43.7265625
+    }
+  ],
+  "probes": {
+    "thesis-before-1": {
+      "action": "map",
+      "module": ".runtime/history-stream-baseline/scripts/smart-build.cjs",
+      "inputKey": "42c0cc249e4feea0ac3e5b64f4229917c0313ba65f7be4e1b84271a88aef9aaf",
+      "rows": [
+        {
+          "wallMs": 357.0524,
+          "cpuMs": 406,
+          "bytes": 2302823,
+          "sha256": "7fa567bfbaf4e169f4bd2cff290738c6abfdc895fe1072365f9bd1ec64476742"
+        },
+        {
+          "wallMs": 297.176,
+          "cpuMs": 359,
+          "bytes": 2302823,
+          "sha256": "7fa567bfbaf4e169f4bd2cff290738c6abfdc895fe1072365f9bd1ec64476742"
+        },
+        {
+          "wallMs": 287.5842,
+          "cpuMs": 297,
+          "bytes": 2302823,
+          "sha256": "7fa567bfbaf4e169f4bd2cff290738c6abfdc895fe1072365f9bd1ec64476742"
+        },
+        {
+          "wallMs": 280.04089999999997,
+          "cpuMs": 298,
+          "bytes": 2302823,
+          "sha256": "7fa567bfbaf4e169f4bd2cff290738c6abfdc895fe1072365f9bd1ec64476742"
+        }
+      ],
+      "completed": true,
+      "resource": {
+        "memoryLimitMiB": 3072,
+        "reserveMiB": 4096,
+        "verifiedLimitFlags": 8704,
+        "exitCode": 0,
+        "elapsedSeconds": 1.3216175,
+        "cpuSeconds": 1.4375,
+        "sampledPeakWorkingSetMiB": 220.04296875,
+        "sampledPeakPrivateMiB": 240.55859375,
+        "logicalProcessors": 32,
+        "peakJobMiB": 260.17578125,
+        "reason": "completed"
+      }
+    },
+    "thesis-before-2": {
+      "action": "map",
+      "module": ".runtime/history-stream-baseline/scripts/smart-build.cjs",
+      "inputKey": "42c0cc249e4feea0ac3e5b64f4229917c0313ba65f7be4e1b84271a88aef9aaf",
+      "rows": [
+        {
+          "wallMs": 346.7373,
+          "cpuMs": 501,
+          "bytes": 2302823,
+          "sha256": "7fa567bfbaf4e169f4bd2cff290738c6abfdc895fe1072365f9bd1ec64476742"
+        },
+        {
+          "wallMs": 287.2444,
+          "cpuMs": 296,
+          "bytes": 2302823,
+          "sha256": "7fa567bfbaf4e169f4bd2cff290738c6abfdc895fe1072365f9bd1ec64476742"
+        },
+        {
+          "wallMs": 287.04639999999995,
+          "cpuMs": 297,
+          "bytes": 2302823,
+          "sha256": "7fa567bfbaf4e169f4bd2cff290738c6abfdc895fe1072365f9bd1ec64476742"
+        },
+        {
+          "wallMs": 272.22170000000006,
+          "cpuMs": 297,
+          "bytes": 2302823,
+          "sha256": "7fa567bfbaf4e169f4bd2cff290738c6abfdc895fe1072365f9bd1ec64476742"
+        }
+      ],
+      "completed": true,
+      "resource": {
+        "memoryLimitMiB": 3072,
+        "reserveMiB": 4096,
+        "verifiedLimitFlags": 8704,
+        "exitCode": 0,
+        "elapsedSeconds": 1.2847724,
+        "cpuSeconds": 1.5625,
+        "sampledPeakWorkingSetMiB": 221.64453125,
+        "sampledPeakPrivateMiB": 253.05078125,
+        "logicalProcessors": 32,
+        "peakJobMiB": 260.48046875,
+        "reason": "completed"
+      }
+    },
+    "thesis-after-1": {
+      "action": "map",
+      "module": "scripts/smart-build.cjs",
+      "inputKey": "42c0cc249e4feea0ac3e5b64f4229917c0313ba65f7be4e1b84271a88aef9aaf",
+      "rows": [
+        {
+          "wallMs": 347.28380000000004,
+          "cpuMs": 484,
+          "bytes": 2302823,
+          "sha256": "7fa567bfbaf4e169f4bd2cff290738c6abfdc895fe1072365f9bd1ec64476742"
+        },
+        {
+          "wallMs": 286.51619999999997,
+          "cpuMs": 438,
+          "bytes": 2302823,
+          "sha256": "7fa567bfbaf4e169f4bd2cff290738c6abfdc895fe1072365f9bd1ec64476742"
+        },
+        {
+          "wallMs": 286.41600000000005,
+          "cpuMs": 375,
+          "bytes": 2302823,
+          "sha256": "7fa567bfbaf4e169f4bd2cff290738c6abfdc895fe1072365f9bd1ec64476742"
+        },
+        {
+          "wallMs": 279.8795,
+          "cpuMs": 297,
+          "bytes": 2302823,
+          "sha256": "7fa567bfbaf4e169f4bd2cff290738c6abfdc895fe1072365f9bd1ec64476742"
+        }
+      ],
+      "completed": true,
+      "resource": {
+        "memoryLimitMiB": 3072,
+        "reserveMiB": 4096,
+        "verifiedLimitFlags": 8704,
+        "exitCode": 0,
+        "elapsedSeconds": 1.2970024999999998,
+        "cpuSeconds": 1.671875,
+        "sampledPeakWorkingSetMiB": 88.77734375,
+        "sampledPeakPrivateMiB": 106.96484375,
+        "logicalProcessors": 32,
+        "peakJobMiB": 110.65625,
+        "reason": "completed"
+      }
+    },
+    "thesis-after-2": {
+      "action": "map",
+      "module": "scripts/smart-build.cjs",
+      "inputKey": "42c0cc249e4feea0ac3e5b64f4229917c0313ba65f7be4e1b84271a88aef9aaf",
+      "rows": [
+        {
+          "wallMs": 346.5938,
+          "cpuMs": 453,
+          "bytes": 2302823,
+          "sha256": "7fa567bfbaf4e169f4bd2cff290738c6abfdc895fe1072365f9bd1ec64476742"
+        },
+        {
+          "wallMs": 301.0211,
+          "cpuMs": 375,
+          "bytes": 2302823,
+          "sha256": "7fa567bfbaf4e169f4bd2cff290738c6abfdc895fe1072365f9bd1ec64476742"
+        },
+        {
+          "wallMs": 292.9983,
+          "cpuMs": 391,
+          "bytes": 2302823,
+          "sha256": "7fa567bfbaf4e169f4bd2cff290738c6abfdc895fe1072365f9bd1ec64476742"
+        },
+        {
+          "wallMs": 272.89549999999997,
+          "cpuMs": 313,
+          "bytes": 2302823,
+          "sha256": "7fa567bfbaf4e169f4bd2cff290738c6abfdc895fe1072365f9bd1ec64476742"
+        }
+      ],
+      "completed": true,
+      "resource": {
+        "memoryLimitMiB": 3072,
+        "reserveMiB": 4096,
+        "verifiedLimitFlags": 8704,
+        "exitCode": 0,
+        "elapsedSeconds": 1.3043612,
+        "cpuSeconds": 1.59375,
+        "sampledPeakWorkingSetMiB": 89.625,
+        "sampledPeakPrivateMiB": 106.82421875,
+        "logicalProcessors": 32,
+        "peakJobMiB": 111.78125,
+        "reason": "completed"
+      }
+    },
+    "pressure-before-1": {
+      "action": "map",
+      "module": ".runtime/history-stream-baseline/scripts/smart-build.cjs",
+      "inputKey": "82b3198b10d1dd144c91ce428e8e44fe3bdaff712fd15df375a2c3f9fc83e1f0",
+      "rows": [
+        {
+          "wallMs": 223.57760000000002,
+          "cpuMs": 313,
+          "bytes": 37700,
+          "sha256": "654409d29561ba44e241012429a3c27e014cc20cfce09beb7b28742de4d38a6d"
+        },
+        {
+          "wallMs": 162.00419999999997,
+          "cpuMs": 234,
+          "bytes": 37700,
+          "sha256": "654409d29561ba44e241012429a3c27e014cc20cfce09beb7b28742de4d38a6d"
+        },
+        {
+          "wallMs": 166.00910000000005,
+          "cpuMs": 219,
+          "bytes": 37700,
+          "sha256": "654409d29561ba44e241012429a3c27e014cc20cfce09beb7b28742de4d38a6d"
+        },
+        {
+          "wallMs": 141.43849999999998,
+          "cpuMs": 140,
+          "bytes": 37700,
+          "sha256": "654409d29561ba44e241012429a3c27e014cc20cfce09beb7b28742de4d38a6d"
+        }
+      ],
+      "completed": true,
+      "resource": {
+        "memoryLimitMiB": 3072,
+        "reserveMiB": 4096,
+        "verifiedLimitFlags": 8704,
+        "exitCode": 0,
+        "elapsedSeconds": 0.7881121999999999,
+        "cpuSeconds": 1.078125,
+        "sampledPeakWorkingSetMiB": 167.828125,
+        "sampledPeakPrivateMiB": 195.98828125,
+        "logicalProcessors": 32,
+        "peakJobMiB": 252.29296875,
+        "reason": "completed"
+      }
+    },
+    "pressure-before-2": {
+      "action": "map",
+      "module": ".runtime/history-stream-baseline/scripts/smart-build.cjs",
+      "inputKey": "82b3198b10d1dd144c91ce428e8e44fe3bdaff712fd15df375a2c3f9fc83e1f0",
+      "rows": [
+        {
+          "wallMs": 217.1355,
+          "cpuMs": 219,
+          "bytes": 37700,
+          "sha256": "654409d29561ba44e241012429a3c27e014cc20cfce09beb7b28742de4d38a6d"
+        },
+        {
+          "wallMs": 161.1144,
+          "cpuMs": 172,
+          "bytes": 37700,
+          "sha256": "654409d29561ba44e241012429a3c27e014cc20cfce09beb7b28742de4d38a6d"
+        },
+        {
+          "wallMs": 179.92619999999994,
+          "cpuMs": 313,
+          "bytes": 37700,
+          "sha256": "654409d29561ba44e241012429a3c27e014cc20cfce09beb7b28742de4d38a6d"
+        },
+        {
+          "wallMs": 145.40020000000004,
+          "cpuMs": 140,
+          "bytes": 37700,
+          "sha256": "654409d29561ba44e241012429a3c27e014cc20cfce09beb7b28742de4d38a6d"
+        }
+      ],
+      "completed": true,
+      "resource": {
+        "memoryLimitMiB": 3072,
+        "reserveMiB": 4096,
+        "verifiedLimitFlags": 8704,
+        "exitCode": 0,
+        "elapsedSeconds": 0.7940438,
+        "cpuSeconds": 1.046875,
+        "sampledPeakWorkingSetMiB": 175.109375,
+        "sampledPeakPrivateMiB": 201.25,
+        "logicalProcessors": 32,
+        "peakJobMiB": 249.7421875,
+        "reason": "completed"
+      }
+    },
+    "pressure-after-1": {
+      "action": "map",
+      "module": "scripts/smart-build.cjs",
+      "inputKey": "82b3198b10d1dd144c91ce428e8e44fe3bdaff712fd15df375a2c3f9fc83e1f0",
+      "rows": [
+        {
+          "wallMs": 196.52159999999998,
+          "cpuMs": 219,
+          "bytes": 37700,
+          "sha256": "654409d29561ba44e241012429a3c27e014cc20cfce09beb7b28742de4d38a6d"
+        },
+        {
+          "wallMs": 132.98620000000003,
+          "cpuMs": 125,
+          "bytes": 37700,
+          "sha256": "654409d29561ba44e241012429a3c27e014cc20cfce09beb7b28742de4d38a6d"
+        },
+        {
+          "wallMs": 131.6067,
+          "cpuMs": 188,
+          "bytes": 37700,
+          "sha256": "654409d29561ba44e241012429a3c27e014cc20cfce09beb7b28742de4d38a6d"
+        },
+        {
+          "wallMs": 123.46799999999996,
+          "cpuMs": 139,
+          "bytes": 37700,
+          "sha256": "654409d29561ba44e241012429a3c27e014cc20cfce09beb7b28742de4d38a6d"
+        }
+      ],
+      "completed": true,
+      "resource": {
+        "memoryLimitMiB": 3072,
+        "reserveMiB": 4096,
+        "verifiedLimitFlags": 8704,
+        "exitCode": 0,
+        "elapsedSeconds": 0.6586016,
+        "cpuSeconds": 0.734375,
+        "sampledPeakWorkingSetMiB": 72.5078125,
+        "sampledPeakPrivateMiB": 91.14453125,
+        "logicalProcessors": 32,
+        "peakJobMiB": 95.08984375,
+        "reason": "completed"
+      }
+    },
+    "pressure-after-2": {
+      "action": "map",
+      "module": "scripts/smart-build.cjs",
+      "inputKey": "82b3198b10d1dd144c91ce428e8e44fe3bdaff712fd15df375a2c3f9fc83e1f0",
+      "rows": [
+        {
+          "wallMs": 189.96280000000002,
+          "cpuMs": 250,
+          "bytes": 37700,
+          "sha256": "654409d29561ba44e241012429a3c27e014cc20cfce09beb7b28742de4d38a6d"
+        },
+        {
+          "wallMs": 131.57719999999998,
+          "cpuMs": 171,
+          "bytes": 37700,
+          "sha256": "654409d29561ba44e241012429a3c27e014cc20cfce09beb7b28742de4d38a6d"
+        },
+        {
+          "wallMs": 132.33369999999996,
+          "cpuMs": 204,
+          "bytes": 37700,
+          "sha256": "654409d29561ba44e241012429a3c27e014cc20cfce09beb7b28742de4d38a6d"
+        },
+        {
+          "wallMs": 127.53859999999997,
+          "cpuMs": 171,
+          "bytes": 37700,
+          "sha256": "654409d29561ba44e241012429a3c27e014cc20cfce09beb7b28742de4d38a6d"
+        }
+      ],
+      "completed": true,
+      "resource": {
+        "memoryLimitMiB": 3072,
+        "reserveMiB": 4096,
+        "verifiedLimitFlags": 8704,
+        "exitCode": 0,
+        "elapsedSeconds": 0.6619142,
+        "cpuSeconds": 0.875,
+        "sampledPeakWorkingSetMiB": 73.1953125,
+        "sampledPeakPrivateMiB": 91.90234375,
+        "logicalProcessors": 32,
+        "peakJobMiB": 95.609375,
+        "reason": "completed"
+      }
+    },
+    "cache-before-1": {
+      "action": "preview-cache",
+      "module": ".runtime/history-stream-baseline/scripts/smart-build.cjs",
+      "inputKey": "997d9858d1dcaa71459450db60343e3daf4046aaa271ec59ad0e371764dda114",
+      "rows": [
+        {
+          "wallMs": 46.28360000000001,
+          "cpuMs": 47
+        },
+        {
+          "wallMs": 47.07400000000001,
+          "cpuMs": 47
+        },
+        {
+          "wallMs": 49.81209999999999,
+          "cpuMs": 47
+        },
+        {
+          "wallMs": 48.02779999999996,
+          "cpuMs": 63
+        },
+        {
+          "wallMs": 47.05609999999996,
+          "cpuMs": 46
+        },
+        {
+          "wallMs": 57.833500000000015,
+          "cpuMs": 63
+        }
+      ],
+      "completed": true,
+      "resource": {
+        "memoryLimitMiB": 3072,
+        "reserveMiB": 4096,
+        "verifiedLimitFlags": 8704,
+        "exitCode": 0,
+        "elapsedSeconds": 0.4888995,
+        "cpuSeconds": 0.484375,
+        "sampledPeakWorkingSetMiB": 118.48046875,
+        "sampledPeakPrivateMiB": 107,
+        "logicalProcessors": 32,
+        "peakJobMiB": 171.1875,
+        "reason": "completed"
+      }
+    },
+    "cache-before-2": {
+      "action": "preview-cache",
+      "module": ".runtime/history-stream-baseline/scripts/smart-build.cjs",
+      "inputKey": "997d9858d1dcaa71459450db60343e3daf4046aaa271ec59ad0e371764dda114",
+      "rows": [
+        {
+          "wallMs": 47.39159999999998,
+          "cpuMs": 47
+        },
+        {
+          "wallMs": 45.1953,
+          "cpuMs": 32
+        },
+        {
+          "wallMs": 45.9366,
+          "cpuMs": 31
+        },
+        {
+          "wallMs": 51.58109999999999,
+          "cpuMs": 31
+        },
+        {
+          "wallMs": 45.43639999999999,
+          "cpuMs": 47
+        },
+        {
+          "wallMs": 49.97320000000002,
+          "cpuMs": 31
+        }
+      ],
+      "completed": true,
+      "resource": {
+        "memoryLimitMiB": 3072,
+        "reserveMiB": 4096,
+        "verifiedLimitFlags": 8704,
+        "exitCode": 0,
+        "elapsedSeconds": 0.4745621,
+        "cpuSeconds": 0.515625,
+        "sampledPeakWorkingSetMiB": 118.9140625,
+        "sampledPeakPrivateMiB": 107.0546875,
+        "logicalProcessors": 32,
+        "peakJobMiB": 171.2421875,
+        "reason": "completed"
+      }
+    },
+    "cache-after-1": {
+      "action": "preview-cache",
+      "module": "scripts/smart-build.cjs",
+      "inputKey": "997d9858d1dcaa71459450db60343e3daf4046aaa271ec59ad0e371764dda114",
+      "rows": [
+        {
+          "wallMs": 42.74369999999999,
+          "cpuMs": 30
+        },
+        {
+          "wallMs": 44.33789999999999,
+          "cpuMs": 47
+        },
+        {
+          "wallMs": 41.96849999999998,
+          "cpuMs": 63
+        },
+        {
+          "wallMs": 42.39350000000002,
+          "cpuMs": 31
+        },
+        {
+          "wallMs": 44.17379999999997,
+          "cpuMs": 47
+        },
+        {
+          "wallMs": 46.43869999999998,
+          "cpuMs": 47
+        }
+      ],
+      "completed": true,
+      "resource": {
+        "memoryLimitMiB": 3072,
+        "reserveMiB": 4096,
+        "verifiedLimitFlags": 8704,
+        "exitCode": 0,
+        "elapsedSeconds": 0.45488779999999995,
+        "cpuSeconds": 0.5625,
+        "sampledPeakWorkingSetMiB": 54.80859375,
+        "sampledPeakPrivateMiB": 43.02734375,
+        "logicalProcessors": 32,
+        "peakJobMiB": 43.7265625,
+        "reason": "completed"
+      }
+    },
+    "cache-after-2": {
+      "action": "preview-cache",
+      "module": "scripts/smart-build.cjs",
+      "inputKey": "997d9858d1dcaa71459450db60343e3daf4046aaa271ec59ad0e371764dda114",
+      "rows": [
+        {
+          "wallMs": 41.88159999999999,
+          "cpuMs": 47
+        },
+        {
+          "wallMs": 42.70580000000001,
+          "cpuMs": 31
+        },
+        {
+          "wallMs": 41.90840000000003,
+          "cpuMs": 31
+        },
+        {
+          "wallMs": 42.34619999999995,
+          "cpuMs": 48
+        },
+        {
+          "wallMs": 38.92489999999998,
+          "cpuMs": 46
+        },
+        {
+          "wallMs": 44.31900000000002,
+          "cpuMs": 31
+        }
+      ],
+      "completed": true,
+      "resource": {
+        "memoryLimitMiB": 3072,
+        "reserveMiB": 4096,
+        "verifiedLimitFlags": 8704,
+        "exitCode": 0,
+        "elapsedSeconds": 0.433426,
+        "cpuSeconds": 0.53125,
+        "sampledPeakWorkingSetMiB": 54.73828125,
+        "sampledPeakPrivateMiB": 42.44921875,
+        "logicalProcessors": 32,
+        "peakJobMiB": 42.921875,
+        "reason": "completed"
+      }
+    }
+  },
+  "checks": {
+    "four-inputs-job": {
+      "memoryLimitMiB": 3072,
+      "reserveMiB": 4096,
+      "verifiedLimitFlags": 8704,
+      "exitCode": 0,
+      "elapsedSeconds": 8.8046957,
+      "cpuSeconds": 8.421875,
+      "sampledPeakWorkingSetMiB": 329.19140625,
+      "sampledPeakPrivateMiB": 435.90625,
+      "logicalProcessors": 32,
+      "peakJobMiB": 460.515625,
+      "reason": "completed"
+    },
+    "four-burst-job": {
+      "memoryLimitMiB": 3072,
+      "reserveMiB": 4096,
+      "verifiedLimitFlags": 8704,
+      "exitCode": 0,
+      "elapsedSeconds": 5.2189194,
+      "cpuSeconds": 4.765625,
+      "sampledPeakWorkingSetMiB": 145.875,
+      "sampledPeakPrivateMiB": 149.1484375,
+      "logicalProcessors": 32,
+      "peakJobMiB": 440.38671875,
+      "reason": "completed"
+    },
+    "four-retry-job": {
+      "memoryLimitMiB": 3072,
+      "reserveMiB": 4096,
+      "verifiedLimitFlags": 8704,
+      "exitCode": 0,
+      "elapsedSeconds": 9.814544999999999,
+      "cpuSeconds": 2.765625,
+      "sampledPeakWorkingSetMiB": 255.35546875,
+      "sampledPeakPrivateMiB": 273.203125,
+      "logicalProcessors": 32,
+      "peakJobMiB": 434.68359375,
+      "reason": "completed"
+    },
+    "stale-preview-job": {
+      "memoryLimitMiB": 3072,
+      "reserveMiB": 4096,
+      "verifiedLimitFlags": 8704,
+      "exitCode": 0,
+      "elapsedSeconds": 13.1178799,
+      "cpuSeconds": 12.890625,
+      "sampledPeakWorkingSetMiB": 333.69921875,
+      "sampledPeakPrivateMiB": 438.4140625,
+      "logicalProcessors": 32,
+      "peakJobMiB": 441.140625,
+      "reason": "completed"
+    },
+    "project-preparation-job": {
+      "memoryLimitMiB": 3072,
+      "reserveMiB": 4096,
+      "verifiedLimitFlags": 8704,
+      "exitCode": 0,
+      "elapsedSeconds": 19.4237833,
+      "cpuSeconds": 18.953125,
+      "sampledPeakWorkingSetMiB": 335.1015625,
+      "sampledPeakPrivateMiB": 437.68359375,
+      "logicalProcessors": 32,
+      "peakJobMiB": 438.05859375,
+      "reason": "completed"
+    },
+    "io-worker-job": {
+      "memoryLimitMiB": 3072,
+      "reserveMiB": 4096,
+      "verifiedLimitFlags": 8704,
+      "exitCode": 0,
+      "elapsedSeconds": 2.7354418,
+      "cpuSeconds": 0.640625,
+      "sampledPeakWorkingSetMiB": 191.35546875,
+      "sampledPeakPrivateMiB": 207.68359375,
+      "logicalProcessors": 32,
+      "peakJobMiB": 207.9296875,
+      "reason": "completed"
+    },
+    "synctex-stream-job": {
+      "memoryLimitMiB": 3072,
+      "reserveMiB": 4096,
+      "verifiedLimitFlags": 8704,
+      "exitCode": 0,
+      "elapsedSeconds": 0.2029435,
+      "cpuSeconds": 0.28125,
+      "sampledPeakWorkingSetMiB": 23.75390625,
+      "sampledPeakPrivateMiB": 4.98828125,
+      "logicalProcessors": 32,
+      "peakJobMiB": 108.17578125,
+      "reason": "completed"
+    },
+    "warmup-preflight-job": {
+      "memoryLimitMiB": 3072,
+      "reserveMiB": 4096,
+      "verifiedLimitFlags": 8704,
+      "exitCode": 0,
+      "elapsedSeconds": 3.7429579,
+      "cpuSeconds": 3.6875,
+      "sampledPeakWorkingSetMiB": 336.52734375,
+      "sampledPeakPrivateMiB": 444.0078125,
+      "logicalProcessors": 32,
+      "peakJobMiB": 448.51953125,
+      "reason": "completed"
+    },
+    "warmup-deadline-job": {
+      "memoryLimitMiB": 3072,
+      "reserveMiB": 4096,
+      "verifiedLimitFlags": 8704,
+      "exitCode": 0,
+      "elapsedSeconds": 0.48916479999999996,
+      "cpuSeconds": 0.1875,
+      "sampledPeakWorkingSetMiB": 56.328125,
+      "sampledPeakPrivateMiB": 33.5703125,
+      "logicalProcessors": 32,
+      "peakJobMiB": 43.07421875,
+      "reason": "completed"
+    },
+    "io-pipe-job": {
+      "memoryLimitMiB": 3072,
+      "reserveMiB": 4096,
+      "verifiedLimitFlags": 8704,
+      "exitCode": 0,
+      "elapsedSeconds": 2.1064279999999997,
+      "cpuSeconds": 1.828125,
+      "sampledPeakWorkingSetMiB": 356.2421875,
+      "sampledPeakPrivateMiB": 463.85546875,
+      "logicalProcessors": 32,
+      "peakJobMiB": 468.30859375,
+      "reason": "completed"
+    },
+    "publication-io-job": {
+      "memoryLimitMiB": 3072,
+      "reserveMiB": 4096,
+      "verifiedLimitFlags": 8704,
+      "exitCode": 0,
+      "elapsedSeconds": 1.9211318,
+      "cpuSeconds": 1.9375,
+      "sampledPeakWorkingSetMiB": 189.62109375,
+      "sampledPeakPrivateMiB": 226.92578125,
+      "logicalProcessors": 32,
+      "peakJobMiB": 433.30859375,
+      "reason": "completed"
+    },
+    "preview-stage-job": {
+      "memoryLimitMiB": 3072,
+      "reserveMiB": 4096,
+      "verifiedLimitFlags": 8704,
+      "exitCode": 0,
+      "elapsedSeconds": 2.4753515,
+      "cpuSeconds": 2.578125,
+      "sampledPeakWorkingSetMiB": 247.50390625,
+      "sampledPeakPrivateMiB": 363.66796875,
+      "logicalProcessors": 32,
+      "peakJobMiB": 436.296875,
+      "reason": "completed"
+    },
+    "memory-guard-job": {
+      "memoryLimitMiB": 3072,
+      "reserveMiB": 4096,
+      "verifiedLimitFlags": 8704,
+      "exitCode": 0,
+      "elapsedSeconds": 18.1938498,
+      "cpuSeconds": 18.078125,
+      "sampledPeakWorkingSetMiB": 332.015625,
+      "sampledPeakPrivateMiB": 436.11328125,
+      "logicalProcessors": 32,
+      "peakJobMiB": 437.5078125,
+      "reason": "completed"
+    },
+    "test-build": {
+      "memoryLimitMiB": 4096,
+      "reserveMiB": 4096,
+      "verifiedLimitFlags": 8704,
+      "exitCode": 0,
+      "elapsedSeconds": 69.6986251,
+      "cpuSeconds": 67.78125,
+      "sampledPeakWorkingSetMiB": 537.4453125,
+      "sampledPeakPrivateMiB": 646.6171875,
+      "logicalProcessors": 32,
+      "peakJobMiB": 646.9609375,
+      "reason": "completed"
+    },
+    "test-service": {
+      "memoryLimitMiB": 4096,
+      "reserveMiB": 4096,
+      "verifiedLimitFlags": 8704,
+      "exitCode": 0,
+      "elapsedSeconds": 6.065508899999999,
+      "cpuSeconds": 4.515625,
+      "sampledPeakWorkingSetMiB": 324.97265625,
+      "sampledPeakPrivateMiB": 424.64453125,
+      "logicalProcessors": 32,
+      "peakJobMiB": 435.421875,
+      "reason": "completed"
+    },
+    "test-watch": {
+      "memoryLimitMiB": 4096,
+      "reserveMiB": 4096,
+      "verifiedLimitFlags": 8704,
+      "exitCode": 0,
+      "elapsedSeconds": 7.4214471,
+      "cpuSeconds": 4.140625,
+      "sampledPeakWorkingSetMiB": 309.6484375,
+      "sampledPeakPrivateMiB": 428.6640625,
+      "logicalProcessors": 32,
+      "peakJobMiB": 435.9453125,
+      "reason": "completed"
+    }
+  },
+  "notes": [
+    "Two serial rounds, before/after then after/before; map probes use four requests (first separately reported), preview cache six (first separately reported). Six warm map and ten warm cache samples per version are insufficient for p95/p99 or worst-case guarantees. Desktop load and OS caches are not isolated.",
+    "Mapping uses the production worker, bounded to 128 MiB old-generation heap, and validates gzip output byte for byte across both versions. Warm samples reuse one worker. Job peaks include cold worker startup, input/output buffers, checks and GC; Node --expose-gc collects before timed requests. They are commit peaks, not steady RSS or a 512 MiB policy enforcement measurement.",
+    "The real thesis mapping uses previously compiled native SyncTeX; the 12 MiB synthetic record fixture and 64 MiB opaque PDF-header cache fixture are I/O/memory probes, not rendering or full-build benchmarks. Cache fixtures validate unchanged source and full PDF content without invoking the engine.",
+    "Streaming bounds decompressed chunks and pending lines, with backpressure, UTF-8/CRLF preservation, recomputed byte anchors and cooperative cancellation. Compressed input and output remain buffered; arbitrary compressed sizes are not constant-memory. Lines over 1 Mi characters fail without publishing partial output.",
+    "Policy retains four inactive exact-scope evaluations by LRU for 30 minutes from last departure, plus the active scope. Options, environment, preamble and bibliography context still determine scope; engine readiness is never restored. Project reservations, failures and scan costs stay in one shared ledger. History limit may be 0..16; duration 0 disables historical reuse. New default options cause a one-time policy-key change for pre-upgrade measurements.",
+    "Full just test-host passed (sixteen bounded regression Jobs plus policy/save-queue/content-read units). After selecting 64 KiB zlib chunks, stream, worker, publication and real-build/SyncTeX/convergence suites passed again, serially. Correctness includes real bibliography/preamble toggles, restart/crash reservations, final source/artifact revalidation, same-size same-mtime preview corruption repair, real SyncTeX forward/inverse lookup, cancellation, memory guards and convergence.",
+    "No full three-mode matrix rerun and no claim that these host changes accelerate every compile or fix engine-internal allocation failures."
+  ]
+}

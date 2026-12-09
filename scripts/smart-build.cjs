@@ -354,7 +354,7 @@ class SmartBuild {
   const redirect=()=>this.run('final',{snapshot:s,reads,start,timings});
   if(this.config.pureTeXyoN&&s.bibliography&&mode==='final')throw Error('Pure TeXyoN cannot validate bibliography; use preview with a supplied bbl, or select hybrid/latexmk');
   if(mode==='final'&&this.validCache(s,reads)){const output=this.cache.backend==='texyon'?this.output:(await this.publishNativeAsync(s,{reads})).output;return {status:'skipped',backend:this.cache.backend,warnings:this.cache.warnings||false,synctex:this.cache.backend!=='texyon',referenceStatus:this.cache.backend==='texyon'?'converged':'native',output,publication:this.cache.backend==='texyon'?undefined:this.lastPublication};}
-  if(mode==='preview'&&this.previewKey===s.key&&this.previewOutput&&fs.existsSync(this.previewOutput)&&hash(fs.readFileSync(this.previewOutput))===this.previewHash)return {status:'skipped',backend:'texyon',referenceStatus:this.config.pureTeXyoN&&s.bibliography?'supplied-bibliography-not-validated':'converged',requiresFinal:!this.validCache(s),synctex:false,output:this.previewOutput};
+  if(mode==='preview'&&this.previewKey===s.key&&this.previewOutput&&reads.matches(this.previewOutput,this.previewHash))return {status:'skipped',backend:'texyon',referenceStatus:this.config.pureTeXyoN&&s.bibliography?'supplied-bibliography-not-validated':'converged',requiresFinal:!this.validCache(s,reads),synctex:false,output:this.previewOutput};
   const bblFile=path.join(this.state,'final',path.basename(this.primary,'.tex')+'.bbl');
   const bibliographyReady=()=>this.cache.bibliographyKey===s.bibliographyKey&&this.cache.bibliographyContextKey===s.bibliographyContextKey&&reads.matches(bblFile,this.cache.bblHash);
   if(mode==='warmup'){

@@ -1,15 +1,38 @@
 // Measurements guide auto routing only. No engine-specific correctness claims.
+const measurements=['nativeMs','nativeSamples','disabled','cooldownUntil','retryPending','timeouts','failedPreparationMs','pendingCancelledMs','residentMiB','warmupMs','debtMs','cancelled','previews','poor','nativeRefreshes','totalSavingMs','previewMs','nativeRefreshMs','cancelledPreparationMs'];
+const historyEntry=(state,usedAt)=>Object.fromEntries([['key',state.key],['usedAt',usedAt],...measurements.filter(name=>Object.hasOwn(state,name)).map(name=>[name,state[name]])]);
 class PreviewPolicy {
  constructor(options={},saved={},now=()=>Date.now()){
-  this.options={minSavingRatio:0.2,minSavingMs:100,maxResidentMiB:512,memorySampleMs:10000,paybackEdits:8,poorSamples:2,cancelLimit:2,cooldownMs:300000,unprovenIdleMs:60000,timeoutRetryLimit:1,failedPreparationLimitMs:12000,projectPreparationLimitMs:30000,projectPreparationLimit:6,projectWindowMs:1800000,...options};
+  this.options={minSavingRatio:0.2,minSavingMs:100,maxResidentMiB:512,memorySampleMs:10000,paybackEdits:8,poorSamples:2,cancelLimit:2,cooldownMs:300000,unprovenIdleMs:60000,timeoutRetryLimit:1,failedPreparationLimitMs:12000,projectPreparationLimitMs:30000,projectPreparationLimit:6,projectWindowMs:1800000,configHistoryLimit:4,configHistoryMs:1800000,...options};
   for(const [name,value] of Object.entries(this.options))if(!Number.isFinite(value)||value<0)throw Error('Invalid previewPolicy.'+name);
   if(this.options.minSavingRatio>=1||this.options.maxResidentMiB===0||this.options.paybackEdits<1||this.options.poorSamples<1||this.options.cancelLimit<1||this.options.projectPreparationLimitMs===0||this.options.projectPreparationLimit<1||this.options.projectWindowMs===0)throw Error('Invalid previewPolicy thresholds');
+  if(!Number.isInteger(this.options.configHistoryLimit)||this.options.configHistoryLimit>16)throw Error('Invalid previewPolicy.configHistoryLimit');
   this.state=saved&&saved.version===1?saved:{};this.now=now;
   // An interrupted process keeps its full reservation charged. It must not
   // refund a preparation whose completion was never recorded.
   if(this.state.project)delete this.state.project.active;
+  this.pruneHistory();
  }
- scope(key){if(this.state.key!==key)this.state={version:1,key,...(this.state.project?{project:this.state.project}:{})};return this.state;}
+ pruneHistory(){
+  const now=this.now();
+  this.state.history=(Array.isArray(this.state.history)?this.state.history:[])
+   .filter(entry=>entry&&typeof entry.key==='string'&&entry.key!==this.state.key&&Number.isFinite(entry.usedAt)&&now>=entry.usedAt&&now-entry.usedAt<this.options.configHistoryMs)
+   .filter((entry,index,all)=>all.findIndex(other=>other.key===entry.key)===index)
+   .slice(0,this.options.configHistoryLimit).map(entry=>historyEntry(entry,entry.usedAt));
+ }
+ scope(key){
+  this.pruneHistory();
+  if(this.state.key!==key){
+   const {project,history,...current}=this.state;
+   const restored=history.find(entry=>entry.key===key),remaining=history.filter(entry=>entry.key!==key);
+   // Only small policy measurements are retained: never a project reservation,
+   // engine readiness, source buffers, or a recursively nested history.
+   if(current.key)remaining.unshift(historyEntry(current,this.now()));
+   this.state={...(restored||{}),version:1,key,history:remaining.slice(0,this.options.configHistoryLimit),...(project?{project}:{})};
+   delete this.state.usedAt;
+  }
+  return this.state;
+ }
  project(){
   const s=this.state;s.version=1;
   if(!s.project||(!s.project.active&&this.now()-s.project.windowStart>=this.options.projectWindowMs))s.project={windowStart:this.now(),spentMs:0,attempts:0};

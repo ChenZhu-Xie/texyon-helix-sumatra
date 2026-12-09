@@ -78,4 +78,26 @@ assert.equal(scanRetry.projectDecision(5000).reason,'preview-scan-cooldown');ass
 now+=101;scanRetry.beginScan(5000);assert.equal(scanRetry.scanTimedOut(5001).reason,'preview-project-scan-budget');
 const scanRestored=new PreviewPolicy(scanRetry.options,JSON.parse(JSON.stringify(scanRetry.state)),()=>now);scanRestored.native('new-preamble',2000,1);
 assert.equal(scanRestored.projectDecision(5000).reason,'preview-project-scan-budget');now+=scanRetry.options.projectWindowMs;assert.equal(scanRestored.projectDecision(5000).allowed,true);
-console.log('PASS measured preview policy');
+// Revisited exact configurations restore evaluations, with a bounded LRU and
+// TTL. New keys (including environment/options changes) remain independent.
+const history=new PreviewPolicy({configHistoryLimit:2,configHistoryMs:1000},{},()=>now);
+history.native('A',2000,1);history.preparation('A',5000);history.finishPreparation(300);history.disable('preview-preparation-cost');
+history.native('B',1500,1);history.cancelled('B',200);history.native('C',1000,1);
+assert.equal(history.decision('A').reason,'preview-preparation-cost');assert.equal(history.state.nativeMs,2000);
+assert.equal(history.state.project.spentMs,300);assert.equal(history.state.project.attempts,1);
+assert.equal(history.decision('B').allowed,true);assert.equal(history.state.failedPreparationMs,200);
+history.native('D',900,1);assert.equal(history.state.history.length,2);
+assert.equal(history.decision('C').reason,'preview-baseline-unavailable','Least recently used scope was evicted');
+assert.equal(history.decision('A').reason,'preview-baseline-unavailable','Later eviction stays bounded');
+assert.ok(history.state.history.every(entry=>!('project' in entry)&&!('history' in entry)));
+const reloaded=new PreviewPolicy(history.options,JSON.parse(JSON.stringify(history.state)),()=>now);
+assert.equal(reloaded.decision('D').allowed,true,'Historical baseline survives restart');
+now+=1000;assert.equal(reloaded.decision('B').reason,'preview-baseline-unavailable','Expired history cannot revive a failure or baseline');
+const noHistory=new PreviewPolicy({configHistoryLimit:0},{},()=>now);noHistory.native('A',100,1);noHistory.native('B',100,1);
+assert.equal(noHistory.decision('A').reason,'preview-baseline-unavailable');
+assert.throws(()=>new PreviewPolicy({configHistoryLimit:17}),/configHistoryLimit/);
+assert.throws(()=>new PreviewPolicy({configHistoryLimit:1.5}),/configHistoryLimit/);
+const legacy=new PreviewPolicy({}, {version:1,key:'old',nativeMs:123,disabled:'preview-memory-budget',project:{windowStart:now,spentMs:5000,attempts:1,active:{reservedMs:5000}}},()=>now);
+legacy.native('new',200,1);const legacyRestart=new PreviewPolicy({},JSON.parse(JSON.stringify(legacy.state)),()=>now);
+assert.equal(legacyRestart.decision('old').reason,'preview-memory-budget');assert.equal(legacyRestart.state.project.spentMs,5000);assert.equal(legacyRestart.state.project.active,undefined);
+console.log('PASS measured preview policy, bounded configuration history and migration');

@@ -15,6 +15,10 @@ async function attempt(label){const before=fs.readFileSync(b.output),start=Date.
  const firstKey=b.performancePolicy.state.key;fs.writeFileSync(main,source('VersionBBBB'));await b.build('final');
  assert.notEqual(b.performancePolicy.state.key,firstKey);assert.equal((await attempt('changed-preamble')).reason,'preview-timeout-cooldown');
  assert.equal(b.performancePolicy.state.project.attempts,2);
+ const secondConfigKey=b.performancePolicy.state.key;
+ fs.writeFileSync(main,source('VersionAAAA'));await b.build('final');assert.equal(b.performancePolicy.state.key,firstKey);assert.equal(b.performancePolicy.state.timeouts,1,'Real preamble toggle restores earlier failed evaluation');
+ assert.equal(b.performancePolicy.decision(firstKey).reason,'preview-cooldown');assert.equal(b.performancePolicy.state.project.attempts,2);
+ fs.writeFileSync(main,source('VersionBBBB'));await b.build('final');assert.equal(b.performancePolicy.state.key,secondConfigKey);assert.equal(b.performancePolicy.state.timeouts,1);
  const secondKey=b.performancePolicy.state.key;fs.writeFileSync(bib,'@book{one,author={Author, Alice},title={TitleBBBB},year={2020}}');await b.build('final');assert.notEqual(b.performancePolicy.state.key,secondKey);
  b.start=async()=>{throw Error('Exhausted project must not start an engine');};
  assert.equal((await attempt('changed-bibliography')).reason,'preview-project-budget');

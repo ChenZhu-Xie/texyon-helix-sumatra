@@ -116,6 +116,8 @@ set FONTCONFIG_FILE=E:\Runtime\texlive\2024\texmf-var\fonts\conf\fonts.conf
 
 继续复用入口的产物摘要以减少发布准备的重复哈希，并用可回收的常驻采样进程在引擎操作边界检查内存。博论缓存请求本轮约减少 33 ms，短篇预览更及时的四次检查则约增加 85 ms；具体条件、采样器内存和保护限制见同一[优化记录](docs/hybrid-host-improvements.md)。需用 `just build-runner` 更新本机 runner，512 MiB 策略阈值和 Helix 默认 latexmk 保持不变。
 
+继续完成少量历史配置的评估缓存、流式 SyncTeX 映射和预览缓存 PDF 的分块校验。针对性对照中，真实博论映射的 Job 提交峰值约从 260 降到 112 MiB，耗时约持平，但 CPU 时间增加约 19%；大 PDF 缓存验证也减少了整文件缓冲。配置失效规则、实际收益与限制见同一[优化记录](docs/hybrid-host-improvements.md)及[测量数据](docs/hybrid-history-stream-results.json)。
+
 配置 `engine` 可选 `xelatex`（默认）、`pdflatex`、`lualatex`。后两者走对应的 latexmk 模式，共享调度优化，不使用 TeXyoN。资产和文献变化保守使用原生构建，由 latexmk 判断需要重新运行的规则。
 
 - `scripts/setup.ps1`：固定版本下载和校验。

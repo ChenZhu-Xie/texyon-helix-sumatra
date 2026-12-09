@@ -65,6 +65,9 @@ test-project-budget:
 test-io-worker:
     .runtime/bounded-runner.exe 3072 120 .runtime/io-worker-job node.exe scripts/io-worker-test.cjs
 
+test-synctex-stream:
+    .runtime/bounded-runner.exe 3072 120 .runtime/synctex-stream-job node.exe scripts/synctex-stream-test.cjs
+
 test-warmup-preflight:
     .runtime/bounded-runner.exe 3072 120 .runtime/warmup-preflight-job node.exe scripts/warmup-preflight-test.cjs
 
@@ -83,6 +86,10 @@ test-preview-stage:
 test-memory-guard:
     .runtime/bounded-runner.exe 3072 180 .runtime/memory-guard-job node.exe scripts/memory-guard-test.cjs
 
+# Serial production-worker mapping or opaque PDF cache validation.
+probe-history-stream action fixture module output:
+    .runtime/bounded-runner.exe 3072 180 '{{output}}-job' node.exe --expose-gc scripts/history-stream-probe.cjs '{{action}}' '{{fixture}}' '{{module}}' '{{output}}.json'
+
 # Real cache/preview requests; reverse baseline/current order in the second round.
 probe-hash-memory action config module output environment:
     .runtime/bounded-runner.exe 3072 240 '{{output}}-job' node.exe scripts/hash-memory-probe.cjs '{{action}}' '{{config}}' '{{module}}' '{{output}}.json' '{{environment}}'
@@ -96,7 +103,7 @@ probe-artifact action config module output environment:
     .runtime/bounded-runner.exe 3072 180 '{{output}}-job' node.exe scripts/artifact-io-probe.cjs '{{action}}' '{{config}}' '{{module}}' '{{output}}.json' '{{environment}}'
 
 # No parallel prerequisites: native engines stay serial and memory bounded.
-test-host: test-policy test-save-queue test-reads test-inputs test-burst test-retry test-stale test-project-budget test-io-worker test-warmup-preflight test-warmup-deadline test-io-pipe test-publication-io test-preview-stage test-memory-guard test-build test-service test-watch
+test-host: test-policy test-save-queue test-reads test-inputs test-burst test-retry test-stale test-project-budget test-io-worker test-synctex-stream test-warmup-preflight test-warmup-deadline test-io-pipe test-publication-io test-preview-stage test-memory-guard test-build test-service test-watch
 
 # Opt-in local protocol experiment; pinned source/dependencies must be staged.
 aux-prepare:
