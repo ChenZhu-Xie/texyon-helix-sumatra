@@ -63,15 +63,21 @@ async function benchmark(fixtureFile,mode,out){
  const configFile=path.join(out,'config.json');fs.writeFileSync(configFile,JSON.stringify({root,primary:fixture.primary,engine:fixture.engine,output:path.join(out,'result.pdf'),modeFile,pipe}));
  const bibliographyRounds=fixture.sample.startsWith('thesis')?1:2;
  const idleMs=Number(process.env.TEXYON_BENCH_IDLE_MS||3000);if(!Number.isFinite(idleMs)||idleMs<3000||idleMs>30000)throw Error('Invalid benchmark idle period');
- const result={sample:fixture.sample,mode,engine:fixture.engine,sourceSha256,rows:[],idle:[],warmups:[],idleMs,rounds:2,bibliographyRounds};
+ const result={schema:2,sample:fixture.sample,mode,engine:fixture.engine,sourceSha256,rows:[],idle:[],warmups:[],convergences:[],cancellation:[],idleMs,rounds:2,bibliographyRounds};
  const save=()=>fs.writeFileSync(path.join(out,'measurements.json'),JSON.stringify(result,null,2));
- const {SmartBuild}=require('./smart-build.cjs');let builder,trace=[];
+ const {SmartBuild}=require('./smart-build.cjs');let builder,trace=[],backgroundTrace;
  const originalBuild=SmartBuild.prototype.build,originalRequest=SmartBuild.prototype.request,originalRun=SmartBuild.prototype.run;
  const originalWarmup=SmartBuild.prototype.warmup;
  SmartBuild.prototype.warmup=async function(){const startEpochMs=Date.now();try{const r=await originalWarmup.call(this);result.warmups.push({startEpochMs,endEpochMs:Date.now(),...r});save();return r;}catch(e){result.warmups.push({startEpochMs,endEpochMs:Date.now(),error:e.message});save();throw e;}};
- SmartBuild.prototype.build=function(...args){builder=this;return originalBuild.apply(this,args);};
- SmartBuild.prototype.run=async function(...args){const r=await originalRun.apply(this,args);trace.push({kind:'build',requested:args[0],...r});return r;};
- SmartBuild.prototype.request=async function(m){const t=performance.now(),r=await originalRequest.call(this,m);trace.push({kind:'request',op:m.op,ms:performance.now()-t,status:r.status,rerun:r.rerun,reusedPrefix:r.reusedPrefix,shipouts:r.shipouts,pageCount:r.pageCount,published:r.published});return r;};
+ SmartBuild.prototype.build=async function(...args){
+  builder=this;if(args[0]!=='settle')return originalBuild.apply(this,args);
+  const key=this.pendingPreview?.key,startEpochMs=Date.now(),started=performance.now(),ownTrace=[];backgroundTrace=ownTrace;
+  try{const r=await originalBuild.apply(this,args);result.convergences.push({key,startEpochMs,endEpochMs:Date.now(),wallMs:performance.now()-started,...r,trace:ownTrace});save();return r;}
+  catch(error){result.convergences.push({key,startEpochMs,endEpochMs:Date.now(),wallMs:performance.now()-started,error:error.message,trace:ownTrace});save();throw error;}
+  finally{backgroundTrace=null;}
+ };
+ SmartBuild.prototype.run=async function(...args){const sink=args[0]==='settle'?backgroundTrace:trace,r=await originalRun.apply(this,args);sink?.push({kind:'build',requested:args[0],...r});return r;};
+ SmartBuild.prototype.request=async function(m){const sink=this.runMode==='settle'?backgroundTrace:trace,t=performance.now(),r=await originalRequest.call(this,m);sink?.push({kind:'request',op:m.op,ms:performance.now()-t,status:r.status,rerun:r.rerun,reusedPrefix:r.reusedPrefix,shipouts:r.shipouts,pageCount:r.pageCount,published:r.published});return r;};
  process.argv[2]=configFile;require('./helix-build-service.cjs');
  const request=data=>new Promise((resolve,reject)=>{let response='';const s=net.connect(pipe,()=>s.write(JSON.stringify(data)+'\n'));s.on('data',b=>response+=b);s.on('error',reject);s.on('end',()=>{try{resolve(JSON.parse(response));}catch(e){reject(e);}});});
  const latexLogs=()=>{
@@ -79,11 +85,11 @@ async function benchmark(fixtureFile,mode,out){
   return fs.readdirSync(state).filter(n=>n.startsWith('latexmk-')).map(n=>path.join(state,n));
  };
  let priorText='';
- function inspect(file){
+ function inspect(file,source=fs.readFileSync(main,'utf8'),bibText=fs.readFileSync(bib,'utf8')){
   const text=execFileSync('pdftotext',['-layout',file,'-'],{encoding:'utf8',windowsHide:true,maxBuffer:32*1024*1024,stdio:['ignore','pipe','ignore']});
-  const source=fs.readFileSync(main,'utf8'),markers=source.match(/BENCH(?:START|MIDDLE|END)[AB]{4}/g)||[];
+  const markers=source.match(/BENCH(?:START|MIDDLE|END)[AB]{4}/g)||[];
   const missing=markers.filter(m=>!text.includes(m)),obsolete=['START','MIDDLE','END'].map(p=>'BENCH'+p+(source.includes('BENCH'+p+'AAAA')?'BBBB':'AAAA')).filter(m=>text.includes(m));
-  const title=fs.readFileSync(bib,'utf8').match(/title=\{(BenchAlpha[A-Z]+)\}/)[1],beta=source.includes('\\nocite{benchalpha,benchbeta}');
+  const title=bibText.match(/title=\{(BenchAlpha[A-Z]+)\}/)[1],beta=source.includes('\\nocite{benchalpha,benchbeta}');
   const referenceChecks={titleCurrent:text.includes(title),oldTitleAbsent:!text.includes(title.endsWith('AAAA')?'BenchAlphaBBBB':'BenchAlphaAAAA'),citationSetCurrent:beta===text.includes('BenchBetaTitle')};
   const global=source.includes('{GlobalBBBB}')?'GlobalBBBB':'GlobalAAAA';
   const insertTokens=[...source.matchAll(/INSERTED(?:START|MIDDLE|END)[AB]{4}/g)].map(m=>m[0]);
@@ -96,13 +102,31 @@ async function benchmark(fixtureFile,mode,out){
  async function run(label,data={},options={}){
   trace=[];const logsBefore=new Set(latexLogs());
   if(options.dropResident&&builder)await builder.close();
+  const source=fs.readFileSync(main,'utf8'),bibText=fs.readFileSync(bib,'utf8');
   const startEpochMs=Date.now(),start=performance.now();let response;
   try{response=await request(data);}catch(e){response={error:e.message};}
   const totalMs=performance.now()-start,endEpochMs=startEpochMs+totalMs;
-  const row={label,startEpochMs,endEpochMs,totalMs,...response,trace};
+  const row={label,startEpochMs,endEpochMs,totalMs,...response,trace:trace.slice()};
   if(response.output&&!response.error){
-   try{row.verification=inspect(response.output);}catch(e){row.verificationError=e.message;}
-   const pdf=path.join(out,label+'.pdf');fs.copyFileSync(response.output,pdf);
+   // Preserve the first published file before the real service timer can
+   // replace it. PDF extraction is deferred until the timed stable milestone.
+   const pdf=path.join(out,label+'.pdf'),copyAt=performance.now();fs.copyFileSync(response.output,pdf);row.firstArtifactCopyMs=performance.now()-copyAt;
+   if(response.requiresConvergence&&options.waitStable!==false){
+    const deadline=performance.now()+200000;
+    while(!row.stable){
+     const event=result.convergences.find(e=>e.key===response.sourceKey&&e.startEpochMs>=endEpochMs-5);
+     if(event){
+      row.stable={status:event.status==='converged'?'ready':event.status==='superseded'||event.status==='convergence-cancelled'?'superseded':'failed',endEpochMs:event.endEpochMs,totalMs:event.endEpochMs-startEpochMs,backgroundMs:event.wallMs,reason:event.reason||event.error,convergence:event.convergence};
+      if(row.stable.status==='ready'){const stableFile=path.join(out,label+'-stable.pdf');fs.copyFileSync(response.output,stableFile);row.stable.verification=inspect(stableFile,source,bibText);}
+     }else if(performance.now()>deadline)row.stable={status:'not-completed',reason:'benchmark-wait-limit'};
+     else await new Promise(resolve=>setTimeout(resolve,5));
+    }
+   }else row.stable={status:response.requiresConvergence?'not-awaited':'ready',endEpochMs:response.requiresConvergence?undefined:endEpochMs,totalMs:response.requiresConvergence?undefined:totalMs,backgroundMs:0,convergence:response.convergence||'native'};
+   const stableText=priorText;
+   try{row.verification=inspect(pdf,source,bibText);if(row.stable.status==='ready'&&!row.stable.verification)row.stable.verification=row.verification;}catch(e){row.verificationError=e.message;}
+   // Extra fullPass validation must compare with the last stable file, not
+   // the provisional export which may legitimately have a different page count.
+   if(row.stable.status==='ready'&&response.requiresConvergence)priorText=stableText;
   }
   let logs=latexLogs().filter(f=>!logsBefore.has(f));
   if(mode==='latexmk'||data.jump){const f=path.join(root,path.basename(fixture.primary,'.tex')+'.fdb_latexmk');row.nativeDatabasePresent=fs.existsSync(f);}
@@ -112,12 +136,12 @@ async function benchmark(fixtureFile,mode,out){
   const blg=path.join(root,path.basename(fixture.primary,'.tex')+'.blg');
   row.directBiberLogMtimeMs=fs.existsSync(blg)?fs.statSync(blg).mtimeMs:null;
   result.rows.push(row);save();
-  fs.appendFileSync(path.join(path.dirname(out),'progress.jsonl'),JSON.stringify({sample:fixture.sample,mode,label,totalMs,error:row.error,bodyCurrent:row.verification?.bodyCurrent,referencesCurrent:row.verification?.referencesCurrent})+'\n');
-  console.log(JSON.stringify({sample:fixture.sample,mode,label,totalMs,error:row.error,body:row.verification?.bodyCurrent,references:row.verification?.referencesCurrent}));
+  fs.appendFileSync(path.join(path.dirname(out),'progress.jsonl'),JSON.stringify({sample:fixture.sample,mode,label,totalMs,convergence:row.convergence,stableMs:row.stable?.totalMs,stableStatus:row.stable?.status,error:row.error,bodyCurrent:row.verification?.bodyCurrent,referencesCurrent:row.stable?.verification?.referencesCurrent})+'\n');
+  console.log(JSON.stringify({sample:fixture.sample,mode,label,totalMs,convergence:row.convergence,stableMs:row.stable?.totalMs,stableStatus:row.stable?.status,error:row.error,body:row.verification?.bodyCurrent,references:row.stable?.verification?.referencesCurrent}));
   if(row.verificationError)throw Error(label+': PDF verification failed: '+row.verificationError);
   if(row.error&&!options.allowError)throw Error(label+': '+row.error);
   if(row.verification&&!row.verification.bodyCurrent)throw Error(label+': stale/missing body');
-  if(mode!=='texyon'&&row.verification&&!row.verification.referencesCurrent)throw Error(label+': stale bibliography');
+  if(mode!=='texyon'&&row.stable?.verification&&!row.stable.verification.referencesCurrent)throw Error(label+': stale bibliography');
   return row;
  }
  function edit(from,to){const s=fs.readFileSync(main,'utf8');if(!s.includes(from))throw Error('Missing edit target '+from);fs.writeFileSync(main,s.replace(from,to));}
@@ -147,6 +171,22 @@ async function benchmark(fixtureFile,mode,out){
    }
    await run('unchanged-'+round);
   }
+  // Two real saves with no synthetic hold. If there is a pending preview,
+  // attempt the second save while its background native fullPass is running.
+  // Report misses/unsupported routes rather than fabricating a cancellation.
+  edit('BENCHENDAAAA','BENCHENDBBBB');const burst=await run('burst-first',{}, {waitStable:false});
+  const cancelStart=Date.now();let observedRunning=false;
+  if(burst.requiresConvergence){
+   while(Date.now()-cancelStart<5000){
+    if(builder?.runMode==='settle'&&builder.convergenceOperation==='fullPass'){observedRunning=true;break;}
+    if(result.convergences.some(e=>e.key===burst.sourceKey&&e.startEpochMs>=burst.endEpochMs-5))break;
+    await new Promise(resolve=>setTimeout(resolve,1));
+   }
+  }
+  edit('BENCHENDBBBB','BENCHENDAAAA');const latest=await run('burst-latest');
+  const event=result.convergences.find(e=>e.key===burst.sourceKey&&e.startEpochMs>=burst.endEpochMs-5);
+  if(burst.requiresConvergence&&event)burst.stable={status:event.status==='converged'?'uninspected-before-new-save':event.status==='convergence-cancelled'||event.status==='superseded'?'superseded':'failed',reason:event.reason||event.error,backgroundMs:event.wallMs};
+  result.cancellation.push({first:'burst-first',latest:'burst-latest',previewPending:!!burst.requiresConvergence,observedRunning,backgroundStatus:event?.status,backgroundReason:event?.reason,cancelToBackgroundExitMs:event?Math.max(0,event.endEpochMs-latest.startEpochMs):null,latestFirstMs:latest.totalMs,latestStableMs:latest.stable?.totalMs});save();
   for(const pos of ['END','MIDDLE','START']){
    const block='\\par INSERTED'+pos+'AAAA\\par\n'+('Additional text changes paragraph lengths and downstream pagination. '.repeat(100))+'\\par\n';
    edit('% INSERT-'+pos,block+'% INSERT-'+pos);await run('insert-'+pos.toLowerCase());
@@ -163,11 +203,14 @@ async function benchmark(fixtureFile,mode,out){
   }
   await run('unchanged-after-bib');
   // Explicit forward-search request uses the service's real native path.
-  await run('jump-first',{jump:true});await run('jump-unchanged',{jump:true});
+  for(const label of ['jump-first','jump-unchanged']){
+   const jump=await run(label,{jump:true},{allowError:mode==='texyon'});
+   if(mode==='texyon'&&!/cannot provide SyncTeX/.test(jump.error||''))throw Error('Expected pure TeXyoN jump refusal');
+  }
   edit('BENCHENDBBBB','BENCHENDAAAA');await run('save-after-jump');
   await run('unchanged-final');
   await idle('final-resident');
-  if(builder?.engine){
+  if(builder?.engine&&builder.previewConverged&&builder.previewKey){
    trace=[];
    const before=priorText,t=performance.now(),startEpochMs=Date.now();
    const full=await builder.request({op:'fullPass'});builder.check(full);
@@ -176,7 +219,7 @@ async function benchmark(fixtureFile,mode,out){
    const file=path.join(out,'fullpass-validation.pdf');fs.writeFileSync(file,pdf.data);
    const text=execFileSync('pdftotext',['-layout',file,'-'],{encoding:'utf8',windowsHide:true,maxBuffer:32*1024*1024,stdio:['ignore','pipe','ignore']});
    result.fullPassCheck={startEpochMs,endEpochMs,totalMs,trace,rerun:full.rerun,textMatchesIncremental:text===before,body:inspect(file)};save();
-  }
+  }else result.fullPassCheckSkipped='No resident, published converged TeXyoN preview; native output is not this session';
   result.completed=true;
  }catch(e){result.error=e.stack;process.exitCode=1;}
  finally{await request({stop:true});save();}

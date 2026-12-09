@@ -320,3 +320,13 @@ TeXyoN 冷会话的源码/资源和原生 bbl 复制，以及增量 `.tex` 落�
 完整 `just test-host` 通过，新增真实引擎 deferred-preview 与实际管道 deferred-service 测试；随后补充内存增长、后台截止时间、同输入恢复以及 watch 自动收敛断言，并重跑相关组。旧的 blocking 收敛、文献更新、跳转、原生发布内容复核及过时保护仍有独立覆盖。实测与回归的源码指纹、Job 数据见 [deferred-preview-results.json](deferred-preview-results.json)。Helix 默认继续 latexmk，本次没有跑新全量三模式矩阵，固定 `7f1bdec` 的矩阵保留其原口径。
 
 复现用 `just probe-deferred <short|thesis> <config> <module> <output> <environment>`；输入输出只允许 `.runtime`。short 配置使用本次探测中的 Probe 数字标记及上述收益阈值，thesis 配置使用同一基准文末标记和事先提供的 bbl。旧模块保存 `49a0953` 的完整 scripts 目录、runner 与正常 .tools 相对布局。后台计时通过单独 converge 调用取得，排除空闲等待；如需阅读器真实可见时间，仍需另做 GUI 测量。汇总用 `node scripts/summarize-deferred-preview.cjs`。
+
+## 2026-12-10：最后全量测评口径与功能冻结
+
+生产功能保留 `f358a9b` 的 deferred 行为，后续只以修复问题和回归维护为主，不再继续接入协议实验、引擎内存或新调度功能。本次仅更新测评驱动与报告，默认资源策略和官方引擎不变。
+
+schema 2 将首次可见（服务返回首份已发布 PDF）与稳定完成（真实服务后台收敛任务返回）分开计时，后者含默认一秒空闲等待、收敛与再次导出，原生路径二者相同。首份文件立即复制以免被后续原子替换，复制成本保存在 JSON，PDF 提取验证放在稳定计时之后；没有测阅读器实际绘制。后台任务独立记录时间戳、协议阶段及资源区间，前台 trace 不再混入后台 fullPass。任务取消或失败不伪造稳定时间。
+
+旧矩阵的所有位置、两轮正文、长段增删、文献/引用、失去常驻状态、导言区、原样保存和跳转保留，每个支持组合再加连续两次保存：首份显示后暂不等收敛，尽可能在真实 fullPass 运行中保存最新版本，不插入人工延迟或修改引擎。未出现可取消后台时如实记录。共计划 8 个组合、265 次请求；纯 TeXyoN 的两次缺 bbl 和四次显式跳转拒绝属于预期拒绝，旧文献仍不进入有效稳定比较。原本 249 次请求的 blocking 数据归档为 [7f1bdec 报告](mode-benchmark-7f1bdec-report.md)，不是新默认性能。
+
+实际短篇 hybrid/纯 TeXyoN 的测评驱动验证完成：真实后台可以取消并交付最新保存，首次/稳定产物独立检查，旧文献和拒绝不被误计为快速成功。额外 fullPass 对照只针对已发布且已收敛的 TeXyoN 预览；只完成 compile 的预热会话不与原生 PDF 冒充同一个稳定会话。完整结果随后写入当前矩阵及 JSON；固定被测提交和二进制指纹，8 个重任务串行，4 GiB Job 和 4 GiB 系统余量保持。

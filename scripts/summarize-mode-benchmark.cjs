@@ -3,6 +3,7 @@ const base=path.resolve(process.argv[2]),output=process.argv[3];
 const bases=[base,...process.argv.slice(4).map(p=>path.resolve(p))];
 const metadata=bases.map(p=>JSON.parse(fs.readFileSync(path.join(p,'run.json'))));
 const os=require('node:os');
+if(metadata.some(m=>m.schema===2)){require('./summarize-phase-benchmark.cjs').summarize(bases,output);return;}
 function resources(dir){
  const monitor=JSON.parse(fs.readFileSync(path.join(dir,'result.json')));
  const samples=fs.readFileSync(path.join(dir,'resources.csv'),'utf8').trim().split(/\r?\n/).slice(1).map(l=>{const [epoch,elapsed,cpu,privateMiB,rss,processes]=l.split(',').map(Number);return {epoch,elapsed,cpu,privateMiB,rss,processes};});

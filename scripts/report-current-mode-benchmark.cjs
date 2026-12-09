@@ -1,6 +1,7 @@
 // Render every measured service request; keep rejected/stale work explicit.
 const fs=require('node:fs');
 const data=JSON.parse(fs.readFileSync(process.argv[2]));
+if(data.schema===2){require('./report-phase-benchmark.cjs').report(data,process.argv[3]);return;}
 const names={initial:'首次，无 aux/bbl','clean-no-bbl':'无 bbl 请求','unchanged-initial':'首次构建后原样保存','warm-edit':'预热用注释修改','unchanged-1':'第一轮正文后原样保存','unchanged-2':'第二轮正文后原样保存','global-preamble':'导言区宏修改','unchanged-after-bib':'文献操作后原样保存','jump-first':'首次显式跳转','jump-unchanged':'无变化重复跳转','save-after-jump':'跳转后文末正文保存','unchanged-final':'最后原样保存'};
 function name(label){
  if(names[label])return names[label];

@@ -120,6 +120,10 @@ set FONTCONFIG_FILE=E:\Runtime\texlive\2024\texmf-var\fonts\conf\fonts.conf
 
 2026-12-10 起，普通 TeXyoN 预览默认先 compile/export 显示未收敛结果，空闲后补 fullPass 收敛并更新同一 PDF；新保存可取消后台任务。`convergence` 明确区分 pending/converged/failed，最终构建和 hybrid 跳转仍使用可靠原生产物，可设 `previewConvergence: "blocking"` 恢复旧行为。博论纯 TeXyoN 两次文末临时预览约 5.7 秒，后台仍需约 40 秒且 Job 提交峰值约 3.45 GiB，不能据此声称默认 hybrid 已适合长篇常驻；短篇多一次导出也增加稳定结果总成本。实现、对照与限制见[优化记录](docs/hybrid-host-improvements.md)、[适配器说明](docs/smart-build.md)。本次未改官方协议，Helix 默认仍为 latexmk。
 
+最后一轮全量测评使用 schema 2：分别记录首份 PDF 与同一输入的稳定产物，保留所有旧场景，另加真实后台 fullPass 期间的连续保存；后台准备、收敛、取消、CPU 和内存单列。纯 TeXyoN 缺 bbl/跳转拒绝及旧文献不当作有效性能结果。复现仍用 `just benchmark-current`、summarize/report 脚本；旧 blocking 数据归档为 [7f1bdec 固定快照](docs/mode-benchmark-7f1bdec-report.md)，不会与新口径混算。
+
+生产功能以 `f358a9b` 的行为冻结，之后以缺陷修复和回归维护为主。可靠辅助状态协议、引擎内存改造和新的调度功能均不继续接入默认；资源门槛及 Helix 默认 latexmk 保留。
+
 配置 `engine` 可选 `xelatex`（默认）、`pdflatex`、`lualatex`。后两者走对应的 latexmk 模式，共享调度优化，不使用 TeXyoN。资产和文献变化保守使用原生构建，由 latexmk 判断需要重新运行的规则。
 
 - `scripts/setup.ps1`：固定版本下载和校验。
