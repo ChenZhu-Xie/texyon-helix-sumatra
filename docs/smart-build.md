@@ -11,23 +11,28 @@
 | 默认 auto，final | latexmk → XeLaTeX，执行所需的辅助工具和多轮构建 |
 | 显式 route=texyon，无参考文献，final | compile → fullPass，直到 rerun=false，再 export |
 | 含参考文献，final | 隔离工作目录中运行 latexmk.exe，由其调度 XeLaTeX、Biber/BibTeX、PDF 导出 |
-| auto，preview，引擎已准备好且仅正文变化 | compile → fullPass 至 rerun=false → export；有时间预算及原生回退 |
+| auto，preview，引擎已准备好且仅正文变化 | compile → export，先发布未收敛预览；空闲后 fullPass 收敛并更新同一 PDF |
 | 含参考文献，preview，文献或常见引用命令变化 | 完成 final 后直接返回其 PDF/SyncTeX，当前响应不再生成第二份预览 |
 | route=latexmk，任何模式 | 只走 latexmk / 配置的引擎，不启动 TeXyoN |
 | engine=pdflatex 或 lualatex，任何模式 | latexmk -pdf 或 -lualatex；共享缓存、请求合并和过期结果保护 |
 | 图片/PDF 资产变动，preview | 原生完整构建；latexmk 自行决定是否需要重新处理文献 |
 | 非 TeX 文件改变或源文件删除 | 重启 TeXyoN 会话，避免缓存旧资产 |
-| 错误、输入在构建中变化、原生路径 5 轮仍不收敛 | 拒绝发布，保留原 PDF |
+| 前台编译错误或输入在构建中变化 | 拒绝该次发布，保留已显示 PDF |
+| 后台收敛错误、超预算或五轮仍未稳定 | 保留临时预览并返回失败状态，关闭引擎；hybrid 下次保存原生回退，显式 final/跳转仍走可靠构建 |
 
-所有 TeXyoN PDF 发布前都执行 `fullPass/rerun` 循环，最多五轮，直到明确返回 `rerun=false`。包括普通 preview，缓存只复用已经通过该检查的结果。不会再缓存或发布初始 193 页、仍需重排的博论预览。纯模式不收敛时拒绝发布；auto 关闭引擎并返回原生结果。收敛指 TeXyoN 自身辅助文件稳定，不代表两个引擎排版相同或所有引用都存在。
+默认 `previewConvergence: "deferred"`，成功且完整的 compile 后先 export 并显示 PDF，此时可能存在旧页码、旧目录或尚未稳定的引用。返回 `convergence: "pending"`、`requiresConvergence: true`，普通引用状态为 `referenceStatus: "provisional"`，不能当作 final。缓存命中保留这一状态，不会把“文件没变化”升级为“已收敛”。`sourceKey` 对应本次输入内容与上下文；内容哈希和过时版本检查仍保留。设置 `previewConvergence: "blocking"` 可恢复每次发布前等待收敛的行为。
 
-保存服务先交付原生结果，空闲一秒后尝试准备 TeXyoN：只排版和收敛，不导出或替换 PDF；新请求会中断准备，避免排队等待。`previewBudgetMs` 默认 5000，限制准备和一次前台预览的整段耗时。超时后对相同环境和非 TeX 输入记住停用原因，不在每次正文编辑后反复探测；改变相关输入后可重新准备。长篇一次排版就超过预算时，hybrid 自动保持原生链路，失去旧的未收敛增量预览速度，但保留稳定输出和有界额外成本。严格纯模式不受此原生回退策略影响。
+服务/watch 空闲后补做 fullPass，最多五轮，直到 rerun=false，再导出并替换同一预览路径，返回 `status: "converged"`、`convergence: "converged"`。后台操作前后检查输入；异步等待后重新按内容验证，旧版本不能覆盖新版本。新保存、final、跳转或停止先取消后台操作；优先发送官方 cancel，原生操作一秒内不响应则终止该引擎。正常取消可继续复用会话；中断后续预览依然标为未收敛。后台失败返回 `convergence-failed`，保留临时 PDF 并暴露 `convergence: "failed"`，不无限重试。收敛只能说明 TeXyoN 自身辅助状态稳定，不代表文献来源已验证、两个引擎排版相同或所有字形正确。
 
-auto 还通过 `preview-policy.cjs` 依据实测决定是否准备和保留引擎。原生耗时用完整调用时间除以本次 XeLaTeX 轮数，取当前配置下已观察到的最小值，作为保守的单轮参考；这不是与每种编辑逐一配对的性能测量。准备时先用 fullPass 均值作为预览耗时下界，明显不可能获益就退出；实际预览包含 compile、收敛、export、资源查询及检查，继续累计节省时间与尚未回收的准备成本。两个实际预览连续未达到默认 20% 且至少 100 ms 的节省要求则停用；准备成本按最多八次后续编辑回收评估。取消准备的耗时也计入成本。默认阈值为启发式，可用 `previewPolicy` 覆盖，不声称适合所有项目。
+默认 `previewConvergenceDelayMs: 1000`；`convergenceBudgetMs` 未设置时，hybrid 使用现有 previewBudgetMs（五秒），纯 TeXyoN 使用 180 秒。新配置不自动放宽内存或准备预算。后台超时并不让未收敛预览变成可靠产物；后续显式 final/跳转仍可交付原生结果。低层单次 CLI 的 preview 只发布临时结果然后关闭；手动嵌入方须调用 `await builder.converge()` 或使用 blocking，服务/watch 才自动安排后台任务。
+
+保存服务先交付原生结果，空闲一秒后尝试准备 TeXyoN；deferred 下准备只完整 compile，不导出或替换 PDF，也不等待 fullPass。新请求会中断准备。`previewBudgetMs` 默认 5000，限制准备和一次前台预览的整段耗时。长篇首次 compile 仍超过五秒或内存超过默认 512 MiB 时，hybrid 仍原生回退；不能据纯 TeXyoN 的快速临时预览宣称默认 hybrid 已适合数 GiB 常驻。严格纯模式不受 hybrid 的收益与资源回退策略影响。
+
+auto 还通过 `preview-policy.cjs` 依据实测决定是否准备和保留引擎。原生耗时用完整调用时间除以本次 XeLaTeX 轮数，取当前配置下已观察到的最小值，作为保守的单轮参考；这不是与每种编辑逐一配对的性能测量。deferred 准备使用 compile 耗时作为下界，blocking 使用 fullPass 均值。实际前台预览包含 compile、必要收敛、export、资源查询及检查；后台收敛全部墙钟（含取消/失败）另记入 `convergenceMs`、准备债务并扣减累计收益，不能因为前台更快就将后台工作当成免费。两个实际预览连续未达到默认 20% 且至少 100 ms 的节省要求则停用；准备成本按最多八次后续编辑回收评估。默认阈值为启发式，策略键升级使旧 blocking 评估不阻断 deferred，项目总预算仍保留。
 
 同一份预览若随后又要求原生更新，其额外成本也计入；至少出现两次且达到预览次数的一半时，停用原因是 `preview-frequent-native-refresh`。准备两次被新请求取消则冷却五分钟，避免连续编辑期间反复启动。还未回收准备成本的引擎空闲一分钟就释放并冷却；已经回收成本的仍遵循原有自适应空闲/内存压力策略。
 
-`bounded-runner.exe memory <pid>` 只读查询原生引擎工作集，Node 加上自身 RSS 估算常驻开销。默认最多每十秒查询一次，512 MiB 以上则停止保留预览引擎；这不是整个进程树的硬内存上限，也可能重复统计共享页。未知内存值时先关闭引擎并冷却，不假定资源为零。继续由原有 Job 保护器限制整个进程树。升级源代码后先运行 `just build-runner` 更新本机二进制，旧二进制没有 memory 子命令时只影响 hybrid 准备，不影响纯 latexmk。
+`bounded-runner.exe memory-stream` 通过一个可回收的采样进程读取当前工作集，包含采样器自身与 Node RSS，前台 compile 前后、export 后和后台 fullPass 后强制刷新；其他附带查询最多缓存十秒。512 MiB 以上则停止保留预览引擎；这不是整个进程树的硬内存上限，也可能重复统计共享页。未知内存值时先关闭引擎并冷却，不假定资源为零。继续由原有 Job 保护器限制整个进程树。升级源代码后先运行 `just build-runner` 更新本机二进制。
 
 诊断保存在输出旁 `.smart-build-<文件名>/preview-profile.json`，包含原生参考、准备成本、实际预览耗时、节省估计、驻留内存和停用/冷却状态。它按环境、非 TeX 输入及主文件导言区内容隔离；正文变化不重置，相关配置/文献/宏包或导言区变化后重新评估。已有原生缓存但还没有性能样本时，不盲目准备，等待下一次实际原生构建。纯 TeXyoN 和显式纯路线不使用收益回退。
 
@@ -37,7 +42,7 @@ auto 还通过 `preview-policy.cjs` 依据实测决定是否准备和保留引�
 
 文献变化提示包括非 tex 输入（排除 PDF/PNG/JPEG/GIF/BMP/TIFF/EPS/SVG 渲染资产）、同样排除渲染资产的已跟踪外部依赖，以及 tex 中名称含 cite/bibliography/bibresource 的命令及其参数。这是调度提示而非 TeX 解析器；自定义宏、条件引用、复杂参数可能漏检，正式构建始终交由原生工具处理。结果 `referenceStatus`：原生为 `native`，通过 TeXyoN 收敛检查为 `converged`；纯 TeXyoN 含文献仍为 `supplied-bibliography-not-validated`，不保证提供的 bbl 与文献源对应。TeXyoN 预览与原生完整结果对应不同输入时仍返回 `requiresFinal: true`。
 
-本轮回归入口 `scripts/smart-build-test.cjs`，核心测试为 `smart-build-convergence-test.cjs`：检查同一路径发布、文献更新只返回原生结果、跳转后保留可用引擎、fullPass 稳定性、预算停用、准备取消、输入变化保护和失败时保留旧 PDF。历史测评见 [mode-benchmark-report.md](mode-benchmark-report.md)；修复后的针对性复测单独记录，不将旧增量预览性能算作新收敛策略性能。
+阻塞收敛回归保留在 `smart-build-convergence-test.cjs`，使用显式 blocking；新默认路径由 `deferred-preview-test.cjs`、`deferred-service-test.cjs` 覆盖真实预览、延后收敛、后台取消、同时间戳变化、失败/超时/超内存、文献更新、跳转和恢复。`just test-host` 串行运行这两类路径。固定 `7f1bdec` 的三模式矩阵采用旧 blocking 口径，不能当作新默认 deferred 的即时预览耗时。
 
 latexmk 成功退出是其依赖收敛判断；论文可能仍有标签变化、缺少引用等警告，返回 `warnings: true`，详细信息留在工作目录日志中。不会把此状态称为引用全部正确；仍请求 Biber 则拒绝发布。
 
@@ -47,7 +52,7 @@ latexmk 成功退出是其依赖收敛判断；论文可能仍有标签变化、
 
 Helix 保存入口为 dotfiles 的 `latex/save.cjs`，通过 named pipe 调用本仓库 `helix-build-service.cjs`，每次请求读取 mode.json，模式变化时关闭旧引擎。纯 latexmk 模式保留原目录行为。**hybrid 保存与跳转共用同一个 SmartBuild、隔离目录中的 `final` 状态和已发布 PDF 路径**，不再在原项目目录另建第二套 aux/bbl。跳转返回当前原生结果；输入无变化则复用缓存。正文变化但文献和依赖未失效时，跳转保留可用的 TeXyoN 引擎。两条引擎链路仍有各自辅助状态，不能跨引擎直接混用 aux。
 
-`synctex-map.cjs` 将原生 SyncTeX 中属于项目副本的 Input 路径映射回原源码，并按 UTF-8 字节数重算 `!` 锚点；与发布 PDF 使用相同文件名。TeXyoN 预览替换该 PDF 时移除旧 SyncTeX，不冒用其他排版的坐标。显式跳转会恢复/构建匹配的原生 PDF 和 SyncTeX。保存客户端已有的 record/jump 接口无需更改，原 ViewerBridge/profile 保留。纯模式仍仅打开预览。尚未进行 Helix/Sumatra GUI 跳转验证；本机 synctex CLI 的中文路径正向查询有编码限制，不能由 ASCII/空格路径的 CLI 成功推断所有 GUI 路径成功。
+`synctex-map.cjs` 将原生 SyncTeX 中属于项目副本的 Input 路径映射回原源码，并按 UTF-8 字节数重算 `!` 锚点；与发布 PDF 使用相同文件名。TeXyoN 预览替换该 PDF 时移除旧 SyncTeX，不冒用其他排版的坐标。hybrid 显式跳转会恢复/构建匹配的原生 PDF 和 SyncTeX。保存客户端已有的 record/jump 接口无需更改，原 ViewerBridge/profile 保留。纯 TeXyoN 显式 jump 现在拒绝并提示切到 hybrid/latexmk；普通保存仍返回预览。尚未进行 Helix/Sumatra GUI 跳转验证；本机 synctex CLI 的中文路径正向查询有编码限制，不能由 ASCII/空格路径的 CLI 成功推断所有 GUI 路径成功。
 
 映射后的 SyncTeX 现在按原生 SyncTeX 内容、根目录映射和输入文件清单缓存到 `mapped.synctex.gz`，关联元数据在 `mapped-synctex.json`；跨进程复用，缓存损坏则重建。原生缓存命中仍校验输入、原生 PDF/SyncTeX 和发布文件的内容哈希，但不重复解压映射，也不重写相同的发布 PDF/SyncTeX。原文内容相同但保存时间变新时，仅更新 PDF 时间戳，兼容阅读器跳转前的新鲜度检查。结果 `publication` 标明 mapping/pdf/synctex 是复用还是写入。针对性 A/B 和策略回归见[收益策略与发布缓存](hybrid-policy-report.md)。
 
@@ -81,7 +86,7 @@ set FONTCONFIG_FILE=E:\Runtime\texlive\2024\texmf-var\fonts\conf\fonts.conf
 .runtime\bounded-runner.exe 6144 1200 .runtime\smart-run-001 node.exe scripts\smart-build.cjs D:\test\build.local.json final
 ```
 
-模式可换为 `preview`。CLI 每次结束都会关闭引擎；在同一受保护 Node 进程中复用 `new SmartBuild(config)` 时，可在原生结果交付后调用 `await builder.warmup()`，成功后后续正文编辑使用收敛预览。Helix 服务与 watch 自动管理准备，手工调用方可用 `cancelWarmup()` 中断。结束时 `await builder.close()`。任务串行排队，输出目录文件锁拒绝同时构建。强制终止可能留下 `build.lock`，确认原进程已退出后才可移除。
+模式可换为 `preview`。CLI 每次结束都会关闭引擎；在同一受保护 Node 进程中复用 `new SmartBuild(config)` 时，可在原生结果交付后调用 `await builder.warmup()`，随后 `build('preview')` 先返回未收敛结果，空闲时 `await builder.converge()`。Helix 服务与 watch 自动管理准备和收敛；手工调用方可用 `cancelWarmup()`、`cancelConvergence()` 中断后台工作。结束时 `await builder.close()`。任务串行排队，输出目录文件锁拒绝同时构建。强制终止可能留下 `build.lock`，确认原进程已退出后才可移除。
 
 也可以用常驻监听入口（cmd，保护器此例最多运行一小时）：
 

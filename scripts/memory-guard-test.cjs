@@ -4,7 +4,7 @@ if(process.env.TEXYON_BOUNDED_JOB!=='1')throw Error('Use bounded runner');
 const out=path.resolve(__dirname,'../.runtime/memory-guard-'+Date.now()),root=path.join(out,'src');fs.mkdirSync(root,{recursive:true});
 const main=path.join(root,'main.tex'),source=n=>String.raw`\documentclass{article}\begin{document}Memory${n}.\label{first} Ref \ref{first}.\end{document}`;
 fs.writeFileSync(main,source('AAAA'));const rows=[];
-const config={root,primary:'main.tex',previewPolicy:{paybackEdits:10000,minSavingMs:0,minSavingRatio:0}};
+const config={root,primary:'main.tex',previewConvergence:'blocking',previewPolicy:{paybackEdits:10000,minSavingMs:0,minSavingRatio:0}};
 (async()=>{
  const probe=new(require('./memory-probe.cjs').MemoryProbe)();
  try{

@@ -288,3 +288,35 @@ TeXyoN 冷会话的源码/资源和原生 bbl 复制，以及增量 `.tex` 落�
 博论整轮 Job 提交峰值：hybrid 852.32 MiB、latexmk 501.16 MiB、纯 TeXyoN 3690.86 MiB。hybrid 采样工作集峰值落在最终超时的后台预热区间；512 MiB 是采样后决策阈值，不能中断单次引擎内部的分配，独立 Job 硬限仍有必要。纯 TeXyoN 本轮通过了上一轮失败的文中长段删除，完成全部场景；没有提高上限或重启后补测，但一次未复现不能证明此前分配问题已根治。其文献修改后的旧 bbl 和不提供 SyncTeX 的跳转仍不可视为等价功能。
 
 本轮支持继续保持 Helix 默认 latexmk。下一步若要明显改善长篇，应针对可靠辅助状态协议、收敛和 PDF 导出，而不是期望再省少量宿主扫描/哈希就消除数十秒排版。例：纯 TeXyoN 博论首轮文末编辑 compile 只有 0.311 秒，但 fullPass 44.879 秒、导出 6.675 秒，完整请求 52.251 秒。进一步修改发布/文件缓冲或调度仍可研究，但目前收益与正确性/内存代价的性价比不如已经完成的采样优化；本轮没有继续扩张生产实现。
+
+## 2026-12-10：先展示预览、空闲后收敛
+
+用户明确接受展示尚未稳定的预览后，默认预览改为 deferred：成功且完整的 compile 后立即 export、发布并返回 `convergence: pending`；缓存命中仍保留 pending。空闲一秒后串行执行 fullPass 至 rerun=false（最多五轮），再次 export 并更新同一路径，状态才变成 converged。首次预览可能暂时页数较少、目录或引用不稳定；这项变化是交付语义的改变，不能继续用旧“所有预览发布前已经收敛”的描述。最终编译与 hybrid 显式跳转的原生/SyncTeX 路径保留。纯 TeXyoN 含文献仍标为 supplied-bibliography-not-validated，显式跳转拒绝并提示切到支持 SyncTeX 的模式。
+
+这次只使用官方协议既有 compile/fullPass/export/cancel，未修改 TeXyoN 源码或二进制，未接入本地辅助状态协议实验。`previewConvergence: blocking` 保留旧的等待收敛行为。后台默认预算：hybrid 继承五秒，纯 TeXyoN 为 180 秒，可用 `convergenceBudgetMs` 指定；内存阈值和项目准备总预算没有放宽。准备阶段在 deferred 下只完成 compile，不提前 fullPass。后台的墙钟耗时，包括取消和失败，记入策略债务及 convergenceMs，不能把后台额外工作视作免费。
+
+新保存、final、jump 和停止都优先取消后台收敛；先发送官方 cancel，原生操作一秒内不响应就结束该引擎。普通协作取消可保留健康会话，取消后的新版本仍重新 compile。源码、依赖、上下文和版本在阶段边界及最终发布前复核，旧任务不得覆盖新预览。收敛失败、超内存或超时保留已显示的临时 PDF，并明确暴露 failed，不无限重试；hybrid 引擎丢失后，同样内容再次保存也回退原生，而不是永久复用失败的临时产物。显式 final 始终可请求可靠原生结果。完整状态与嵌入调用方法见 [智能构建](smart-build.md)。
+
+短篇对照以 `49a0953` 的完整脚本/同版 runner 为基线，冻结环境，两轮旧→新、新→旧，每进程三次等长正文编辑，共十二次请求。为保留可比较的常驻引擎，沿用此前仅放宽收益判定的配置（paybackEdits=10000、minSavingMs/Ratio=0、poorSamples=100），仍保持默认内存和五秒预算。稳定后的归一化文本摘要逐次一致。下表均值每版六次；桌面负载及 OS 缓存未隔离，不能据六次样本推断最坏或 p95/p99。
+
+| 短篇正文编辑 | blocking 基线 | deferred |
+|---|---:|---:|
+| 首次可见 PDF 均值 | 242.04 ms | 224.51 ms |
+| 后台收敛/再导出均值 | — | 204.12 ms |
+| 到稳定 PDF 的工作时间合计 | 242.04 ms | 428.62 ms |
+
+短篇首次响应约减少 17.53 ms（7.2%），完整稳定工作时间增加约 186.58 ms（77.1%）。短篇 fullPass 本来很快，额外的第二次 PDF 导出反而是主要代价；先显示不等于总工作量减少。合计不含默认一秒空闲延迟或 PDF 检查/阅读器刷新。
+
+博论只用纯 TeXyoN、现有 supplied bbl 和独立副本验证同一新路径：一次冷预览、两次等长文末编辑，每次再收敛，最后独立追加 fullPass/export 对照。该项受 4 GiB Job 和 4 GiB 系统余量限制；没有为了复现速度提高默认 hybrid 的预算或内存阈值。
+
+| 博论纯 TeXyoN | 首次临时预览 | 后台收敛至稳定 | 工作时间合计 | 临时/稳定页数 |
+|---|---:|---:|---:|---:|
+| 冷会话首次排版 | 43.129 s | 111.939 s | 155.068 s | 193 / 205 |
+| 文末等长编辑 1 | 5.761 s | 41.117 s | 46.878 s | 205 / 205 |
+| 文末等长编辑 2 | 5.719 s | 39.919 s | 45.638 s | 205 / 205 |
+
+文末首次可见均值约 5.74 秒，主要仍是完整 PDF 导出；此前矩阵的约 49–52 秒使用 blocking、不同运行次序，不能作为严格交替 A/B 加速比。博论三个稳定结果的归一化文本一致，最终额外 fullPass 返回 rerun=false、导出文本和 205 页一致；字体映射和可提取文本的限制仍保留，不声称像素/全部字形等价。Job 提交峰值 3529.52 MiB（约 3.45 GiB），说明默认 hybrid 仍不适合保留这份长篇引擎。首次只显示 193 页正是用户授权接受的临时状态，并不假装已经完整收敛。
+
+完整 `just test-host` 通过，新增真实引擎 deferred-preview 与实际管道 deferred-service 测试；随后补充内存增长、后台截止时间、同输入恢复以及 watch 自动收敛断言，并重跑相关组。旧的 blocking 收敛、文献更新、跳转、原生发布内容复核及过时保护仍有独立覆盖。实测与回归的源码指纹、Job 数据见 [deferred-preview-results.json](deferred-preview-results.json)。Helix 默认继续 latexmk，本次没有跑新全量三模式矩阵，固定 `7f1bdec` 的矩阵保留其原口径。
+
+复现用 `just probe-deferred <short|thesis> <config> <module> <output> <environment>`；输入输出只允许 `.runtime`。short 配置使用本次探测中的 Probe 数字标记及上述收益阈值，thesis 配置使用同一基准文末标记和事先提供的 bbl。旧模块保存 `49a0953` 的完整 scripts 目录、runner 与正常 .tools 相对布局。后台计时通过单独 converge 调用取得，排除空闲等待；如需阅读器真实可见时间，仍需另做 GUI 测量。汇总用 `node scripts/summarize-deferred-preview.cjs`。

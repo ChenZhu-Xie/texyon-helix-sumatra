@@ -1,5 +1,5 @@
 // Measurements guide auto routing only. No engine-specific correctness claims.
-const measurements=['nativeMs','nativeSamples','disabled','cooldownUntil','retryPending','timeouts','failedPreparationMs','pendingCancelledMs','residentMiB','warmupMs','debtMs','cancelled','previews','poor','nativeRefreshes','totalSavingMs','previewMs','nativeRefreshMs','cancelledPreparationMs'];
+const measurements=['nativeMs','nativeSamples','disabled','cooldownUntil','retryPending','timeouts','failedPreparationMs','pendingCancelledMs','residentMiB','warmupMs','debtMs','cancelled','previews','poor','nativeRefreshes','totalSavingMs','previewMs','nativeRefreshMs','cancelledPreparationMs','convergenceMs','convergenceSamples'];
 const historyEntry=(state,usedAt)=>Object.fromEntries([['key',state.key],['usedAt',usedAt],...measurements.filter(name=>Object.hasOwn(state,name)).map(name=>[name,state[name]])]);
 class PreviewPolicy {
  constructor(options={},saved={},now=()=>Date.now()){
@@ -108,7 +108,8 @@ class PreviewPolicy {
   const s=this.scope(key),cost=elapsedMs+Math.max(0,s.debtMs||0)+(s.pendingCancelledMs||0);
   s.warmupMs=elapsedMs;s.debtMs=cost;s.pendingCancelledMs=0;s.cancelled=0;s.retryPending=false;s.previews=0;s.poor=0;s.nativeRefreshes=0;s.totalSavingMs=0;
   const memory=this.memory(residentMiB);if(!memory.allowed)return memory;
-  // A fullPass alone is a lower bound: real previews also compile and export.
+  // Blocking passes or deferred compile alone are only lower bounds; actual
+  // previews also export and background convergence is charged separately.
   const lowerBound=settleMs/Math.max(1,passes),saving=s.nativeMs-lowerBound;
   if(saving<this.options.minSavingMs||saving<s.nativeMs*this.options.minSavingRatio)return this.disable('preview-settle-cost');
   if(cost>saving*this.options.paybackEdits)return this.disable('preview-preparation-cost');
@@ -131,6 +132,10 @@ class PreviewPolicy {
   s.totalSavingMs=(s.totalSavingMs||0)-cost;s.debtMs=(s.debtMs||0)+cost;
   if(s.nativeRefreshes>=2&&s.nativeRefreshes/Math.max(1,s.previews)>=0.5)return this.disable('preview-frequent-native-refresh');
   return {allowed:true};
+ }
+ background(key,elapsedMs){
+  const s=this.scope(key),cost=Math.max(0,elapsedMs);s.convergenceSamples=(s.convergenceSamples||0)+1;s.convergenceMs=(s.convergenceMs||0)+cost;
+  s.debtMs=(s.debtMs||0)+cost;s.totalSavingMs=(s.totalSavingMs||0)-cost;
  }
  cancelled(key,elapsedMs){
   this.finishPreparation(elapsedMs);

@@ -25,7 +25,7 @@ async function until(test){const start=Date.now();while(!test()){if(Date.now()-s
  const out=path.resolve(__dirname,'../.runtime/watch-test-'+Date.now()),root=path.join(out,'src');fs.mkdirSync(root,{recursive:true});
  const main=path.join(root,'main.tex');const source=t=>String.raw`\documentclass{article}\begin{document}${t}\end{document}`;
  fs.writeFileSync(main,source('WatchAAAA'));
- const events=[],errors=[];const service=watch({root,primary:'main.tex',output:path.join(out,'main.pdf'),watch:{debounceMs:100,idleMs:1000}},{onResult:r=>events.push(r),onError:e=>errors.push(e)});
+ const events=[],errors=[];const service=watch({root,primary:'main.tex',output:path.join(out,'main.pdf'),previewConvergenceDelayMs:100,watch:{debounceMs:100,idleMs:1000}},{onResult:r=>events.push(r),onError:e=>errors.push(e)});
  try{
   await until(()=>events.some(r=>r.status==='warmup-ready'));const first=service.builder.engine;
   assert.equal(events.find(r=>r.status==='warmup-ready').timings.lifecycle.action,'started');
@@ -33,6 +33,7 @@ async function until(test){const start=Date.now();while(!test()){if(Date.now()-s
   await until(()=>events.filter(r=>r.status==='built').length===2);assert.equal(service.builder.engine,first);
   assert.equal(events.filter(r=>r.status==='built')[1].timings.lifecycle.action,'reused');
   const text=require('node:child_process').execFileSync('pdftotext',[path.join(out,'main.preview.pdf'),'-'],{encoding:'utf8',windowsHide:true});assert.match(text,/WatchBBBB/);
+  assert.equal(events.filter(r=>r.status==='built')[1].convergence,'pending');await until(()=>events.some(r=>r.status==='converged'));assert.equal(service.builder.previewStatus().convergence,'converged');
   await until(()=>events.some(r=>r.status==='engine-released'));assert.equal(service.builder.engine,null);
   const nativeCount=events.filter(r=>r.backend==='latexmk-xelatex-biber').length;
   fs.writeFileSync(service.commandFile,JSON.stringify({id:1,mode:'final'}));

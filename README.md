@@ -118,6 +118,8 @@ set FONTCONFIG_FILE=E:\Runtime\texlive\2024\texmf-var\fonts\conf\fonts.conf
 
 继续完成少量历史配置的评估缓存、流式 SyncTeX 映射和预览缓存 PDF 的分块校验。针对性对照中，真实博论映射的 Job 提交峰值约从 260 降到 112 MiB，耗时约持平，但 CPU 时间增加约 19%；大 PDF 缓存验证也减少了整文件缓冲。配置失效规则、实际收益与限制见同一[优化记录](docs/hybrid-host-improvements.md)及[测量数据](docs/hybrid-history-stream-results.json)。
 
+2026-12-10 起，普通 TeXyoN 预览默认先 compile/export 显示未收敛结果，空闲后补 fullPass 收敛并更新同一 PDF；新保存可取消后台任务。`convergence` 明确区分 pending/converged/failed，最终构建和 hybrid 跳转仍使用可靠原生产物，可设 `previewConvergence: "blocking"` 恢复旧行为。博论纯 TeXyoN 两次文末临时预览约 5.7 秒，后台仍需约 40 秒且 Job 提交峰值约 3.45 GiB，不能据此声称默认 hybrid 已适合长篇常驻；短篇多一次导出也增加稳定结果总成本。实现、对照与限制见[优化记录](docs/hybrid-host-improvements.md)、[适配器说明](docs/smart-build.md)。本次未改官方协议，Helix 默认仍为 latexmk。
+
 配置 `engine` 可选 `xelatex`（默认）、`pdflatex`、`lualatex`。后两者走对应的 latexmk 模式，共享调度优化，不使用 TeXyoN。资产和文献变化保守使用原生构建，由 latexmk 判断需要重新运行的规则。
 
 - `scripts/setup.ps1`：固定版本下载和校验。

@@ -4,7 +4,7 @@ const out=path.resolve(__dirname,'../.runtime/stale-preview-'+Date.now()),root=p
 const main=path.join(root,'main.tex'),source=n=>String.raw`\documentclass{article}\begin{document}Revision${n}.\label{first} Ref \ref{first}.\end{document}`;
 fs.writeFileSync(main,source(0));const modeFile=path.join(out,'mode.json'),pipe='\\\\.\\pipe\\stale-preview-'+process.pid;
 fs.writeFileSync(modeFile,JSON.stringify({mode:'hybrid'}));const config=path.join(out,'config.json');
-fs.writeFileSync(config,JSON.stringify({root,primary:'main.tex',output:path.join(out,'result.pdf'),pipe,modeFile,previewWarmupDelayMs:60000,previewPolicy:{paybackEdits:10000,minSavingMs:0,minSavingRatio:0,projectPreparationLimit:100,projectPreparationLimitMs:1000000}}));
+fs.writeFileSync(config,JSON.stringify({root,primary:'main.tex',output:path.join(out,'result.pdf'),previewConvergence:'blocking',pipe,modeFile,previewWarmupDelayMs:60000,previewPolicy:{paybackEdits:10000,minSavingMs:0,minSavingRatio:0,projectPreparationLimit:100,projectPreparationLimitMs:1000000}}));
 const originalBuild=SmartBuild.prototype.build,originalRequest=SmartBuild.prototype.request;let builder,gate,release,held=false,ops=[],builds=[];
 SmartBuild.prototype.build=async function(...args){builder=this;const result=await originalBuild.apply(this,args);builds.push({requested:args[0],...result,engineOps:ops.filter(op=>['compile','fullPass','export'].includes(op))});return result;};
 SmartBuild.prototype.request=async function(message){

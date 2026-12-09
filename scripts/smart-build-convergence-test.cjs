@@ -14,7 +14,7 @@ fs.writeFileSync(main,source);fs.writeFileSync(path.join(root,'chapter.tex'),'Ch
 fs.writeFileSync(bib,'@book{alpha,author={Alpha, Alice},title={OriginalTitle},year={2020}}');
 // Correctness assertions must not depend on noisy performance thresholds;
 // policy math is tested separately and the real service probe uses defaults.
-const config={root,primary:'main.tex',output:path.join(out,'document.pdf'),unifiedOutput:true,previewBudgetMs:10000,previewPolicy:{paybackEdits:10000,minSavingMs:0,minSavingRatio:0}};
+const config={root,primary:'main.tex',output:path.join(out,'document.pdf'),previewConvergence:'blocking',unifiedOutput:true,previewBudgetMs:10000,previewPolicy:{paybackEdits:10000,minSavingMs:0,minSavingRatio:0}};
 const b=new SmartBuild(config),rows=[];
 const text=file=>execFileSync('pdftotext',['-layout',file,'-'],{encoding:'utf8',windowsHide:true});
 const logs=()=>fs.readdirSync(b.state).filter(n=>n.startsWith('latexmk-')).length;
@@ -63,7 +63,7 @@ async function build(label,mode='preview'){const r=await b.build(mode);rows.push
  b.request=async m=>{if(m.op==='compile')compiling=true;return original(m);};
  let warmFinished=false;const warming=b.warmup().finally(()=>{warmFinished=true;});while(!compiling){assert.equal(warmFinished,false,'Preparation must reach compile');await new Promise(r=>setTimeout(r,5));}b.cancelWarmup();assert.equal((await warming).status,'warmup-cancelled');assert.equal(b.engine,null);assert.equal((await b.build()).status,'skipped');b.request=original;
  const pureRoot=path.join(out,'pure');fs.mkdirSync(pureRoot);fs.writeFileSync(path.join(pureRoot,'main.tex'),String.raw`\documentclass{article}\begin{document}Hello\label{first} Ref \ref{first}.\end{document}`);
- const pure=new SmartBuild({root:pureRoot,primary:'main.tex',output:path.join(out,'pure.pdf'),route:'texyon',pureTeXyoN:true});
+ const pure=new SmartBuild({root:pureRoot,primary:'main.tex',output:path.join(out,'pure.pdf'),previewConvergence:'blocking',route:'texyon',pureTeXyoN:true});
  try{const p=await pure.build('preview');assert.equal(p.referenceStatus,'converged');assert.equal((await pure.request({op:'fullPass'})).rerun,false);
   const saved=fs.readFileSync(p.output);fs.appendFileSync(path.join(pureRoot,'main.tex'),'\n% changed\n');let full=0;pure.request=async m=>{if(m.op==='fullPass'){full++;return {status:'passed',rerun:true};}if(m.op==='export')throw Error('Must not publish');return {};};
   await assert.rejects(pure.build('preview'),/Not converged/);assert.equal(full,5);assert.deepEqual(fs.readFileSync(p.output),saved);

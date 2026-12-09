@@ -12,6 +12,7 @@ class BuildScheduler {
   if(!['preview','final'].includes(mode))throw Error('Invalid build mode');
   this.revision++;
   clearTimeout(this.prepareTimer);this.builder.cancelWarmup?.();
+  this.builder.cancelConvergence?.();
   this.builder.cancelObsoleteIO?.();
   this.pending=this.pending==='final'?'final':mode;
   clearTimeout(this.idleTimer);clearTimeout(this.timer);
@@ -23,6 +24,7 @@ class BuildScheduler {
   this.active=(async()=>{
    try{const result=await this.builder.build(mode,{isSuperseded:()=>this.stopped||this.revision!==revision});this.onResult(result);
     if(result.status==='superseded'&&!this.pending&&!this.stopped)this.request(mode);
+    else if(this.builder.needsConvergence?.())this.settle();
     else if(result.synctex&&this.builder.texEngine==='xelatex'&&(this.builder.config.route||'auto')==='auto')this.prepare(1000);
    }catch(e){this.onError(e);}
   })();
@@ -43,6 +45,15 @@ class BuildScheduler {
    });
   },delay);
  }
+ settle(){
+  clearTimeout(this.prepareTimer);const revision=this.revision;
+  this.prepareTimer=setTimeout(()=>{
+   if(this.active||this.pending||this.stopped||!this.builder.needsConvergence?.())return;
+   this.active=this.builder.converge({isSuperseded:()=>this.stopped||this.revision!==revision}).then(this.onResult).catch(this.onError).finally(()=>{
+    this.active=null;this.idleSince=this.now();if(this.pending)void this.drain();
+   });
+  },this.builder.config.previewConvergenceDelayMs??1000);
+ }
  async checkIdle(){
   if(this.active||this.pending||this.stopped||!this.builder.engine)return;
   const freeMiB=this.freeMiB(),idleForMs=this.now()-this.idleSince;
@@ -60,7 +71,7 @@ class BuildScheduler {
   if(released)this.onResult({status:'engine-released',reason,elapsedMs:this.now()-start,...details});
   if(this.pending)this.timer=setTimeout(()=>this.drain(),this.debounceMs);
  }
- async stop(){this.stopped=true;this.pending=null;clearTimeout(this.timer);clearTimeout(this.idleTimer);clearTimeout(this.prepareTimer);this.builder.cancelWarmup?.();await this.active;await this.builder.close();}
+ async stop(){this.stopped=true;this.pending=null;clearTimeout(this.timer);clearTimeout(this.idleTimer);clearTimeout(this.prepareTimer);this.builder.cancelConvergence?.();this.builder.cancelWarmup?.();await this.active;await this.builder.close();}
 }
 
 function watch(config,{onResult=r=>console.log(JSON.stringify(r)),onError=e=>console.error(e.message)}={}){

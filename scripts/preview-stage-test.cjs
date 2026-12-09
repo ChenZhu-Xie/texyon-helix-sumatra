@@ -14,7 +14,7 @@ const b=new SmartBuild({root,primary:'main.tex',output:path.join(out,'document.p
  // Revert a partly written file to the accepted engine version. The next
  // staging must repair disk state even though engine.last already matches it.
  fs.writeFileSync(main,source('CCCC'));fs.writeFileSync(chapter,'ChapterAAAA.');
- const latest=await b.build('preview');assert.equal(b.engine,resident);assert.equal(latest.backend,'texyon');assert.equal(latest.referenceStatus,'converged');
+ const latest=await b.build('preview');assert.equal(b.engine,resident);assert.equal(latest.backend,'texyon');assert.equal(latest.referenceStatus,'provisional');assert.equal(latest.requiresConvergence,true);
  assert.equal(fs.readFileSync(path.join(b.work,'chapter.tex'),'utf8'),'ChapterAAAA.');
  const text=execFileSync('pdftotext',[b.output,'-'],{encoding:'utf8',windowsHide:true});assert.match(text,/MainCCCC/);assert.match(text,/ChapterAAAA/);assert.doesNotMatch(text,/BBBB/);
  fs.writeFileSync(path.join(out,'results.json'),JSON.stringify({skippedAt:result.stage,enginePreserved:true,partialStagingRepaired:true,latest:{backend:latest.backend,passes:latest.passes}},null,2));

@@ -100,4 +100,8 @@ assert.throws(()=>new PreviewPolicy({configHistoryLimit:1.5}),/configHistoryLimi
 const legacy=new PreviewPolicy({}, {version:1,key:'old',nativeMs:123,disabled:'preview-memory-budget',project:{windowStart:now,spentMs:5000,attempts:1,active:{reservedMs:5000}}},()=>now);
 legacy.native('new',200,1);const legacyRestart=new PreviewPolicy({},JSON.parse(JSON.stringify(legacy.state)),()=>now);
 assert.equal(legacyRestart.decision('old').reason,'preview-memory-budget');assert.equal(legacyRestart.state.project.spentMs,5000);assert.equal(legacyRestart.state.project.active,undefined);
-console.log('PASS measured preview policy, bounded configuration history and migration');
+const background=make();background.native('A',2000,1);background.warm('A',300,100,1,200);background.preview('A',200,200);
+const priorDebt=background.state.debtMs,priorSaving=background.state.totalSavingMs;background.background('A',125);background.background('A',75);
+assert.equal(background.state.debtMs,priorDebt+200);assert.equal(background.state.totalSavingMs,priorSaving-200);assert.equal(background.state.convergenceMs,200);assert.equal(background.state.convergenceSamples,2);
+background.native('B',1000,1);background.scope('A');assert.equal(background.state.convergenceMs,200,'Background debt survives historical scope restoration');
+console.log('PASS measured preview policy, background debt, bounded configuration history and migration');

@@ -86,6 +86,16 @@ test-preview-stage:
 test-memory-guard:
     .runtime/bounded-runner.exe 3072 180 .runtime/memory-guard-job node.exe scripts/memory-guard-test.cjs
 
+test-deferred-preview:
+    .runtime/bounded-runner.exe 3072 180 .runtime/deferred-preview-job node.exe scripts/deferred-preview-test.cjs
+
+test-deferred-service:
+    .runtime/bounded-runner.exe 3072 180 .runtime/deferred-service-job node.exe scripts/deferred-service-test.cjs
+
+# First provisional preview and eventual convergence; serial, bounded engines.
+probe-deferred kind config module output environment:
+    .runtime/bounded-runner.exe 4096 1200 '{{output}}-job' node.exe scripts/deferred-preview-probe.cjs '{{kind}}' '{{config}}' '{{module}}' '{{output}}.json' '{{environment}}'
+
 # Serial production-worker mapping or opaque PDF cache validation.
 probe-history-stream action fixture module output:
     .runtime/bounded-runner.exe 3072 180 '{{output}}-job' node.exe --expose-gc scripts/history-stream-probe.cjs '{{action}}' '{{fixture}}' '{{module}}' '{{output}}.json'
@@ -103,7 +113,7 @@ probe-artifact action config module output environment:
     .runtime/bounded-runner.exe 3072 180 '{{output}}-job' node.exe scripts/artifact-io-probe.cjs '{{action}}' '{{config}}' '{{module}}' '{{output}}.json' '{{environment}}'
 
 # No parallel prerequisites: native engines stay serial and memory bounded.
-test-host: test-policy test-save-queue test-reads test-inputs test-burst test-retry test-stale test-project-budget test-io-worker test-synctex-stream test-warmup-preflight test-warmup-deadline test-io-pipe test-publication-io test-preview-stage test-memory-guard test-build test-service test-watch
+test-host: test-policy test-save-queue test-reads test-inputs test-burst test-retry test-stale test-project-budget test-io-worker test-synctex-stream test-warmup-preflight test-warmup-deadline test-io-pipe test-publication-io test-preview-stage test-memory-guard test-deferred-preview test-deferred-service test-build test-service test-watch
 
 # Opt-in local protocol experiment; pinned source/dependencies must be staged.
 aux-prepare:

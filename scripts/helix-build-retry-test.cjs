@@ -22,7 +22,7 @@ async function until(test){const start=Date.now();while(!test()){if(Date.now()-s
  assert.deepEqual(fs.readFileSync(initial.output),bytes,'Idle preparation must not export another PDF');
  await delay(1200);assert.equal(events.length,2,'A successful retry must not start another preparation loop');
  fs.writeFileSync(path.join(root,'main.tex'),String.raw`\documentclass{article}\begin{document}RetryBBBB.\end{document}`);
- const preview=await request({});assert.equal(preview.backend,'texyon');assert.equal(preview.referenceStatus,'converged');
- console.log('PASS real timeout -> idle retry without another save -> converged preview '+out);
+ const preview=await request({});assert.equal(preview.backend,'texyon');assert.equal(preview.referenceStatus,'provisional');assert.equal(preview.requiresConvergence,true);
+ console.log('PASS real timeout -> idle retry without another save -> immediate provisional preview '+out);
  fs.writeFileSync(path.join(out,'results.json'),JSON.stringify({events,preview,policy:builder.performancePolicy.state},null,2));
 }finally{await request({stop:true});SmartBuild.prototype.request=requestOriginal;SmartBuild.prototype.warmup=warmOriginal;}})().catch(e=>{console.error(e);process.exitCode=1;});
