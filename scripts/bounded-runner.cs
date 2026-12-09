@@ -13,6 +13,10 @@ public static class BoundedRunner {
  [StructLayout(LayoutKind.Sequential)] struct Extended { public Basic Basic; public Io Io; public UIntPtr ProcessMemory,JobMemory,PeakProcess,PeakJob; }
  [StructLayout(LayoutKind.Sequential)] struct Memory { public uint Length,Load; public ulong TotalPhys,AvailPhys,TotalPage,AvailPage,TotalVirtual,AvailVirtual,Extended; }
  [StructLayout(LayoutKind.Sequential)] struct Accounting { public long User,Kernel,PeriodUser,PeriodKernel; public uint Faults,TotalProcesses,ActiveProcesses,TerminatedProcesses; }
+ [StructLayout(LayoutKind.Sequential)] struct ProcessMemory { public uint Size,Faults; public UIntPtr PeakWorkingSet,WorkingSet,PeakPagedPool,PagedPool,PeakNonPagedPool,NonPagedPool,Pagefile,PeakPagefile; }
+ [DllImport("kernel32.dll",SetLastError=true)] static extern IntPtr OpenProcess(uint access,bool inherit,int pid);
+ [DllImport("kernel32.dll")] static extern IntPtr GetCurrentProcess();
+ [DllImport("psapi.dll",SetLastError=true)] static extern bool GetProcessMemoryInfo(IntPtr process,ref ProcessMemory counters,uint size);
  [DllImport("kernel32.dll",SetLastError=true)] static extern IntPtr CreateJobObject(IntPtr a,string n);
  [DllImport("kernel32.dll",SetLastError=true)] static extern bool SetInformationJobObject(IntPtr j,int t,ref Extended d,uint s);
  [DllImport("kernel32.dll",SetLastError=true)] static extern bool QueryInformationJobObject(IntPtr j,int t,out Extended d,uint s,IntPtr r);
@@ -23,6 +27,12 @@ public static class BoundedRunner {
  [DllImport("kernel32.dll")] static extern bool CloseHandle(IntPtr h);
  [DllImport("kernel32.dll")] static extern bool GlobalMemoryStatusEx(ref Memory m);
  static double FreeMiB() { var m=new Memory();m.Length=(uint)Marshal.SizeOf(m);if(!GlobalMemoryStatusEx(ref m))throw new Exception("Memory query failed");return m.AvailPhys/1048576.0; }
+ static double WorkingSet(IntPtr process) {
+  var counters=new ProcessMemory();counters.Size=(uint)Marshal.SizeOf(counters);
+  if(!GetProcessMemoryInfo(process,ref counters,counters.Size))throw new System.ComponentModel.Win32Exception(Marshal.GetLastWin32Error());
+  if(counters.WorkingSet==UIntPtr.Zero)throw new Exception("Process working set unavailable");
+  return counters.WorkingSet.ToUInt64()/1048576.0;
+ }
  static double Cpu(IntPtr job) { Accounting a;if(!QueryAccounting(job,1,out a,(uint)Marshal.SizeOf(typeof(Accounting)),IntPtr.Zero))throw new Exception("CPU accounting failed");return (a.User+a.Kernel)/10000000.0; }
  static double[] Resident(IntPtr job) {
   IntPtr data=Marshal.AllocHGlobal(8192);double priv=0,rss=0;
@@ -37,9 +47,14 @@ public static class BoundedRunner {
   if(args.Length==1&&args[0]=="memory-stream") {
    string line;var serializer=new JavaScriptSerializer();
    while((line=Console.ReadLine())!=null) {
-    try {using(var target=Process.GetProcessById(int.Parse(line)))using(var sampler=Process.GetCurrentProcess()) {
-     Console.WriteLine(serializer.Serialize(new {pid=target.Id,workingSetMiB=target.WorkingSet64/1048576.0,samplerWorkingSetMiB=sampler.WorkingSet64/1048576.0}));
-    }}catch(Exception e){Console.WriteLine(serializer.Serialize(new {error=e.Message}));}
+    try {
+     int pid=int.Parse(line);if(pid<=0)throw new ArgumentException("Invalid process id");
+     // Query only this process, without the .NET Framework process-info scan.
+     // A fresh limited-query handle is closed after every request; no PID cache.
+     IntPtr target=OpenProcess(0x1000,false,pid);if(target==IntPtr.Zero)throw new System.ComponentModel.Win32Exception(Marshal.GetLastWin32Error());
+     try {Console.WriteLine(serializer.Serialize(new {pid=pid,workingSetMiB=WorkingSet(target),samplerWorkingSetMiB=WorkingSet(GetCurrentProcess())}));}
+     finally {CloseHandle(target);}
+    }catch(Exception e){Console.WriteLine(serializer.Serialize(new {error=e.Message}));}
    }
    return 0;
   }

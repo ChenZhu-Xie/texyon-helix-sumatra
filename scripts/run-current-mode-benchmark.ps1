@@ -5,6 +5,8 @@ param(
 )
 $ErrorActionPreference = 'Stop'
 $repo = Split-Path $PSScriptRoot
+$dirty = & git -C $repo status --porcelain
+if ($LASTEXITCODE -ne 0 -or $dirty) { throw 'Commit the tested implementation before running the full benchmark' }
 $outputPath = [IO.Path]::GetFullPath($OutputDirectory)
 $runtimePath = [IO.Path]::GetFullPath((Join-Path $repo '.runtime'))
 if (-not $outputPath.StartsWith($runtimePath + [IO.Path]::DirectorySeparatorChar, [StringComparison]::OrdinalIgnoreCase)) { throw 'Output must be inside .runtime' }
@@ -18,7 +20,7 @@ New-Item -ItemType Directory -Path $outputPath | Out-Null
 $runDirectories = @{}
 foreach ($sample in $Samples) { foreach ($mode in @('hybrid','latexmk','texyon')) { $runDirectories["$sample-$mode"] = (@{'short-pdflatex'='p';'short-xelatex'='x';'thesis-xelatex'='t'}[$sample] + @{'hybrid'='h';'latexmk'='l';'texyon'='t'}[$mode]) } }
 $env:TEXYON_BENCH_IDLE_MS = '7000'
-$metadata = [ordered]@{ started = [DateTimeOffset]::Now.ToString('o'); sourceCommit = (& git -C $repo rev-parse HEAD); node = (& $nodePath --version); samples = $Samples; order = @('hybrid','latexmk','texyon'); directories = $runDirectories; memoryMiB = 4096; samplingMs = 250; idleMs = 7000; engine = 'official vscode-v0.4.0'; experimentalProtocol = $false }
+$metadata = [ordered]@{ started = [DateTimeOffset]::Now.ToString('o'); sourceCommit = (& git -C $repo rev-parse HEAD); node = (& $nodePath --version); samples = $Samples; order = @('hybrid','latexmk','texyon'); directories = $runDirectories; memoryMiB = 4096; samplingMs = 250; idleMs = 7000; engine = 'official vscode-v0.4.0'; experimentalProtocol = $false; runnerSha256 = (Get-FileHash -Algorithm SHA256 -LiteralPath $runnerPath).Hash.ToLowerInvariant(); engineSha256 = (Get-FileHash -Algorithm SHA256 -LiteralPath (Join-Path $repo '.tools/texyon-v0.4.0/extension/bin/texyon.exe')).Hash.ToLowerInvariant() }
 $metadata | ConvertTo-Json | Set-Content -LiteralPath (Join-Path $outputPath 'run.json')
 Write-Output "BENCHMARK $outputPath"
 foreach ($sample in $Samples) {

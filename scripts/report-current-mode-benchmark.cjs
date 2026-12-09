@@ -24,7 +24,7 @@ if(failed.length){
  summary.push('**本轮未完整跑完**：'+(data.runs.length-failed.length)+' 个组合完成，'+failed.length+' 个组合失败；按同一场景矩阵共计划 '+expectedRequests+' 次请求，'+(expectedRequests-data.runs.reduce((n,r)=>n+r.rows.length,0))+' 次未执行。表中失败与未执行均不作为有效性能结果。','');
  for(const r of failed){const last=r.rows.at(-1);summary.push(r.sample+' / '+r.mode+' 在 `'+last.label+'` 失败：'+(last.error||r.error)+'。Job 提交内存峰值 '+r.monitor.peakJobMiB.toFixed(1)+' MiB。'+(r.failureEvidence?r.failureEvidence.messages.join('；')+'。分配失败日志与 Job 峰值不足以单独判定具体的 Windows 内存限制原因。':'')+' 未提高内存上限、未重启后补测剩余行。','');}
 }
-summary.push('本表固定被测提交，后续缓存延迟加载与预热全流程截止时间的改动、回归和针对性对照另见 [宿主优化记录](hybrid-host-improvements.md)，不混入本矩阵计时。','');
+summary.push('本表固定被测提交，包含该提交已有的宿主优化；各轮实现、回归与针对性对照见 [宿主优化记录](hybrid-host-improvements.md)。不同轮次的桌面负载与缓存未隔离，不能把矩阵之间的差值全部归因于代码改动。','');
 for(const sample of ['short-pdflatex','short-xelatex','thesis-xelatex']){
  const candidates=data.comparisons.filter(x=>x.sample===sample&&Number.isFinite(x.ratioToLatexmk));
  if(!candidates.length)continue;const worst=candidates.reduce((a,b)=>a.ratioToLatexmk>b.ratioToLatexmk?a:b);

@@ -114,7 +114,7 @@ set FONTCONFIG_FILE=E:\Runtime\texlive\2024\texmf-var\fonts\conf\fonts.conf
 
 最新补充独占源码缓冲的直接转移、TeXyoN 工作副本异步同步，以及使用小缓冲/暂存文件的原生发布。最终仍逐字节复核输入和产物；内存下降与约 12–17 ms 的部分路径耗时增加均列入同一记录。官方引擎、协议和默认模式未改。
 
-继续复用入口的产物摘要以减少发布准备的重复哈希，并用可回收的常驻采样进程在引擎操作边界检查内存。博论缓存请求本轮约减少 33 ms，短篇预览更及时的四次检查则约增加 85 ms；具体条件、采样器内存和保护限制见同一[优化记录](docs/hybrid-host-improvements.md)。需用 `just build-runner` 更新本机 runner，512 MiB 策略阈值和 Helix 默认 latexmk 保持不变。
+继续复用入口的产物摘要以减少发布准备的重复哈希，并用可回收的常驻采样进程在引擎操作边界检查内存。采样器改为直接查询 Windows 当前工作集后，四次检查累计约从 89 降到 1.3 ms，针对性短篇预览均值从 316 降到 243 ms；具体条件、采样器内存和保护限制见同一[优化记录](docs/hybrid-host-improvements.md)。需用 `just build-runner` 更新本机 runner，512 MiB 策略阈值和 Helix 默认 latexmk 保持不变。
 
 继续完成少量历史配置的评估缓存、流式 SyncTeX 映射和预览缓存 PDF 的分块校验。针对性对照中，真实博论映射的 Job 提交峰值约从 260 降到 112 MiB，耗时约持平，但 CPU 时间增加约 19%；大 PDF 缓存验证也减少了整文件缓冲。配置失效规则、实际收益与限制见同一[优化记录](docs/hybrid-host-improvements.md)及[测量数据](docs/hybrid-history-stream-results.json)。
 

@@ -1,0 +1,1071 @@
+{
+  "date": "2026-12-09",
+  "baseline": "60eaa4b",
+  "officialEngineUnmodified": true,
+  "helixDefault": "latexmk",
+  "source": [
+    {
+      "name": "scripts/bounded-runner.cs",
+      "sha256": "ca65524e55a71d13a970e9800bfa98e3f6c590fbf8f59f02d5536f2c6bf06ca3"
+    },
+    {
+      "name": "scripts/memory-guard-test.cjs",
+      "sha256": "ef4d8c305f08b0913908fb02fb37d791f993bfb2e48a6a9eadc8c2f0f5d9420c"
+    }
+  ],
+  "bounds": {
+    "memoryMiB": 512,
+    "samplerTimeoutMs": 1500,
+    "probeJobMiB": 3072,
+    "reserveMiB": 4096
+  },
+  "summary": [
+    {
+      "version": "before",
+      "count": 10,
+      "meanMs": 316.11845,
+      "maxMs": 333.33410000000003,
+      "meanChecksMs": 89.25349000000006,
+      "peakJobMiB": 435.3125
+    },
+    {
+      "version": "after",
+      "count": 10,
+      "meanMs": 242.76628,
+      "maxMs": 259.38210000000026,
+      "meanChecksMs": 1.3051100000001044,
+      "peakJobMiB": 435.46875
+    }
+  ],
+  "probes": {
+    "before-1": {
+      "action": "preview",
+      "module": ".runtime/native-memory-before/scripts/smart-build.cjs",
+      "environmentKey": "39887dfaa3d99e294f1202b31e8122043803e5c0d73c0b62bb1b39616d681717",
+      "preparation": {
+        "status": "built"
+      },
+      "warm": {
+        "status": "warmup-ready",
+        "timings": {
+          "snapshotMs": 8.374199999999973,
+          "engineStartMs": 92.43140000000017,
+          "memoryChecks": [
+            {
+              "stage": "before-compile",
+              "residentMiB": 86.5078125,
+              "elapsedMs": 171.71280000000002
+            },
+            {
+              "stage": "after-compile",
+              "residentMiB": 226,
+              "elapsedMs": 29.32529999999997
+            },
+            {
+              "stage": "after-fullPass",
+              "residentMiB": 232.86328125,
+              "elapsedMs": 23.832800000000134
+            }
+          ],
+          "lifecycle": {
+            "action": "started",
+            "reasons": [
+              "no-resident-engine"
+            ],
+            "changedFiles": []
+          },
+          "syncMs": 0.01950000000010732,
+          "compileMs": 163.55650000000014,
+          "settleMs": 38.5911000000001
+        }
+      },
+      "rows": [
+        {
+          "wallMs": 329.4148,
+          "cpuMs": 48,
+          "maxDelayMs": 14.22479999999996,
+          "memoryQueries": 4,
+          "memoryChecks": [
+            {
+              "stage": "before-compile",
+              "residentMiB": 234.0234375,
+              "elapsedMs": 24.86429999999973
+            },
+            {
+              "stage": "after-compile",
+              "residentMiB": 234.5859375,
+              "elapsedMs": 21.91260000000011
+            },
+            {
+              "stage": "after-fullPass",
+              "residentMiB": 235.44140625,
+              "elapsedMs": 22.043699999999717
+            },
+            {
+              "stage": "after-export",
+              "residentMiB": 239.4765625,
+              "elapsedMs": 21.610099999999875
+            }
+          ],
+          "normalizedTextSha256": "1c16ecfaa08410384cb0444a5cab5d0f37ec66c31876bcc44cac0d9d490a066b"
+        },
+        {
+          "wallMs": 333.33410000000003,
+          "cpuMs": 31,
+          "maxDelayMs": 14.90079999999989,
+          "memoryQueries": 4,
+          "memoryChecks": [
+            {
+              "stage": "before-compile",
+              "residentMiB": 240.68359375,
+              "elapsedMs": 21.392699999999877
+            },
+            {
+              "stage": "after-compile",
+              "residentMiB": 240.44921875,
+              "elapsedMs": 23.82280000000037
+            },
+            {
+              "stage": "after-fullPass",
+              "residentMiB": 241.1484375,
+              "elapsedMs": 26.61680000000024
+            },
+            {
+              "stage": "after-export",
+              "residentMiB": 243.65625,
+              "elapsedMs": 21.666200000000117
+            }
+          ],
+          "normalizedTextSha256": "1c16ecfaa08410384cb0444a5cab5d0f37ec66c31876bcc44cac0d9d490a066b"
+        },
+        {
+          "wallMs": 314.5619999999999,
+          "cpuMs": 31,
+          "maxDelayMs": 14.170399999999972,
+          "memoryQueries": 4,
+          "memoryChecks": [
+            {
+              "stage": "before-compile",
+              "residentMiB": 242.828125,
+              "elapsedMs": 22.889500000000226
+            },
+            {
+              "stage": "after-compile",
+              "residentMiB": 242.484375,
+              "elapsedMs": 21.363200000000234
+            },
+            {
+              "stage": "after-fullPass",
+              "residentMiB": 242.96484375,
+              "elapsedMs": 22.15819999999985
+            },
+            {
+              "stage": "after-export",
+              "residentMiB": 245.6875,
+              "elapsedMs": 21.6241
+            }
+          ],
+          "normalizedTextSha256": "1c16ecfaa08410384cb0444a5cab5d0f37ec66c31876bcc44cac0d9d490a066b"
+        },
+        {
+          "wallMs": 324.9166,
+          "cpuMs": 47,
+          "maxDelayMs": 14.141700000000128,
+          "memoryQueries": 4,
+          "memoryChecks": [
+            {
+              "stage": "before-compile",
+              "residentMiB": 246.6484375,
+              "elapsedMs": 21.310899999999947
+            },
+            {
+              "stage": "after-compile",
+              "residentMiB": 245.83203125,
+              "elapsedMs": 22.77489999999989
+            },
+            {
+              "stage": "after-fullPass",
+              "residentMiB": 246.140625,
+              "elapsedMs": 29.435199999999895
+            },
+            {
+              "stage": "after-export",
+              "residentMiB": 248.7265625,
+              "elapsedMs": 23.090599999999995
+            }
+          ],
+          "normalizedTextSha256": "1c16ecfaa08410384cb0444a5cab5d0f37ec66c31876bcc44cac0d9d490a066b"
+        },
+        {
+          "wallMs": 309.10339999999997,
+          "cpuMs": 62,
+          "maxDelayMs": 13.813000000000102,
+          "memoryQueries": 4,
+          "memoryChecks": [
+            {
+              "stage": "before-compile",
+              "residentMiB": 249.4765625,
+              "elapsedMs": 21.510199999999713
+            },
+            {
+              "stage": "after-compile",
+              "residentMiB": 249.89453125,
+              "elapsedMs": 21.17910000000029
+            },
+            {
+              "stage": "after-fullPass",
+              "residentMiB": 250.25,
+              "elapsedMs": 20.44910000000027
+            },
+            {
+              "stage": "after-export",
+              "residentMiB": 252.8828125,
+              "elapsedMs": 23.933500000000095
+            }
+          ],
+          "normalizedTextSha256": "1c16ecfaa08410384cb0444a5cab5d0f37ec66c31876bcc44cac0d9d490a066b"
+        }
+      ],
+      "completed": true,
+      "resource": {
+        "memoryLimitMiB": 3072,
+        "reserveMiB": 4096,
+        "verifiedLimitFlags": 8704,
+        "exitCode": 0,
+        "elapsedSeconds": 4.4354739,
+        "cpuSeconds": 4.109375,
+        "sampledPeakWorkingSetMiB": 267.16015625,
+        "sampledPeakPrivateMiB": 285.37109375,
+        "logicalProcessors": 32,
+        "peakJobMiB": 435.3125,
+        "reason": "completed"
+      }
+    },
+    "before-2": {
+      "action": "preview",
+      "module": ".runtime/native-memory-before/scripts/smart-build.cjs",
+      "environmentKey": "39887dfaa3d99e294f1202b31e8122043803e5c0d73c0b62bb1b39616d681717",
+      "preparation": {
+        "status": "built"
+      },
+      "warm": {
+        "status": "warmup-ready",
+        "timings": {
+          "snapshotMs": 8.15020000000004,
+          "engineStartMs": 34.694299999999885,
+          "memoryChecks": [
+            {
+              "stage": "before-compile",
+              "residentMiB": 120.84375,
+              "elapsedMs": 120.20839999999998
+            },
+            {
+              "stage": "after-compile",
+              "residentMiB": 225.01953125,
+              "elapsedMs": 22.31919999999991
+            },
+            {
+              "stage": "after-fullPass",
+              "residentMiB": 231.4375,
+              "elapsedMs": 23.33869999999979
+            }
+          ],
+          "lifecycle": {
+            "action": "started",
+            "reasons": [
+              "no-resident-engine"
+            ],
+            "changedFiles": []
+          },
+          "syncMs": 0.03289999999992688,
+          "compileMs": 144.7123999999999,
+          "settleMs": 36.434400000000096
+        }
+      },
+      "rows": [
+        {
+          "wallMs": 303.44529999999986,
+          "cpuMs": 31,
+          "maxDelayMs": 14.620100000000093,
+          "memoryQueries": 4,
+          "memoryChecks": [
+            {
+              "stage": "before-compile",
+              "residentMiB": 232.390625,
+              "elapsedMs": 21.61220000000003
+            },
+            {
+              "stage": "after-compile",
+              "residentMiB": 232.86328125,
+              "elapsedMs": 20.970400000000154
+            },
+            {
+              "stage": "after-fullPass",
+              "residentMiB": 233.953125,
+              "elapsedMs": 22.358999999999924
+            },
+            {
+              "stage": "after-export",
+              "residentMiB": 238.453125,
+              "elapsedMs": 20.354299999999967
+            }
+          ],
+          "normalizedTextSha256": "1c16ecfaa08410384cb0444a5cab5d0f37ec66c31876bcc44cac0d9d490a066b"
+        },
+        {
+          "wallMs": 302.0619999999999,
+          "cpuMs": 31,
+          "maxDelayMs": 14.148299999999836,
+          "memoryQueries": 4,
+          "memoryChecks": [
+            {
+              "stage": "before-compile",
+              "residentMiB": 239.5625,
+              "elapsedMs": 23.830200000000332
+            },
+            {
+              "stage": "after-compile",
+              "residentMiB": 239.1953125,
+              "elapsedMs": 21.92509999999993
+            },
+            {
+              "stage": "after-fullPass",
+              "residentMiB": 239.80859375,
+              "elapsedMs": 20.80280000000039
+            },
+            {
+              "stage": "after-export",
+              "residentMiB": 242.96875,
+              "elapsedMs": 20.054799999999886
+            }
+          ],
+          "normalizedTextSha256": "1c16ecfaa08410384cb0444a5cab5d0f37ec66c31876bcc44cac0d9d490a066b"
+        },
+        {
+          "wallMs": 320.19410000000016,
+          "cpuMs": 32,
+          "maxDelayMs": 14.085799999999836,
+          "memoryQueries": 4,
+          "memoryChecks": [
+            {
+              "stage": "before-compile",
+              "residentMiB": 242.046875,
+              "elapsedMs": 19.84609999999975
+            },
+            {
+              "stage": "after-compile",
+              "residentMiB": 240.78515625,
+              "elapsedMs": 21.70970000000034
+            },
+            {
+              "stage": "after-fullPass",
+              "residentMiB": 241.46875,
+              "elapsedMs": 20.541299999999865
+            },
+            {
+              "stage": "after-export",
+              "residentMiB": 243.359375,
+              "elapsedMs": 25.690599999999904
+            }
+          ],
+          "normalizedTextSha256": "1c16ecfaa08410384cb0444a5cab5d0f37ec66c31876bcc44cac0d9d490a066b"
+        },
+        {
+          "wallMs": 319.58370000000014,
+          "cpuMs": 16,
+          "maxDelayMs": 13.83219999999983,
+          "memoryQueries": 4,
+          "memoryChecks": [
+            {
+              "stage": "before-compile",
+              "residentMiB": 244.078125,
+              "elapsedMs": 22.40099999999984
+            },
+            {
+              "stage": "after-compile",
+              "residentMiB": 244.703125,
+              "elapsedMs": 24.626900000000205
+            },
+            {
+              "stage": "after-fullPass",
+              "residentMiB": 245.375,
+              "elapsedMs": 22.444100000000162
+            },
+            {
+              "stage": "after-export",
+              "residentMiB": 248.42578125,
+              "elapsedMs": 21.372899999999845
+            }
+          ],
+          "normalizedTextSha256": "1c16ecfaa08410384cb0444a5cab5d0f37ec66c31876bcc44cac0d9d490a066b"
+        },
+        {
+          "wallMs": 304.56849999999986,
+          "cpuMs": 15,
+          "maxDelayMs": 14.159599999999955,
+          "memoryQueries": 4,
+          "memoryChecks": [
+            {
+              "stage": "before-compile",
+              "residentMiB": 248.97265625,
+              "elapsedMs": 21.375300000000152
+            },
+            {
+              "stage": "after-compile",
+              "residentMiB": 248.80078125,
+              "elapsedMs": 21.88359999999966
+            },
+            {
+              "stage": "after-fullPass",
+              "residentMiB": 249.3671875,
+              "elapsedMs": 21.210000000000036
+            },
+            {
+              "stage": "after-export",
+              "residentMiB": 251.015625,
+              "elapsedMs": 21.87689999999975
+            }
+          ],
+          "normalizedTextSha256": "1c16ecfaa08410384cb0444a5cab5d0f37ec66c31876bcc44cac0d9d490a066b"
+        }
+      ],
+      "completed": true,
+      "resource": {
+        "memoryLimitMiB": 3072,
+        "reserveMiB": 4096,
+        "verifiedLimitFlags": 8704,
+        "exitCode": 0,
+        "elapsedSeconds": 4.1766854,
+        "cpuSeconds": 3.890625,
+        "sampledPeakWorkingSetMiB": 265.11328125,
+        "sampledPeakPrivateMiB": 283.98046875,
+        "logicalProcessors": 32,
+        "peakJobMiB": 435.19140625,
+        "reason": "completed"
+      }
+    },
+    "after-1": {
+      "action": "preview",
+      "module": "scripts/smart-build.cjs",
+      "environmentKey": "39887dfaa3d99e294f1202b31e8122043803e5c0d73c0b62bb1b39616d681717",
+      "preparation": {
+        "status": "built"
+      },
+      "warm": {
+        "status": "warmup-ready",
+        "timings": {
+          "snapshotMs": 8.253400000000056,
+          "engineStartMs": 33.42439999999988,
+          "memoryChecks": [
+            {
+              "stage": "before-compile",
+              "residentMiB": 107.1484375,
+              "elapsedMs": 76.74389999999994
+            },
+            {
+              "stage": "after-compile",
+              "residentMiB": 222.71484375,
+              "elapsedMs": 0.27289999999993597
+            },
+            {
+              "stage": "after-fullPass",
+              "residentMiB": 229.24609375,
+              "elapsedMs": 0.3469000000000051
+            }
+          ],
+          "lifecycle": {
+            "action": "started",
+            "reasons": [
+              "no-resident-engine"
+            ],
+            "changedFiles": []
+          },
+          "syncMs": 0.018600000000105865,
+          "compileMs": 135.38260000000014,
+          "settleMs": 14.627700000000004
+        }
+      },
+      "rows": [
+        {
+          "wallMs": 253.76800000000003,
+          "cpuMs": 47,
+          "maxDelayMs": 14.339500000000044,
+          "memoryQueries": 4,
+          "memoryChecks": [
+            {
+              "stage": "before-compile",
+              "residentMiB": 230.09765625,
+              "elapsedMs": 0.3188000000000102
+            },
+            {
+              "stage": "after-compile",
+              "residentMiB": 230.30078125,
+              "elapsedMs": 0.34400000000005093
+            },
+            {
+              "stage": "after-fullPass",
+              "residentMiB": 230.609375,
+              "elapsedMs": 0.39400000000023283
+            },
+            {
+              "stage": "after-export",
+              "residentMiB": 234.6484375,
+              "elapsedMs": 0.31060000000024957
+            }
+          ],
+          "normalizedTextSha256": "1c16ecfaa08410384cb0444a5cab5d0f37ec66c31876bcc44cac0d9d490a066b"
+        },
+        {
+          "wallMs": 225.81179999999995,
+          "cpuMs": 47,
+          "maxDelayMs": 13.817199999999957,
+          "memoryQueries": 4,
+          "memoryChecks": [
+            {
+              "stage": "before-compile",
+              "residentMiB": 235.5703125,
+              "elapsedMs": 0.39180000000033033
+            },
+            {
+              "stage": "after-compile",
+              "residentMiB": 235.109375,
+              "elapsedMs": 0.40869999999995343
+            },
+            {
+              "stage": "after-fullPass",
+              "residentMiB": 235.69921875,
+              "elapsedMs": 0.3489999999997053
+            },
+            {
+              "stage": "after-export",
+              "residentMiB": 237.59765625,
+              "elapsedMs": 0.2337999999999738
+            }
+          ],
+          "normalizedTextSha256": "1c16ecfaa08410384cb0444a5cab5d0f37ec66c31876bcc44cac0d9d490a066b"
+        },
+        {
+          "wallMs": 230.49419999999964,
+          "cpuMs": 62,
+          "maxDelayMs": 14.36200000000008,
+          "memoryQueries": 4,
+          "memoryChecks": [
+            {
+              "stage": "before-compile",
+              "residentMiB": 236.59375,
+              "elapsedMs": 0.20540000000028158
+            },
+            {
+              "stage": "after-compile",
+              "residentMiB": 236.78125,
+              "elapsedMs": 0.2806000000000495
+            },
+            {
+              "stage": "after-fullPass",
+              "residentMiB": 237.1171875,
+              "elapsedMs": 0.20659999999998035
+            },
+            {
+              "stage": "after-export",
+              "residentMiB": 238.09375,
+              "elapsedMs": 0.22499999999990905
+            }
+          ],
+          "normalizedTextSha256": "1c16ecfaa08410384cb0444a5cab5d0f37ec66c31876bcc44cac0d9d490a066b"
+        },
+        {
+          "wallMs": 253.06129999999985,
+          "cpuMs": 47,
+          "maxDelayMs": 13.64489999999978,
+          "memoryQueries": 4,
+          "memoryChecks": [
+            {
+              "stage": "before-compile",
+              "residentMiB": 238.66015625,
+              "elapsedMs": 0.7087999999998829
+            },
+            {
+              "stage": "after-compile",
+              "residentMiB": 238.97265625,
+              "elapsedMs": 0.248899999999594
+            },
+            {
+              "stage": "after-fullPass",
+              "residentMiB": 239.109375,
+              "elapsedMs": 0.24920000000020082
+            },
+            {
+              "stage": "after-export",
+              "residentMiB": 241.046875,
+              "elapsedMs": 0.3209999999999127
+            }
+          ],
+          "normalizedTextSha256": "1c16ecfaa08410384cb0444a5cab5d0f37ec66c31876bcc44cac0d9d490a066b"
+        },
+        {
+          "wallMs": 233.74320000000034,
+          "cpuMs": 47,
+          "maxDelayMs": 14.10340000000042,
+          "memoryQueries": 4,
+          "memoryChecks": [
+            {
+              "stage": "before-compile",
+              "residentMiB": 241.65625,
+              "elapsedMs": 0.37570000000005166
+            },
+            {
+              "stage": "after-compile",
+              "residentMiB": 241.875,
+              "elapsedMs": 0.2907000000000153
+            },
+            {
+              "stage": "after-fullPass",
+              "residentMiB": 242.234375,
+              "elapsedMs": 0.3146999999999025
+            },
+            {
+              "stage": "after-export",
+              "residentMiB": 244.22265625,
+              "elapsedMs": 0.2778000000002976
+            }
+          ],
+          "normalizedTextSha256": "1c16ecfaa08410384cb0444a5cab5d0f37ec66c31876bcc44cac0d9d490a066b"
+        }
+      ],
+      "completed": true,
+      "resource": {
+        "memoryLimitMiB": 3072,
+        "reserveMiB": 4096,
+        "verifiedLimitFlags": 8704,
+        "exitCode": 0,
+        "elapsedSeconds": 3.7246492,
+        "cpuSeconds": 3.390625,
+        "sampledPeakWorkingSetMiB": 248.73828125,
+        "sampledPeakPrivateMiB": 269.6875,
+        "logicalProcessors": 32,
+        "peakJobMiB": 435.33203125,
+        "reason": "completed"
+      }
+    },
+    "after-2": {
+      "action": "preview",
+      "module": "scripts/smart-build.cjs",
+      "environmentKey": "39887dfaa3d99e294f1202b31e8122043803e5c0d73c0b62bb1b39616d681717",
+      "preparation": {
+        "status": "built"
+      },
+      "warm": {
+        "status": "warmup-ready",
+        "timings": {
+          "snapshotMs": 8.427500000000009,
+          "engineStartMs": 48.79079999999999,
+          "memoryChecks": [
+            {
+              "stage": "before-compile",
+              "residentMiB": 107.203125,
+              "elapsedMs": 99.28030000000012
+            },
+            {
+              "stage": "after-compile",
+              "residentMiB": 223.26171875,
+              "elapsedMs": 0.39150000000017826
+            },
+            {
+              "stage": "after-fullPass",
+              "residentMiB": 229.9765625,
+              "elapsedMs": 0.4774999999999636
+            }
+          ],
+          "lifecycle": {
+            "action": "started",
+            "reasons": [
+              "no-resident-engine"
+            ],
+            "changedFiles": []
+          },
+          "syncMs": 0.02250000000003638,
+          "compileMs": 152.4636999999998,
+          "settleMs": 14.621999999999844
+        }
+      },
+      "rows": [
+        {
+          "wallMs": 250.5933,
+          "cpuMs": 47,
+          "maxDelayMs": 13.86999999999989,
+          "memoryQueries": 4,
+          "memoryChecks": [
+            {
+              "stage": "before-compile",
+              "residentMiB": 230.8359375,
+              "elapsedMs": 0.3471999999997024
+            },
+            {
+              "stage": "after-compile",
+              "residentMiB": 230.89453125,
+              "elapsedMs": 0.2701999999999316
+            },
+            {
+              "stage": "after-fullPass",
+              "residentMiB": 231.203125,
+              "elapsedMs": 0.3061000000002423
+            },
+            {
+              "stage": "after-export",
+              "residentMiB": 235.00390625,
+              "elapsedMs": 0.2440999999998894
+            }
+          ],
+          "normalizedTextSha256": "1c16ecfaa08410384cb0444a5cab5d0f37ec66c31876bcc44cac0d9d490a066b"
+        },
+        {
+          "wallMs": 232.40239999999994,
+          "cpuMs": 31,
+          "maxDelayMs": 14.00059999999985,
+          "memoryQueries": 4,
+          "memoryChecks": [
+            {
+              "stage": "before-compile",
+              "residentMiB": 236,
+              "elapsedMs": 0.25739999999996144
+            },
+            {
+              "stage": "after-compile",
+              "residentMiB": 235.8515625,
+              "elapsedMs": 0.3385000000002947
+            },
+            {
+              "stage": "after-fullPass",
+              "residentMiB": 236.2421875,
+              "elapsedMs": 0.41409999999996217
+            },
+            {
+              "stage": "after-export",
+              "residentMiB": 238.41796875,
+              "elapsedMs": 0.33779999999978827
+            }
+          ],
+          "normalizedTextSha256": "1c16ecfaa08410384cb0444a5cab5d0f37ec66c31876bcc44cac0d9d490a066b"
+        },
+        {
+          "wallMs": 259.38210000000026,
+          "cpuMs": 32,
+          "maxDelayMs": 14.743600000000242,
+          "memoryQueries": 4,
+          "memoryChecks": [
+            {
+              "stage": "before-compile",
+              "residentMiB": 237.10546875,
+              "elapsedMs": 0.2161999999998443
+            },
+            {
+              "stage": "after-compile",
+              "residentMiB": 236.5703125,
+              "elapsedMs": 0.28230000000030486
+            },
+            {
+              "stage": "after-fullPass",
+              "residentMiB": 237.02734375,
+              "elapsedMs": 0.2878000000000611
+            },
+            {
+              "stage": "after-export",
+              "residentMiB": 238.8203125,
+              "elapsedMs": 0.32589999999981956
+            }
+          ],
+          "normalizedTextSha256": "1c16ecfaa08410384cb0444a5cab5d0f37ec66c31876bcc44cac0d9d490a066b"
+        },
+        {
+          "wallMs": 255.99350000000004,
+          "cpuMs": 63,
+          "maxDelayMs": 14.472099999999955,
+          "memoryQueries": 4,
+          "memoryChecks": [
+            {
+              "stage": "before-compile",
+              "residentMiB": 239.671875,
+              "elapsedMs": 0.684099999999944
+            },
+            {
+              "stage": "after-compile",
+              "residentMiB": 239.171875,
+              "elapsedMs": 0.27539999999999054
+            },
+            {
+              "stage": "after-fullPass",
+              "residentMiB": 239.546875,
+              "elapsedMs": 0.27359999999998763
+            },
+            {
+              "stage": "after-export",
+              "residentMiB": 242.01171875,
+              "elapsedMs": 0.32280000000037035
+            }
+          ],
+          "normalizedTextSha256": "1c16ecfaa08410384cb0444a5cab5d0f37ec66c31876bcc44cac0d9d490a066b"
+        },
+        {
+          "wallMs": 232.413,
+          "cpuMs": 30,
+          "maxDelayMs": 14.164899999999761,
+          "memoryQueries": 4,
+          "memoryChecks": [
+            {
+              "stage": "before-compile",
+              "residentMiB": 242.52734375,
+              "elapsedMs": 0.3101000000001477
+            },
+            {
+              "stage": "after-compile",
+              "residentMiB": 242.37109375,
+              "elapsedMs": 0.350800000000163
+            },
+            {
+              "stage": "after-fullPass",
+              "residentMiB": 242.71875,
+              "elapsedMs": 0.2928999999999178
+            },
+            {
+              "stage": "after-export",
+              "residentMiB": 244.38671875,
+              "elapsedMs": 0.45870000000013533
+            }
+          ],
+          "normalizedTextSha256": "1c16ecfaa08410384cb0444a5cab5d0f37ec66c31876bcc44cac0d9d490a066b"
+        }
+      ],
+      "completed": true,
+      "resource": {
+        "memoryLimitMiB": 3072,
+        "reserveMiB": 4096,
+        "verifiedLimitFlags": 8704,
+        "exitCode": 0,
+        "elapsedSeconds": 3.8897508999999997,
+        "cpuSeconds": 3.65625,
+        "sampledPeakWorkingSetMiB": 258.79296875,
+        "sampledPeakPrivateMiB": 278.1796875,
+        "logicalProcessors": 32,
+        "peakJobMiB": 435.46875,
+        "reason": "completed"
+      }
+    }
+  },
+  "checks": {
+    "four-inputs-job": {
+      "memoryLimitMiB": 3072,
+      "reserveMiB": 4096,
+      "verifiedLimitFlags": 8704,
+      "exitCode": 0,
+      "elapsedSeconds": 9.2890461,
+      "cpuSeconds": 9.03125,
+      "sampledPeakWorkingSetMiB": 354.34765625,
+      "sampledPeakPrivateMiB": 460.2265625,
+      "logicalProcessors": 32,
+      "peakJobMiB": 460.26171875,
+      "reason": "completed"
+    },
+    "four-burst-job": {
+      "memoryLimitMiB": 3072,
+      "reserveMiB": 4096,
+      "verifiedLimitFlags": 8704,
+      "exitCode": 0,
+      "elapsedSeconds": 5.4014804,
+      "cpuSeconds": 5.03125,
+      "sampledPeakWorkingSetMiB": 333.828125,
+      "sampledPeakPrivateMiB": 441.15234375,
+      "logicalProcessors": 32,
+      "peakJobMiB": 441.171875,
+      "reason": "completed"
+    },
+    "four-retry-job": {
+      "memoryLimitMiB": 3072,
+      "reserveMiB": 4096,
+      "verifiedLimitFlags": 8704,
+      "exitCode": 0,
+      "elapsedSeconds": 9.8230168,
+      "cpuSeconds": 2.71875,
+      "sampledPeakWorkingSetMiB": 252.33984375,
+      "sampledPeakPrivateMiB": 270.5859375,
+      "logicalProcessors": 32,
+      "peakJobMiB": 434.88671875,
+      "reason": "completed"
+    },
+    "stale-preview-job": {
+      "memoryLimitMiB": 3072,
+      "reserveMiB": 4096,
+      "verifiedLimitFlags": 8704,
+      "exitCode": 0,
+      "elapsedSeconds": 13.5569402,
+      "cpuSeconds": 12.984375,
+      "sampledPeakWorkingSetMiB": 328.1171875,
+      "sampledPeakPrivateMiB": 437.0234375,
+      "logicalProcessors": 32,
+      "peakJobMiB": 441.94921875,
+      "reason": "completed"
+    },
+    "project-preparation-job": {
+      "memoryLimitMiB": 3072,
+      "reserveMiB": 4096,
+      "verifiedLimitFlags": 8704,
+      "exitCode": 0,
+      "elapsedSeconds": 20.6026334,
+      "cpuSeconds": 20,
+      "sampledPeakWorkingSetMiB": 335.25,
+      "sampledPeakPrivateMiB": 438.84375,
+      "logicalProcessors": 32,
+      "peakJobMiB": 439.390625,
+      "reason": "completed"
+    },
+    "io-worker-job": {
+      "memoryLimitMiB": 3072,
+      "reserveMiB": 4096,
+      "verifiedLimitFlags": 8704,
+      "exitCode": 0,
+      "elapsedSeconds": 2.7371277999999997,
+      "cpuSeconds": 0.59375,
+      "sampledPeakWorkingSetMiB": 168.0859375,
+      "sampledPeakPrivateMiB": 185.40234375,
+      "logicalProcessors": 32,
+      "peakJobMiB": 223.87109375,
+      "reason": "completed"
+    },
+    "synctex-stream-job": {
+      "memoryLimitMiB": 3072,
+      "reserveMiB": 4096,
+      "verifiedLimitFlags": 8704,
+      "exitCode": 0,
+      "elapsedSeconds": 0.2154264,
+      "cpuSeconds": 0.265625,
+      "sampledPeakWorkingSetMiB": 21.79296875,
+      "sampledPeakPrivateMiB": 4.69921875,
+      "logicalProcessors": 32,
+      "peakJobMiB": 107.953125,
+      "reason": "completed"
+    },
+    "warmup-preflight-job": {
+      "memoryLimitMiB": 3072,
+      "reserveMiB": 4096,
+      "verifiedLimitFlags": 8704,
+      "exitCode": 0,
+      "elapsedSeconds": 3.8623585,
+      "cpuSeconds": 3.859375,
+      "sampledPeakWorkingSetMiB": 229.03125,
+      "sampledPeakPrivateMiB": 375.1796875,
+      "logicalProcessors": 32,
+      "peakJobMiB": 447.96484375,
+      "reason": "completed"
+    },
+    "warmup-deadline-job": {
+      "memoryLimitMiB": 3072,
+      "reserveMiB": 4096,
+      "verifiedLimitFlags": 8704,
+      "exitCode": 0,
+      "elapsedSeconds": 0.4970903,
+      "cpuSeconds": 0.234375,
+      "sampledPeakWorkingSetMiB": 55.3984375,
+      "sampledPeakPrivateMiB": 41.97265625,
+      "logicalProcessors": 32,
+      "peakJobMiB": 42.75,
+      "reason": "completed"
+    },
+    "io-pipe-job": {
+      "memoryLimitMiB": 3072,
+      "reserveMiB": 4096,
+      "verifiedLimitFlags": 8704,
+      "exitCode": 0,
+      "elapsedSeconds": 2.1954450999999997,
+      "cpuSeconds": 1.90625,
+      "sampledPeakWorkingSetMiB": 353.0078125,
+      "sampledPeakPrivateMiB": 464.3671875,
+      "logicalProcessors": 32,
+      "peakJobMiB": 468.19140625,
+      "reason": "completed"
+    },
+    "publication-io-job": {
+      "memoryLimitMiB": 3072,
+      "reserveMiB": 4096,
+      "verifiedLimitFlags": 8704,
+      "exitCode": 0,
+      "elapsedSeconds": 1.9086238999999998,
+      "cpuSeconds": 1.9375,
+      "sampledPeakWorkingSetMiB": 135.859375,
+      "sampledPeakPrivateMiB": 142.3984375,
+      "logicalProcessors": 32,
+      "peakJobMiB": 433.16796875,
+      "reason": "completed"
+    },
+    "preview-stage-job": {
+      "memoryLimitMiB": 3072,
+      "reserveMiB": 4096,
+      "verifiedLimitFlags": 8704,
+      "exitCode": 0,
+      "elapsedSeconds": 2.3563894,
+      "cpuSeconds": 2.390625,
+      "sampledPeakWorkingSetMiB": 237.203125,
+      "sampledPeakPrivateMiB": 257.51953125,
+      "logicalProcessors": 32,
+      "peakJobMiB": 436.3125,
+      "reason": "completed"
+    },
+    "memory-guard-job": {
+      "memoryLimitMiB": 3072,
+      "reserveMiB": 4096,
+      "verifiedLimitFlags": 8704,
+      "exitCode": 0,
+      "elapsedSeconds": 18.7711371,
+      "cpuSeconds": 18.4375,
+      "sampledPeakWorkingSetMiB": 396.68359375,
+      "sampledPeakPrivateMiB": 500.8828125,
+      "logicalProcessors": 32,
+      "peakJobMiB": 501.6171875,
+      "reason": "completed"
+    },
+    "test-build": {
+      "memoryLimitMiB": 4096,
+      "reserveMiB": 4096,
+      "verifiedLimitFlags": 8704,
+      "exitCode": 0,
+      "elapsedSeconds": 70.8671976,
+      "cpuSeconds": 69.078125,
+      "sampledPeakWorkingSetMiB": 535.5703125,
+      "sampledPeakPrivateMiB": 646.07421875,
+      "logicalProcessors": 32,
+      "peakJobMiB": 646.47265625,
+      "reason": "completed"
+    },
+    "test-service": {
+      "memoryLimitMiB": 4096,
+      "reserveMiB": 4096,
+      "verifiedLimitFlags": 8704,
+      "exitCode": 0,
+      "elapsedSeconds": 6.5964087,
+      "cpuSeconds": 5,
+      "sampledPeakWorkingSetMiB": 313.30859375,
+      "sampledPeakPrivateMiB": 430.65234375,
+      "logicalProcessors": 32,
+      "peakJobMiB": 435.2109375,
+      "reason": "completed"
+    },
+    "test-watch": {
+      "memoryLimitMiB": 4096,
+      "reserveMiB": 4096,
+      "verifiedLimitFlags": 8704,
+      "exitCode": 0,
+      "elapsedSeconds": 7.8550854999999995,
+      "cpuSeconds": 4.65625,
+      "sampledPeakWorkingSetMiB": 291.1484375,
+      "sampledPeakPrivateMiB": 363.75,
+      "logicalProcessors": 32,
+      "peakJobMiB": 436.37890625,
+      "reason": "completed"
+    }
+  },
+  "notes": [
+    "Four fresh operation-boundary samples remain in every measured preview. Only memory-stream uses native per-process working-set queries; one-shot memory and bounded Job enforcement/monitoring are unchanged. Each query opens a new limited-query handle and closes it in finally. Sampler own working set is still included.",
+    "Two serial rounds, before/after then after/before, five previews per process. Exact baseline scripts and runner are preserved separately. Existing fixed environment, incrementing equal-length markers, PDF extraction and normalized text equality checks are reused.",
+    "The small article uses permissive benefit thresholds only to retain resident engines (paybackEdits=10000,minSavingMs/Ratio=0,poorSamples=100); default memory and five-second budget remain. This is not a default-route or long-thesis speedup.",
+    "Full host regression passes. Added checks cover invalid/unopenable PIDs, recovery, a touched 64 MiB increase and agreement with Node RSS; existing tests cover over-budget rejection after real engine operations, sampler failure, cancellation/close, PID validation, and EPIPE.",
+    "Ten observations per version do not support p95/p99 or worst-case guarantees; desktop load and OS caches are not isolated. Job commit peaks include preparation, engine, sampler and PDF verification. No change to native engine allocation behavior."
+  ]
+}

@@ -146,7 +146,7 @@ just test-host
 
 ## 2026-12-09：缓存延迟加载与预热全流程截止时间
 
-先用固定提交 `0958a81` 重跑三模式矩阵，再改下面两项；[逐场景矩阵](current-mode-benchmark-report.md)与本节对照属于不同代码版本。矩阵计划 249 次请求，235 次实际执行，7 个组合完成；纯 TeXyoN 博论在文中长段删除时退出，日志报告 `memory allocation of 3034716 bytes failed`，退出码 `3221226505`，Job 提交内存峰值 3714.1 MiB。未提高 4 GiB 上限，也未重启后补测后续 14 次请求。hybrid/latexmk 的全部场景已测完，93 对输出的提取文本和页数全部一致。
+先用固定提交 `0958a81` 重跑三模式矩阵，再改下面两项；[该版逐场景矩阵](mode-benchmark-0958a81-report.md)与本节对照属于不同代码版本。矩阵计划 249 次请求，235 次实际执行，7 个组合完成；纯 TeXyoN 博论在文中长段删除时退出，日志报告 `memory allocation of 3034716 bytes failed`，退出码 `3221226505`，Job 提交内存峰值 3714.1 MiB。未提高 4 GiB 上限，也未重启后补测后续 14 次请求。hybrid/latexmk 的全部场景已测完，93 对输出的提取文本和页数全部一致。
 
 基线矩阵中 hybrid 相对直接 latexmk 的最大观测退化，短篇 pdfLaTeX 为 25.7%（多 0.615 秒），短篇 XeLaTeX 为 29.1%（多 0.619 秒），博论为 15.1%（多 6.415 秒）。固定模式顺序、独立辅助状态和桌面负载使这些差值不能当作最坏保证或纯宿主开销。hybrid 前台 93 次均交付原生结果，未测得常驻 TeXyoN 正文收益。Helix 默认继续保持 latexmk。
 
@@ -259,3 +259,20 @@ TeXyoN 冷会话的源码/资源和原生 bbl 复制，以及增量 `.tex` 落�
 完整 `just test-host` 通过，包含新的 `test-synctex-stream`；选定 64 KiB 流块后，重新通过流式边界/取消、工作线程、发布损坏/异步复核及真实构建/收敛/双向 SyncTeX 四组回归。全部测试串行，使用 3/4 GiB Job 和 4 GiB 系统余量。最终回归最高 Job 提交峰值约 646.96 MiB，测试完成后关闭测试引擎、采样器和线程。56 个最终对照请求、12 个 A/B Job、16 个回归 Job 的结果及源码指纹见 [hybrid-history-stream-results.json](hybrid-history-stream-results.json)。这些样本不能推断 p95/p99 或最坏延迟，也未证明解决 TeXyoN 内部的博论分配失败。
 
 复现用 `just probe-history-stream <action> <fixture> <module> <output>`，action 为 `map` 或 `preview-cache`；旧脚本保存为 `8302aa5` 的完整 scripts 目录。`map` 的 fixture JSON 包含 `nativeSync`、`work`、`root`、项目相对路径数组 `inputs`；`preview-cache` 使用普通 SmartBuild 配置并预先准备输出 PDF。fixture、输入 gzip、缓存源目录与输出均放在 `.runtime`，不提交论文或压缩产物。按两轮相反顺序运行后，执行 `node scripts/summarize-history-stream.cjs` 验证并汇总。缓存压力文件不经过阅读器验证；真实渲染正确性由上述原生/TeXyoN 功能回归检查。
+
+## 2026-12-09：内存采样的最后一项小改动
+
+继续检查低成本方向时，发现常驻采样程序虽然已避免反复启动进程，每次仍通过 .NET Framework 的 `Process.WorkingSet64` 读取两个进程的信息。现在仅将 `memory-stream` 的读取替换为 [Windows GetProcessMemoryInfo](https://learn.microsoft.com/en-us/windows/win32/api/psapi/nf-psapi-getprocessmemoryinfo) 返回的当前工作集；每次新开一个 `PROCESS_QUERY_LIMITED_INFORMATION` 句柄并在 finally 关闭，采样器自身也实时查询，不缓存 PID 句柄或内存数值。原有四处实时检查、PID 验证、1500 ms 超时、512 MiB 阈值和失败冷却均保留。一次性 `memory` 命令和 Job 的采样、记账、硬限实现不变。
+
+以 `60eaa4b` 的完整脚本和旧 runner 为基线，沿用同一短篇增量预览探测、冻结环境与收益判定放宽配置（仅用于维持常驻引擎，内存/时间预算仍为默认）。旧→新、新→旧两轮各五次，共二十次真实编译预览，每次均检查四个采样点与归一化 PDF 文本。
+
+| 指标 | 旧 | 新 |
+|---|---:|---:|
+| 单次预览墙钟均值 | 316.12 ms | 242.77 ms |
+| 单次预览观测最大值 | 333.33 ms | 259.38 ms |
+| 四次实时采样累计均值 | 89.25 ms | 1.31 ms |
+| 探测 Job 提交峰值 | 435.31 MiB | 435.47 MiB |
+
+本轮短篇预览均值减少约 73.35 ms（23.2%），采样检查累计减少约 87.95 ms。整请求包含其它阶段和桌面调度，两个差值不要求相等；十个样本也不足以支持最坏延迟或 p95/p99。峰值包含准备和 PDF 检查，不能据此声称稳定常驻完全相同。新增测试触碰 64 MiB 缓冲，验证样本能观察增长、与 Node 当前 RSS 接近；无效/打不开的 PID 后下一次查询仍正常。原有实际引擎操作后超限回退、失败冷却、取消和管道清理均通过。
+
+完整 `just test-host` 通过后冻结该实现，再执行下一轮三模式矩阵。完整二十个样本、四个 A/B Job、十六个回归 Job 与源码指纹见 [hybrid-native-memory-results.json](hybrid-native-memory-results.json)。新 runner 需通过 `just build-runner` 编译，官方 TeXyoN、协议和 Helix 默认 latexmk 不变。剩余较明显的工作涉及进一步拆分发布/源码缓冲、改变扫描与校验设计或引擎内部增量能力；本轮未再发现同等收益明确的小改动，先以真实默认策略的全量测评判断实际表现。

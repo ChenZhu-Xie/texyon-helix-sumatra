@@ -9,6 +9,9 @@ const config={root,primary:'main.tex',previewPolicy:{paybackEdits:10000,minSavin
  const probe=new(require('./memory-probe.cjs').MemoryProbe)();
  try{
   const actual=await probe.query(process.pid),child=probe.child;assert.equal(actual.pid,process.pid);assert.ok(actual.workingSetMiB>0&&actual.samplerWorkingSetMiB>0);
+  const touched=Buffer.alloc(64*1024*1024,73),grown=await probe.query(process.pid);assert.ok(grown.workingSetMiB-actual.workingSetMiB>48,'Fresh native sampling observes touched pages');
+  assert.ok(Math.abs(grown.workingSetMiB-process.memoryUsage().rss/1048576)<8,'Native working set agrees with the current Node working set');assert.equal(touched.at(-1),73);
+  await assert.rejects(probe.query(0));await assert.rejects(probe.query(2147483647));assert.equal((await probe.query(process.pid)).pid,process.pid,'Failed opens do not poison following queries');
   const pending=probe.query(process.pid);await assert.rejects(probe.query(process.pid),/Concurrent/);await pending;assert.equal(probe.child,child);
   await assert.rejects(probe.query(-1));assert.equal((await probe.query(process.pid)).pid,process.pid);
   const cancelled=probe.query(process.pid),rejected=assert.rejects(cancelled,/closed/);await probe.close();await rejected;assert.equal(probe.child,null);
