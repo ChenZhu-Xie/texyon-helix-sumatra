@@ -20,6 +20,7 @@ const expectedRequests=data.runs.reduce((n,r)=>n+new Set(data.runs.filter(x=>x.s
 const summary=['## 本轮结论','',
 '共 '+data.runs.length+' 个组合、'+data.runs.reduce((n,r)=>n+r.rows.length,0)+' 次请求，其中 '+data.runs.flatMap(r=>r.rows).filter(x=>x.label==='clean-no-bbl'&&x.error).length+' 次为纯 TeXyoN 缺少 bbl 的预期拒绝。hybrid 与直接 latexmk 共 '+data.comparisons.length+' 对对应输出，其中 '+matched+' 对提取文本和页数一致。'+checks.length+' 次额外 fullPass 检查中，'+checks.filter(x=>x.rerun===false&&x.textMatchesIncremental).length+' 次返回 rerun=false 且提取文本相同。纯模式的辅助状态稳定不能证明其供应文献已随源文件更新。',''];
 const failed=data.runs.filter(r=>!r.completed||r.error);
+if(!failed.length)summary.push('本轮所有已列组合完成；pdfLaTeX / TeXyoN 不支持，未启动。纯 TeXyoN 的旧文献输出仍属于无效结果，完成请求不代表提供了等价功能。','');
 if(failed.length){
  summary.push('**本轮未完整跑完**：'+(data.runs.length-failed.length)+' 个组合完成，'+failed.length+' 个组合失败；按同一场景矩阵共计划 '+expectedRequests+' 次请求，'+(expectedRequests-data.runs.reduce((n,r)=>n+r.rows.length,0))+' 次未执行。表中失败与未执行均不作为有效性能结果。','');
  for(const r of failed){const last=r.rows.at(-1);summary.push(r.sample+' / '+r.mode+' 在 `'+last.label+'` 失败：'+(last.error||r.error)+'。Job 提交内存峰值 '+r.monitor.peakJobMiB.toFixed(1)+' MiB。'+(r.failureEvidence?r.failureEvidence.messages.join('；')+'。分配失败日志与 Job 峰值不足以单独判定具体的 Windows 内存限制原因。':'')+' 未提高内存上限、未重启后补测剩余行。','');}
@@ -34,6 +35,7 @@ const hybridRows=data.runs.filter(r=>r.mode==='hybrid').flatMap(r=>r.rows),previ
 summary.push('hybrid 计时请求中 '+previewCount+' 次交付 TeXyoN 结果，'+hybridRows.filter(x=>x.backend?.startsWith('latexmk')).length+' 次交付原生结果（包含缓存命中）。后台准备结果和累计成本在下表单列，不能把后台准备成功当成已经测得随后正文的增量收益。','',
 '需要同时比较位置、常驻状态、收敛工作及文献/SyncTeX 能力，不能仅凭原样保存的缓存延迟判断默认模式。不同辅助状态和系统负载还会影响原生阶段本身；附加阶段计时只能说明其量级，不能解释全部模式间差值。','');
 if(!previewCount)summary.push('本轮 hybrid 没有测得常驻 TeXyoN 预览的正文收益。后台准备的成功、取消、停用与超预算结果见下表；准备成功不代表下一次请求使用了 TeXyoN。配置作用域变化可以重新评估，项目累计账本是否保留以被测提交实现为准。','');
+if(!previewCount)summary.push('按这轮默认策略，hybrid 的明确优势是有效原生产物缓存；需要实际排版时主要仍回退 latexmk。它保留后台准备的 CPU、时间和内存成本，因此本轮不支持把 hybrid 当成普遍更快、更省资源的默认方案；Helix 默认继续为 latexmk。','');
 lines.splice(4,0,...summary);
 for(const sample of ['short-pdflatex','short-xelatex','thesis-xelatex']){
  const runs=data.runs.filter(r=>r.sample===sample);if(!runs.length)continue;
@@ -62,8 +64,8 @@ for(const r of data.runs.filter(x=>x.mode==='hybrid')){
  const values=r.rows.filter(x=>Number.isFinite(x.timings?.latexmkMs)).map(x=>x.totalMs-x.timings.latexmkMs);
  if(values.length)lines.push('| '+r.sample+' | '+values.length+' | '+(values.reduce((a,b)=>a+b)/values.length/1000).toFixed(3)+' | '+(Math.min(...values)/1000).toFixed(3)+'–'+(Math.max(...values)/1000).toFixed(3)+' |');
 }
-lines.push('','## 资源','', '整轮峰值包含测试驱动、PDF 检查和后台准备；工作集采样间隔 250 ms。空闲窗口的峰值可能包含后台准备，并非稳定常驻值。','', '| 样本 / 模式 | Job 峰值提交 MiB | 采样峰值工作集 MiB | 七秒空闲窗口工作集峰值 MiB |','|---|---:|---:|---:|');
-for(const r of data.runs)lines.push('| '+r.sample+' / '+r.mode+' | '+r.monitor.peakJobMiB.toFixed(1)+' | '+r.monitor.sampledPeakWorkingSetMiB.toFixed(1)+' | '+r.idle.map(x=>x.resources.peakWorkingSetMiB?.toFixed(1)??'—').join(' / ')+' |');
+lines.push('','## 资源','', '整轮峰值和 Job CPU 包含测试驱动、PDF 检查和后台准备；工作集采样间隔 250 ms。空闲窗口的峰值可能包含后台准备，并非稳定常驻值。纯模式部分请求做了不同或无效工作，不能把整轮 CPU 当作等价编译工作量的效率比。','', '| 样本 / 模式 | Job 峰值提交 MiB | 采样峰值工作集 MiB | 七秒空闲窗口工作集峰值 MiB | Job CPU 秒 |','|---|---:|---:|---:|---:|');
+for(const r of data.runs)lines.push('| '+r.sample+' / '+r.mode+' | '+r.monitor.peakJobMiB.toFixed(1)+' | '+r.monitor.sampledPeakWorkingSetMiB.toFixed(1)+' | '+r.idle.map(x=>x.resources.peakWorkingSetMiB?.toFixed(1)??'—').join(' / ')+' | '+r.monitor.cpuSeconds.toFixed(1)+' |');
 lines.push('','## 后台准备','', '| 样本 | 结果 | 次数 | 累计秒数 |','|---|---|---:|---:|');
 for(const r of data.runs.filter(x=>x.mode==='hybrid')){
  const groups=new Map();for(const w of r.warmups||[]){const key=w.status+(w.reason?'：'+w.reason:'');const g=groups.get(key)||{n:0,ms:0};g.n++;g.ms+=w.endEpochMs-w.startEpochMs;groups.set(key,g);}
@@ -72,6 +74,14 @@ for(const r of data.runs.filter(x=>x.mode==='hybrid')){
 }
 const expected=[...new Set(data.metadata.flatMap(x=>x.samples))].reduce((n,s)=>n+(s==='short-pdflatex'?2:3),0);
 if(data.runs.length!==expected||data.runs.some(r=>!r.completed||r.error))lines.push('','存在缺失或未完成的组合，见 JSON 中的 completed/error，不能将表格视为完整矩阵。');
+const examples=data.runs.filter(r=>r.mode==='texyon').flatMap(run=>{const row=run.rows.find(r=>r.label==='body-end-1');return row&&!row.error?[{run,row}]:[];});
+if(examples.length){
+ lines.push('','## 剩余优化的边界','', '下表取纯 TeXyoN 第一轮文末等长编辑，按协议请求分解。fullPass 累计包含所有收敛轮次；总计还含快照、同步和发布。不能用 compile 一项代替有效预览的完整时间。','', '| 样本 | 完整请求秒 | compile 秒 | fullPass 累计秒 / 轮数 | export 秒 |','|---|---:|---:|---:|---:|');
+ for(const {run,row}of examples){const ops=row.trace.filter(t=>t.kind==='request'),total=op=>ops.filter(t=>t.op===op).reduce((s,t)=>s+t.ms,0)/1000;lines.push('| '+run.sample+' | '+(row.totalMs/1000).toFixed(3)+' | '+total('compile').toFixed(3)+' | '+total('fullPass').toFixed(3)+' / '+ops.filter(t=>t.op==='fullPass').length+' | '+total('export').toFixed(3)+' |');}
+ lines.push('','这轮已先完成内存采样的低成本改动：四次实时检查由 .NET 进程信息读取改为直接查询 Windows 当前工作集，保留所有检查与阈值；针对性 A/B 的二十次预览见 [采样数据](hybrid-native-memory-results.json)，不能把它的收益配置或小样本耗时混入本矩阵。','',
+ '剩余宿主方向包括进一步改变文件/发布缓冲结构、减少扫描或调整后台预算；它们需要额外正确性与内存权衡。博论已测的原生附加阶段约为亚秒量级，而收敛与导出是数十秒量级，继续微调宿主不能消除这些引擎工作。若要明显改善长篇增量收益，应重点评估可靠辅助状态协议、收敛和导出本身；此前的 [本地协议实验](aux-state-experiment.md)仍与正式引擎分开。已有 raster=false 整篇探索没有证明省时省内存，见 [历史对比](comparison-report.md)，本轮没有据此改默认。','',
+ '上一轮固定实现见 [0958a81 报告](mode-benchmark-0958a81-report.md)。本轮若未复现其分配失败，只能说明本轮在既定限制下完成，不能据一次前后结果宣称根治引擎分配问题；不同轮次未做交替控制。');
+}
 lines.push('','## 验证与复现','',
 '每份 PDF 检查当前三处正文标记、插入段落、受控文献标题与引用集合。提取文本和页数不能证明全部字形正确，也不证明 TeXyoN 与本机 XeLaTeX 排版等价；博论原有字体和缺失引用警告不在本轮修复范围内。亚采样周期请求的 CPU 和内存峰值不精确。','',
 '完整重复样本、路由、阶段耗时、额外 fullPass、页数和资源见 [JSON 数据](current-mode-benchmark-results.json)。此前的本地协议实验单列于 [实验报告](aux-state-experiment.md)，没有混入本表。所有论文、PDF 和逐项原始日志留在忽略的 .runtime 中。','',
