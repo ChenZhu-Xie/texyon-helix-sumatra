@@ -78,7 +78,7 @@ GUI 测试 profile 显式设置 `ReuseInstance = false`，并检查新窗口属�
 
 早期 compile 阶段的增量结果与资源表见 [历史对照报告](docs/comparison-report.md)。它未采用当前逐次 fullPass 收敛的完整请求口径；日常编辑性能应优先参考下面的新矩阵，同时考虑常驻内存代价。
 
-短篇 pdfLaTeX、短篇 XeLaTeX、整篇博论三模式对照见[逐场景矩阵](docs/current-mode-benchmark-report.md)，包含两轮正文、各位置长段增删、文献更新、失去常驻状态、原样保存与显式跳转。最新一轮固定实现 `7f1bdec` 和官方引擎，8 个组合、249 次请求全部执行，hybrid/latexmk 的 93 对输出提取文本和页数一致。本轮 hybrid 的全部计时请求交付原生产物，缓存命中更快，但未测得常驻预览的正文收益；后台准备成本单列，默认继续为 latexmk。纯 TeXyoN 的旧文献和无 SyncTeX 跳转明确标注，其博论本次完成全程，不能据一次未复现失败宣称根治分配问题。上一轮存为 [0958a81 固定基线](docs/mode-benchmark-0958a81-report.md)。已有样本可用 `just benchmark-current '.runtime/new-benchmark'` 串行复测，要求干净的已提交工作区，进程树内存上限 4 GiB；论文与原始结果只写 `.runtime`。修复前的[历史测评](docs/mode-benchmark-report.md)与当前预览收敛口径不同；行为说明见[智能构建](docs/smart-build.md)。
+短篇 pdfLaTeX、短篇 XeLaTeX、整篇博论三模式对照见[最后一轮逐场景矩阵](docs/current-mode-benchmark-report.md)：固定 `24e8316`、生产默认 deferred 和官方引擎，8 个支持组合、265 次主请求完成，首次预览与稳定产物分别成表，后台收敛/取消及资源另列。hybrid 本轮全部交付原生产物，缓存更快，但未测得常驻预览收益；纯 TeXyoN 长篇文末首次约 5.8–6.0 秒，稳定约 45–50 秒，Job 提交峰值约 3.67 GiB。博论 latexmk 两次因系统空闲内存余量不足中断，均保留原始记录，恢复后在新副本完整重跑，未拼接选样。跨日结果的封面日期差异明确保留：短篇 68 对原始文本和页数一致，博论 31 对只差两行日期、页数一致。默认仍为 latexmk；旧文献和纯模式跳转拒绝不算有效性能。旧 blocking 数据见 [7f1bdec 固定快照](docs/mode-benchmark-7f1bdec-report.md)，更早的 [0958a81](docs/mode-benchmark-0958a81-report.md) 仍保留。复现用 `just benchmark-current '.runtime/new-benchmark'`，要求干净的已提交工作区，Job 上限及系统余量各 4 GiB，论文与原始结果只写 `.runtime`。行为说明见[智能构建](docs/smart-build.md)。
 
 `scripts/compare-probe.cjs` 对同一 staged 副本预置文首、中间、末尾三个等长标记。支持 `xelatex`（直接运行 xelatex.exe -no-pdf，再直接运行 xdvipdfmx.exe）、`texyon`（一次常驻进程）、`latexmk`（日常自动多轮构建）。每个模式在自己的目录中生成辅助文件，修改原论文前必须先制作副本。
 
